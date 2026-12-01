@@ -40,7 +40,6 @@ containerd 的资源限制（rlimits）由容器继承，因此守护进程的 `
 
 ```bash
 systemctl disable --now kubelet
-systemctl disable --now containerd
 ```
 
 重启节点或者清理 k8s 产生的 containerd 容器
