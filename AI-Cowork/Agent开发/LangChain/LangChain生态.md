@@ -4,7 +4,7 @@ LangChain、LangGraph 和 Deep Agents 是 LangChain 生态系统中用于构建 
 
 三者不是互相替代的关系，而是自底向上层层构建。LangGraph 是底层运行时，LangChain 构建在 LangGraph 之上提供更高层抽象，Deep Agents 则在两者之上提供开箱即用的 Agent 能力。你可以根据需求选择在不同层次上工作——需要最大灵活性就直接用 LangGraph，需要快速开发就用 LangChain，需要解决复杂任务就用 Deep Agents。
 
-![agent](./.assets/LangChain生态/01-framework-three-layer-architecture.png)
+<img src="./.assets/LangChain生态/c8ef8efd361a49b387e4efe4edfa0d138708850989ac49d8b111b3a21e57824e.png" alt="blog-fig2-v4.png" style="zoom:50%;" />
 
 | 层次                | 代表        | 核心价值                                     | 适用场景                                  |
 | ------------------- | ----------- | -------------------------------------------- | ----------------------------------------- |
