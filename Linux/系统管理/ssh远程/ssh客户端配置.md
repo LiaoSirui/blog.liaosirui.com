@@ -29,7 +29,7 @@ Host github.com
     HostName ssh.github.com
     Port 443
     User git
-    ProxyCommand nc -v -x 127.0.0.1:8899 %h %p
+    ProxyCommand ncat --proxy 192.168.3.179:7897 --proxy-type http %h %p
 ```
 
 ## SSH 心跳

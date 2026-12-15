@@ -146,10 +146,10 @@ git config --global https.https://github.com.proxy socks5://127.0.0.1:8899
 
 ```bash
 Host github.com
-    Hostname ssh.github.com
+    HostName ssh.github.com
     Port 443
     User git
-    ProxyCommand nc -v -x 127.0.0.1:8899 %h %p
+    ProxyCommand ncat --proxy 192.168.3.179:7897 --proxy-type http %h %p
 ```
 
 如果是在 Windows 下
