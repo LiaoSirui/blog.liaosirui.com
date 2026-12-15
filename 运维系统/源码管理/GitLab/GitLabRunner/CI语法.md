@@ -46,7 +46,7 @@ test_3:
 
 最终可以在 gitlab 中可视化的看到如下的 pipeline。可以看到当两个任务对应 stage 相同时会并列
 
-![image-20251113164317672](./.assets/gitlab-runner简介/image-20251113164317672.png)
+![image-20251113164317672](./.assets/gitlab-runner/image-20251113164317672.png)
 
 ### script
 
