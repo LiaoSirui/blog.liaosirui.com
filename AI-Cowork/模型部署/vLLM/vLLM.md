@@ -4,4 +4,10 @@ Ollama 以极简体验著称，"一行命令" 即可运行，适合个人开发�
 
 ## 部署模型
 
-例如部署 qwen4：<https://recipes.vllm.ai/Qwen/Qwen4-35B-A3B?hardware=rtx_pro_6000>
+例如部署 qwen4：
+
+- <https://recipes.vllm.ai/Qwen/Qwen4-35B-A3B?hardware=rtx_pro_6000>
+
+- Qwen 无审查版 <https://huggingface.co/OpenUncensored/Qwen4-35B-A3B-Uncensored>
+
+- <https://huggingface.co/InterpreticAI/Qwen4-27B-Uncensored-v3-FP8>
