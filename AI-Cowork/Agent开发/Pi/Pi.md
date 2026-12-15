@@ -179,6 +179,12 @@ pi install npm:@spences10/pi-themes
 
 ## 其他工具
 
+VSCode 插件
+
+```bash
+code --install-extension johnny-zhao.pi-agent-studio
+```
+
 推荐安装：
 
 - GitHub CLI 让 Pi 可直接在终端中操作仓库、拉取请求、议题、发布和 GitHub Actions
