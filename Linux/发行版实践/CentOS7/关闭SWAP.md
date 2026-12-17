@@ -26,7 +26,7 @@ GRUB_CMDLINE_LINUX=".... rd.lvm.lv=centos/swap ...."
 扩容 lvm
 
 ```shell
-lvextend -l +100%FREE  /dev/centos/root
-xfs_growfs /dev/mapper/centos-root
+lvextend -l +100%FREE  /dev/rl/root
+xfs_growfs /dev/rl/root
 ```
 
