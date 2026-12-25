@@ -45,7 +45,7 @@ REDHAT_SUPPORT_PRODUCT_VERSION="9.1"
 
 ### 查看 DNF 包管理器版本
 
-用处：该命令用于查看安装在您系统中的 DNF 包管理器的版本
+用处：该命令用于查看安装在系统中的 DNF 包管理器的版本
 
 ```bash
 dnf –version
@@ -158,29 +158,7 @@ crb-debug                           Rocky Linux 9 - CRB - Debug                 
 crb-source                          Rocky Linux 9 - CRB - Source                                                       disabled
 devel                               Rocky Linux 9 - Devel WARNING! FOR BUILDROOT ONLY DO NOT LEAVE ENABLED             disabled
 extras                              Rocky Linux 9 - Extras                                                             enabled
-extras-debug                        Rocky Linux 9 - Extras Debug                                                       disabled
-extras-source                       Rocky Linux 9 - Extras Source                                                      disabled
-highavailability                    Rocky Linux 9 - High Availability                                                  disabled
-highavailability-debug              Rocky Linux 9 - High Availability - Debug                                          disabled
-highavailability-source             Rocky Linux 9 - High Availability - Source                                         disabled
-nfv                                 Rocky Linux 9 - NFV                                                                disabled
-nfv-debug                           Rocky Linux 9 - NFV Debug                                                          disabled
-nfv-source                          Rocky Linux 9 - NFV Source                                                         disabled
-plus                                Rocky Linux 9 - Plus                                                               disabled
-plus-debug                          Rocky Linux 9 - Plus - Debug                                                       disabled
-plus-source                         Rocky Linux 9 - Plus - Source                                                      disabled
-resilientstorage                    Rocky Linux 9 - Resilient Storage                                                  disabled
-resilientstorage-debug              Rocky Linux 9 - Resilient Storage - Debug                                          disabled
-resilientstorage-source             Rocky Linux 9 - Resilient Storage - Source                                         disabled
-rt                                  Rocky Linux 9 - Realtime                                                           disabled
-rt-debug                            Rocky Linux 9 - Realtime Debug                                                     disabled
-rt-source                           Rocky Linux 9 - Realtime Source                                                    disabled
-sap                                 Rocky Linux 9 - SAP                                                                disabled
-sap-debug                           Rocky Linux 9 - SAP Debug                                                          disabled
-sap-source                          Rocky Linux 9 - SAP Source                                                         disabled
-saphana                             Rocky Linux 9 - SAPHANA                                                            disabled
-saphana-debug                       Rocky Linux 9 - SAPHANA Debug                                                      disabled
-saphana-source                      Rocky Linux 9 - SAPHANA Source                                                     disable
+# ....
 ```
 
 常用的默认关闭的源：
@@ -335,7 +313,7 @@ dnf help
 
 ### 查看 DNF 命令的执行历史
 
-用处：您可以使用该命令来查看您系统上 DNF 命令的执行历史。通过这个手段您可以知道在自您使用 DNF 开始有什么软件被安装和卸载。
+用处：可以使用该命令来查看系统上 DNF 命令的执行历史。通过这个手段可以知道在自使用 DNF 开始有什么软件被安装和卸载。
 
 ```bash
 dnf history
@@ -464,6 +442,12 @@ dnf --enablerepo=powertools install -y libaec-devel
 
 ```bash
 dnf distro-sync
+```
+
+Rocky 8 升级到 Rocky 9
+
+```bash
+dnf -y --releasever=9 --allowerasing --nobest --setopt=deltarpm=false distro-sync
 ```
 
 ### 重新安装特定软件包
