@@ -17,9 +17,9 @@ node-exporter 是 Prometheus 官方提供的 exporter，主要用来采集 Linux
 
 - `/usr/lib/systemd/system/node_exporter.service`
 
-node_exporter 启动一个http服务，当请求metrics返回的数据比较多的时候，会消耗一定的cpu，通过systemd的CPUQuota限制cpu的使用
+node_exporter 启动一个 http 服务，当请求 metrics 返回的数据比较多的时候，会消耗一定的 cpu，通过 systemd 的 CPUQuota 限制 cpu 的使用
 
-内存：node_exporter 对指标收集的时候会消耗一定的内存，通过systemd的MemoryLimit限制内存的使用，内存占用超限是发生OOM
+内存：node_exporter 对指标收集的时候会消耗一定的内存，通过 systemd 的 MemoryLimit 限制内存的使用，内存占用超限是发生 OOM
 
 ```ini
 [Unit]
@@ -32,6 +32,7 @@ EnvironmentFile=/etc/sysconfig/node_exporter
 ExecStart=/usr/sbin/node_exporter --web.systemd-socket $OPTIONS
 MemoryLimit=300M
 CPUQuota=100%
+CPUAffinity=0
 
 [Install]
 WantedBy=multi-user.target

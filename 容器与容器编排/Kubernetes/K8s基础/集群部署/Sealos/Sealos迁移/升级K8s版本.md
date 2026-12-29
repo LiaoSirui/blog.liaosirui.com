@@ -46,3 +46,21 @@ data:
         value: "groups"
 ```
 
+sealos 本身不支持跳过  coerdns/kube-proxy 的检查，只能注入参数并手动编译：
+
+```bash
+--- a/lifecycle/pkg/runtime/kubernetes/upgrade.go
++++ b/lifecycle/pkg/runtime/kubernetes/upgrade.go
+@@ -36,8 +36,8 @@ import (
+ )
+
+ const (
+-       upgradeApplyCmd              = "kubeadm upgrade apply %s --yes --ignore-preflight-errors=SystemVerification,ControlPlaneNodesReady,CreateJob"
+-       upgradeApplyCmdNoCertRenewal = "kubeadm upgrade apply %s --certificate-renewal=false --yes --ignore-preflight-errors=SystemVerification,ControlPlaneNodesReady,CreateJob"
++       upgradeApplyCmd              = "kubeadm upgrade apply %s --yes --ignore-preflight-errors=SystemVerification,ControlPlaneNodesReady,CreateJob,CoreDNSUnsupportedPlugins,CoreDNSMigration --skip-phases=addon/coredns,addon/kube-proxy"
++       upgradeApplyCmdNoCertRenewal = "kubeadm upgrade apply %s --certificate-renewal=false --yes --ignore-preflight-errors=SystemVerification,ControlPlaneNodesReady,CreateJob,CoreDNSUnsupportedPlugins,CoreDNSMigration --skip-phases=addon/coredns,addon/kube-proxy"
+        upgradeNodeCmd               = "kubeadm upgrade node --skip-phases preflight"
+        upgradeNodeCmdNoCertRenewal  = "kubeadm upgrade node --certificate-renewal=false --skip-phases preflight"
+        //drainNodeCmd    = "kubectl drain %s --ignore-daemonsets"
+```
+
