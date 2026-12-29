@@ -1,5 +1,25 @@
 在不支持 SMB-Direct 功能的情况下重新构建 cifs 模块，从而避免依赖冲突的问题
 
+```
+# modinfo cifs
+filename:       /lib/modules/5.14.0-570.17.1.el9_6.x86_64/weak-updates/mlnx-ofa_kernel/fs/cifs/cifs.ko
+version:        2.31
+license:        Dual BSD/GPL
+description:    cifs dummy kernel module
+author:         Mohammad Kabat
+rhelversion:    9.6
+srcversion:     01E451882B55F354B7F130B
+depends:        mlx_compat
+retpoline:      Y
+name:           cifs
+vermagic:       5.14.0-570.12.1.el9_6.x86_64 SMP preempt mod_unload modversions
+sig_id:         PKCS#7
+signer:         Mellanox Technologies signing key
+sig_key:        BA:B0:F5:CD:23:24:A0:ED
+```
+
+CIFS 在安装 MLX 驱动后无法从 dummy 驱动加载。
+
 以下脚本建议还是手动单步执行和确认，没有做容错处理
 
 本文以  Rocky9.6 内核版本 `5.14.0-570.17.1.el9_6.x86_64` 为例，对应 kernele src 下载地址：<https://dl.rockylinux.org/vault/rocky/9.6/AppStream/source/tree/Packages/k/kernel-5.14.0-570.18.1.el9_6.src.rpm>
