@@ -28,10 +28,10 @@ max_connections = 2000
 
 注意将 wal 的持久化目录授予对应的权限，否则容器中无法写入
 
-修改`pg_hba.conf`文件，配置从节点连接主节点的权限
+修改 `pg_hba.conf` 文件，配置从节点连接主节点的权限
 
-- `<YOUR_USER>`替换为从节点账号
-- `<从节点私网IP/网段>`需替换为从节点的私网IP/网段
+- `<YOUR_USER>` 替换为从节点账号
+- `<从节点私网IP/网段>` 需替换为从节点的私网 IP/网段
 
 ```bash
 echo "host replication repl 0.0.0.0/0 md5" | sudo tee -a pg_hba.conf
@@ -39,8 +39,8 @@ echo "host replication repl 0.0.0.0/0 md5" | sudo tee -a pg_hba.conf
 
 创建复制用户
 
-- `<YOUR_USER>`替换为从节点账号
-- `<YOUR_PASSWORD>`替换为要设置的密码
+- `<YOUR_USER>` 替换为从节点账号
+- `<YOUR_PASSWORD>` 替换为要设置的密码
 
 ```bash
 psql -c "CREATE USER <YOUR_USER> REPLICATION LOGIN CONNECTION LIMIT 30 PASSWORD '<YOUR_PASSWORD>';"
@@ -50,11 +50,11 @@ psql -c "CREATE USER <YOUR_USER> REPLICATION LOGIN CONNECTION LIMIT 30 PASSWORD 
 
 容器启动服务，初始时设置为 sleep 命令，禁止初始化
 
-使用`pg_basebackup`基础备份工具创建主库的基础备份
+使用 `pg_basebackup` 基础备份工具创建主库的基础备份
 
-- `<YOUR_USER>`替换为主库账号
-- `<YOUR_PASSWORD>`替换为主库密码
-- `<主节点私网IP>`替换为主节点私网IP
+- `<YOUR_USER>` 替换为主库账号
+- `<YOUR_PASSWORD>` 替换为主库密码
+- `<主节点私网IP>` 替换为主节点私网 IP
 
 ```bash
 su postgres
@@ -75,9 +75,9 @@ hot_standby_feedback = on
 
 设置主库的连接信息。
 
-- `<主节点私网IP>`需替换为主库私网 IP
-- `<YOUR_USER>`替换为主库用户名
-- `<YOUR_PASSWORD>`需替换为主库密码
+- `<主节点私网IP>` 需替换为主库私网 IP
+- `<YOUR_USER>` 替换为主库用户名
+- `<YOUR_PASSWORD>` 需替换为主库密码
 
 ```bash
 primary_conninfo = 'application_name=pgslave host=<主节点私网IP> port=5432 user=<YOUR_USER> password=<YOUR_PASSWORD> sslmode=disable sslcompression=1'

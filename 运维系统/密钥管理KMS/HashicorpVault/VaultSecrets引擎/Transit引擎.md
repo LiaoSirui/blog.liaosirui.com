@@ -4,7 +4,7 @@ Transit 主要用途是帮助加密应用程序发来的数据，然后应用程
 
 一般会使用对称加密算法来加密该类数据，对称加密算法的关键是加密密钥。拥有加密密钥的人可以解密对应的密文数据。如果在应用程序代码中调用加密库加解密信息，那么不可避免地就要与密钥打交道，密钥的管理、访问密钥的权限、密钥的轮替和紧急状态下吊销密钥这些工作就都落在应用程序开发者身上。所以 Vault 提供了名为 transit 的机密引擎，对外提供了“加密即服务”功能（Encryption as a Service）。
 
-<img src="./.assets/Transit引擎/8f9e3ba2fba9c0a96a3d49660c602a6a.png" alt="img" style="zoom: 67%;" />
+<img src="./.assets/Transit 引擎/8f9e3ba2fba9c0a96a3d49660c602a6a.png" alt="img" style="zoom: 67%;" />
 
 vault transit 引擎提供一个密钥，应用程序将明文数据 plaintext 发给 vault，vault 用密钥对 plaintext 进行加密，然后把加密后的内容返回给应用程序
 
@@ -20,7 +20,7 @@ vault secrets enable transit
 vault write -f transit/keys/orders
 ```
 
-<img src="./.assets/Transit引擎/97a68c6c8c00bdf93a472ac35edc6cb0.png" alt="img" style="zoom:67%;" />
+<img src="./.assets/Transit 引擎/97a68c6c8c00bdf93a472ac35edc6cb0.png" alt="img" style="zoom:67%;" />
 
 为应用程序配置访问密钥环的权限
 
@@ -98,7 +98,7 @@ vault write transit/rewrap/orders ciphertext="vault:v1:8ptepvkBQx7otxfSpsR8YO52w
 
 最佳实践：假设在数据库中存放了大量密文数据，一种比较好的实践是定期用 rotate 命令轮替生成新的密钥，并且编写定时任务，通过 rewrap 命令定时将密文全部更新到最新密钥版本，这样即使密文意外泄漏，存放在 Vault 中的密钥可能也已经被抛弃。
 
-在生产环境中定期轮替生成新密钥，但老密钥还是被保存在Vault中，长此以往会在Vault中留下大量的无用密钥（旧密文已被定期更新到新密钥版本）。可以设置密钥环的最低解密密钥版本
+在生产环境中定期轮替生成新密钥，但老密钥还是被保存在 Vault 中，长此以往会在 Vault 中留下大量的无用密钥（旧密文已被定期更新到新密钥版本）。可以设置密钥环的最低解密密钥版本
 
 ```bash
 vault write transit/keys/orders/config min_decryption_version=2

@@ -18,7 +18,7 @@ JWT 在生成时会被签名，相同的签名 JWT 在收到时会被验证，�
 - 客户端存储 Token，并在每次请求时携带该 Token
 - 服务端验证 Token 值，并根据 Token 合法性返回对应资源
 
-有[Auth0](https://auth0.com/)、 [Okta](https://www.okta.com/)、[Ping Identity](https://www.pingidentity.com/en.html)等身份平台帮助完成，也提供应用端和 API 端的 SDK、验证库和令牌管理系统
+有 [Auth0](https://auth0.com/)、 [Okta](https://www.okta.com/)、[Ping Identity](https://www.pingidentity.com/en.html) 等身份平台帮助完成，也提供应用端和 API 端的 SDK、验证库和令牌管理系统
 
 ### 客户端附带 JWT Token 的方式
 

@@ -10,7 +10,7 @@ HTTP GET api/v1/namespaces/default/pods
 HTTP GET api/v1/namespaces/default/pods?watch=true
 ```
 
-<img src="./.assets/ListWatch机制/k8s-http-api-watch.png" alt="img" style="zoom:50%;" />
+<img src="./.assets/ListWatch 机制/k8s-http-api-watch.png" alt="img" style="zoom:50%;" />
 
 通过使用 `curl` 命令向 K8s API Server 发起 HTTP GET 请求，可以很直观地查看 K8s 的 List 和 Watch 接口的返回数据。
 

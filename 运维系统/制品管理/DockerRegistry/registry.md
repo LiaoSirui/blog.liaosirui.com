@@ -2,17 +2,17 @@
 
 Registry 是 docker 官方提供的工具，可以用于构建私有的镜像仓库。
 
-Registry 是一个无状态的、高度可扩展的服务器端应用程序，它存储并允许您分发 Docker 映像。Registry 是开源的，在宽松的Apache 许可下。您可以在GitHub 上找到源代码 。
+Registry 是一个无状态的、高度可扩展的服务器端应用程序，它存储并允许您分发 Docker 映像。Registry 是开源的，在宽松的 Apache 许可下。您可以在 GitHub 上找到源代码 。
 
 Docker registry 被组织成 Docker 镜像存储库 ，其中存储库包含特定镜像的所有版本。仓库允许 Docker 用户在本地拉取镜像，以及将新镜像推送到仓库（在适用时给予足够的访问权限）。
 
-默认情况下，Docker engine与 Docker Hub 交互，Docker 的公共仓库实例。但是，可以在本地运行开源 Docker registry 。
+默认情况下，Docker engine 与 Docker Hub 交互，Docker 的公共仓库实例。但是，可以在本地运行开源 Docker registry 。
 
 ## 搭建 registry 仓库
 
-- 包含签名证书 ，本地目录`/certs`
-- 包含持久存储，本地目录`/var/lib/registry`
-- 用户密码登录，本地目录`/auth`
+- 包含签名证书 ，本地目录 `/certs`
+- 包含持久存储，本地目录 `/var/lib/registry`
+- 用户密码登录，本地目录 `/auth`
 
 先生成 https 证书
 

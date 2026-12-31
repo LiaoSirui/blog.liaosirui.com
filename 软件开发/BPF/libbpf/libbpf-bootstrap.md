@@ -2,7 +2,7 @@
 
 官方：<https://github.com/libbpf/libbpf-bootstrap>
 
-Libbpf-bootstrap的内容如下：
+Libbpf-bootstrap 的内容如下：
 
 ```text
 $ tree -d

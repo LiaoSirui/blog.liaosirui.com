@@ -8,9 +8,9 @@ LDAP 是轻量目录访问协议（Lightweight Directory Access Protocol）
 
 ## LDAP 基础概念
 
-DN（Distinguished Name），专有名称，LDAP中对象的唯一路径，一般而言由下面的几部分组成：
+DN（Distinguished Name），专有名称，LDAP 中对象的唯一路径，一般而言由下面的几部分组成：
 
-- DC（Domain component）一般为公司名，域组件，可以理解为域名的组成部分，LDAP中至少有一个DC。如 `mydomain.org` 可以表示为 `dc=mydomain,dc=org`
+- DC（Domain component）一般为公司名，域组件，可以理解为域名的组成部分，LDAP 中至少有一个 DC。如 `mydomain.org` 可以表示为 `dc=mydomain,dc=org`
 - OU（Organisation Unit）组织单元，类比公司中的部门，最多可以有四级，每级最长 32 个字符，可以为中文
 - CN（Common Name）代表一个具体实例，即具体用户的名称（非路径），为用户名或者服务器名，最长可以到 80 个字符，可以为中文
 
@@ -18,14 +18,14 @@ DN（Distinguished Name），专有名称，LDAP中对象的唯一路径，一�
 
 ### LDAP 解析
 
-举例，如果张三在 A 公司（hello.org）的 IT 部门，那么张三的 DN 为`CN=ZhangSan,OU=ITDepartment,DC=hello,DC=org`，查找顺序则由 DC 到 CN，即：
+举例，如果张三在 A 公司（hello.org）的 IT 部门，那么张三的 DN 为 `CN=ZhangSan,OU=ITDepartment,DC=hello,DC=org`，查找顺序则由 DC 到 CN，即：
 
 1. DC=org
 2. DC=hello
 3. OU=ITDepartment
 4. CN=ZhangSan
 
-此外，如果 A 公司还有子公司，假如李四在子公司（subdomain.hello.org）的销售部，那么李四的 DN 为`CN=LiSi,OU=SaleDepartment,DC=subdomain,DC=hello,DC=org`，查找顺序也是由 DC 到 CN，即：
+此外，如果 A 公司还有子公司，假如李四在子公司（subdomain.hello.org）的销售部，那么李四的 DN 为 `CN=LiSi,OU=SaleDepartment,DC=subdomain,DC=hello,DC=org`，查找顺序也是由 DC 到 CN，即：
 
 1. DC=org
 2. DC=hello
@@ -40,7 +40,7 @@ DN（Distinguished Name），专有名称，LDAP中对象的唯一路径，一�
 - BaseDN
 - 过滤规则
 
-比如指定 BaseDN 为 `DC=test.DC=local` 就是以 `DC=test.DC=local`为根往下搜索
+比如指定 BaseDN 为 `DC=test.DC=local` 就是以 `DC=test.DC=local` 为根往下搜索
 
 LDAP 搜索过滤器语法有以下子集：
 

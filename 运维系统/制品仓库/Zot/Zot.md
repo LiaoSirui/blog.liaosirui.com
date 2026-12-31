@@ -55,8 +55,8 @@ zot serve /etc/zot/config.json
 - storage.rootDirectory：镜像存储目录，确保有足够磁盘空间
 - storage.dedupe：启用去重，节省存储空间
 - storage.gc：启用垃圾回收，自动清理未引用层
-- http.address：绑定地址，`0.0.0.0`表示监听所有接口
-- log.level：日志级别，生产环境建议使用`info`
+- http.address：绑定地址，`0.0.0.0` 表示监听所有接口
+- log.level：日志级别，生产环境建议使用 `info`
 
 ## Zot 同步功能
 

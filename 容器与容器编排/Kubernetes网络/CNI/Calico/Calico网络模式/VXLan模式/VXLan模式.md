@@ -35,7 +35,7 @@ For more information on calico/node’s configuration variables, including addit
 
 ### 操作步骤
 
-VXLAN模式：
+VXLAN 模式：
 
 开启内核模块
 
@@ -45,7 +45,7 @@ lsmod |grep vxlan
 modprobe vxlan
 ```
 
-1. `DaemonSet`的`calico-node`中环境变量字段`CALICO_IPV4POOL_IPIP`
+1. `DaemonSet` 的 `calico-node` 中环境变量字段 `CALICO_IPV4POOL_IPIP`
 
 ```yaml
 - name: CALICO_IPV4POOL_IPIP
@@ -54,7 +54,7 @@ modprobe vxlan
   value: Always
 ```
 
-1. `DaemonSet`的`calico-node`中探针字段，注释`-bird-live`字段
+1. `DaemonSet` 的 `calico-node` 中探针字段，注释 `-bird-live` 字段
 
 ```yaml
 livenessProbe:
@@ -71,9 +71,9 @@ readinessProbe:
     - -felix-ready
 ```
 
-1. 保证`ConfigMap`的`calico-config`中的`calico_backend: "vxlan"`
+1. 保证 `ConfigMap` 的 `calico-config` 中的 `calico_backend: "vxlan"`
 
-通过手动修改`calico-node`的`DaemonSet`，修改字段`IP_AUTODETECTION_METHOD`
+通过手动修改 `calico-node` 的 `DaemonSet`，修改字段 `IP_AUTODETECTION_METHOD`
 
 ```yaml
 - name: IP_AUTODETECTION_METHOD

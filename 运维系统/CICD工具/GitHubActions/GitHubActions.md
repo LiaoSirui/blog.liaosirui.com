@@ -28,7 +28,7 @@ GitHub Actions 是一种持续集成和持续交付 (CI/CD) 平台，可用于�
 
 GitHub Actions 的配置文件叫做 workflow 文件，存放在代码仓库的 `.github/workflows` 目录
 
-workflow 文件采用 YAML 格式，文件名可以任意取，但是后缀名统一为 `.yml`，比如`foo.yml`
+workflow 文件采用 YAML 格式，文件名可以任意取，但是后缀名统一为 `.yml`，比如 `foo.yml`
 
 一个库可以有多个 workflow 文件，GitHub 只要发现 `.github/workflows` 目录里面有 `.yml` 文件，就会自动运行该文件
 

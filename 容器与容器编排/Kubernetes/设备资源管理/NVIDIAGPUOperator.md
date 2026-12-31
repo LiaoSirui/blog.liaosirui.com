@@ -36,7 +36,7 @@ NVIDIA Device Plugin 用于实现将 GPU 设备以 Kubernetes 扩展资源的方
 
 默认情况下，GPU Operator 的操作组件会部署在集群中所有 GPU 工作节点上。GPU 工作节点通过标签 `feature.node.kubernetes.io/pci-10de.present=true` 进行识别，其中 `0x10de` 是分配给 NVIDIA 的 PCI 供应商 ID。
 
-要禁止操作组件在某个 GPU 工作节点上部署，可以为该节点添加标签`nvidia.com/gpu.deploy.operands=false`：
+要禁止操作组件在某个 GPU 工作节点上部署，可以为该节点添加标签 `nvidia.com/gpu.deploy.operands=false`：
 
 ```bash
 kubectl label nodes $NODE nvidia.com/gpu.deploy.operands=false

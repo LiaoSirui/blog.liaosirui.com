@@ -86,7 +86,7 @@ services:
 
 关闭证书校验
 
-Office内部的nodejs的配置：在容器内 `/etc/onlyoffice/documentserver/default.json` 中大致 159 行左右将 rejectUnauthorized 的值改为 false，然后重启服务即可：
+Office 内部的 nodejs 的配置：在容器内 `/etc/onlyoffice/documentserver/default.json` 中大致 159 行左右将 rejectUnauthorized 的值改为 false，然后重启服务即可：
 
 ```json
 "requestDefaults": {
@@ -101,7 +101,7 @@ Office内部的nodejs的配置：在容器内 `/etc/onlyoffice/documentserver/de
 
 导入字体
 
-Win10 系统提取中文字体的方法：控制面板——搜字体——查看安装的字体——再在搜索栏输入中文 2个字，这些就是需要的中文字体了。首次加载会比较慢，因为加载中文字体，一般达到 50M 以上。
+Win10 系统提取中文字体的方法：控制面板——搜字体——查看安装的字体——再在搜索栏输入中文 2 个字，这些就是需要的中文字体了。首次加载会比较慢，因为加载中文字体，一般达到 50M 以上。
 
 将当前文件夹 `C:\Users\Administrator\` 下的 `winfont` 文件夹内的字体全部拷贝到容器的文件夹 `/usr/share/fonts/truetype` 中
 

@@ -4,7 +4,7 @@
 
 ![image-20250616112020635](./.assets/Grafana基础概念/image-20250616112020635.png)
 
-[Grafana官网 - Dashboards 模块](https://grafana.com/grafana/dashboards) 提供了下载 Dashboard 模板的功能
+[Grafana 官网 - Dashboards 模块](https://grafana.com/grafana/dashboards) 提供了下载 Dashboard 模板的功能
 
 Dashboards 里有许多各种类型的 Dashboard 面板，例如 JVM 监控、MySQL 数据库监控等。只需找到合适自己的监控面板，之后根据 ID 添加即可
 
@@ -84,7 +84,7 @@ Grafana 现在支持 Pie Chart 饼状图面板可视化
 
 ## Row Panel 行面板
 
-- 可以支一些面板进行分类，有一个title，然后展开或者折叠。如果面板比较多，这样还是挺有好处，可以把当前不关心的监控面板先折叠。
+- 可以支一些面板进行分类，有一个 title，然后展开或者折叠。如果面板比较多，这样还是挺有好处，可以把当前不关心的监控面板先折叠。
 
 - 另外这种是懒加载的，只有展示的时候，才会加载数据，如果指标太多，只展开自己关注的面板，在性能上也能降低一些影响。
 

@@ -23,7 +23,7 @@ sort buffer size 和 max_sort_length 之间的关系：
 
 SORT_BUFFER_SIZE 是固定，MAX_SORT_LENGTH 越大，则支持的容纳的行数就越少
 
-对于 MAX_SORT_LENGTH，调整的后的对 于ORDER BY 的执行的时间的变化，这里的 sort_buffer_size 的配置是 20MB
+对于 MAX_SORT_LENGTH，调整的后的对 于 ORDER BY 的执行的时间的变化，这里的 sort_buffer_size 的配置是 20MB
 
 ![image-20230516180920967](.assets/MY-013131ER_SERVER_OUT_OF_SORTMEMORY/image-20230516180920967.png)
 

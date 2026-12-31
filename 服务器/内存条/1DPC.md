@@ -1,6 +1,6 @@
 1DPC（每通道只插一根内存条）
 
-现在的主流的台式机 CPU 内存控制器都支持双内存通道，一个内存通道可以接多个内存条。一个通道一根内存条叫做 1DPC（1 DIMM per Channel）；一个通道两根内存条叫做 2DPC（2 DIMM per Channel）；一个通道三根内存条叫做3DPC（3 DIMM per Channel，现在基本不再支持）
+现在的主流的台式机 CPU 内存控制器都支持双内存通道，一个内存通道可以接多个内存条。一个通道一根内存条叫做 1DPC（1 DIMM per Channel）；一个通道两根内存条叫做 2DPC（2 DIMM per Channel）；一个通道三根内存条叫做 3DPC（3 DIMM per Channel，现在基本不再支持）
 
 ![Figure 1: DPC configurations and channels](./.assets/1DPC/01-Memory-configuration-511x300.png)
 

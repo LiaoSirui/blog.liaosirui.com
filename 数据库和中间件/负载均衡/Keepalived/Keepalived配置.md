@@ -46,13 +46,13 @@ static_routes {
 
 ```
 
-## VRRPD配置
+## VRRPD 配置
 
 包括三个类:
 
-1. VRRP同步组(synchroization group)
-2. VRRP实例(VRRP Instance)
-3. VRRP脚本
+1. VRRP 同步组(synchroization group)
+2. VRRP 实例(VRRP Instance)
+3. VRRP 脚本
 
 ```config
 # VRRP同步组(synchroization group)配置范例

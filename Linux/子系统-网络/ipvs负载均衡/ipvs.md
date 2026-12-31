@@ -8,7 +8,7 @@ ipvs 可以将基于 TCP 和 UDP 的服务请求转发到真实服务器上，�
 
 ### ipvs vs. iptables
 
-知道`kube-proxy`支持 iptables 和 ipvs 两种模式， 在`kubernetes` v1.8 中引入了 ipvs 模式，在 v1.9 中处于 beta 阶段，在 v1.11 中已经正式可用了。iptables 模式在 v1.1 中就添加支持了，从 v1.2 版本开始 iptables 就是 kube-proxy 默认的操作模式，ipvs 和 iptables 都是基于`netfilter`的，那么 ipvs 模式和 iptables 模式之间有哪些差异呢？
+知道 `kube-proxy` 支持 iptables 和 ipvs 两种模式， 在 `kubernetes` v1.8 中引入了 ipvs 模式，在 v1.9 中处于 beta 阶段，在 v1.11 中已经正式可用了。iptables 模式在 v1.1 中就添加支持了，从 v1.2 版本开始 iptables 就是 kube-proxy 默认的操作模式，ipvs 和 iptables 都是基于 `netfilter` 的，那么 ipvs 模式和 iptables 模式之间有哪些差异呢？
 
 - ipvs 为大型集群提供了更好的可扩展性和性能
 - ipvs 支持比 iptables 更复杂的复制均衡算法（最小负载、最少连接、加权等等）
@@ -16,9 +16,9 @@ ipvs 可以将基于 TCP 和 UDP 的服务请求转发到真实服务器上，�
 
 ### ipvs 依赖 iptables
 
-ipvs 会使用 iptables 进行包过滤、SNAT、masquared(伪装)。具体来说，ipvs 将使用`ipset`来存储需要`DROP`或`masquared`的流量的源或目标地址，以确保 iptables 规则的数量是恒定的，这样就不需要关心我们有多少服务
+ipvs 会使用 iptables 进行包过滤、SNAT、masquared(伪装)。具体来说，ipvs 将使用 `ipset` 来存储需要 `DROP` 或 `masquared` 的流量的源或目标地址，以确保 iptables 规则的数量是恒定的，这样就不需要关心我们有多少服务
 
-## LVS调度算法
+## LVS 调度算法
 
 ### 轮叫调度 rr
 

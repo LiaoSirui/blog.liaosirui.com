@@ -37,7 +37,7 @@ Kubernetes 对节点上的所有镜像提供生命周期管理服务，这里的
 
 对于普通容器，主要根据 MaxPerPodContainer 与 MaxContainers 的设置，按照 LRU 策略，从 Pod 的死亡容器列表删除一定数量的容器，直到满足配置需求；对于 sandbox 容器，按照每个 Pod 保留一个的原则清理多余的死亡 sandbox；对于日志目录，只要没有 Pod 与之关联了就将其删除。Kubelet 的容器垃圾回收只针对 Pod 容器，非 Kubelet Pod 容器（比如通过 docker run 启动的容器）不会被主动清理。
 
-<img src="./.assets/镜像和容器GC/624219-20230628081827847-2118565479.png" alt="img" style="zoom:67%;" />
+<img src="./.assets/镜像和容器 GC/624219-20230628081827847-2118565479.png" alt="img" style="zoom:67%;" />
 
 到达 GC 时间点时，具体的 GC 过程如下：
 

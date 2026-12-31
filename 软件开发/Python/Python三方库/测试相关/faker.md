@@ -1,6 +1,6 @@
 ## Python 测试数据生成库
 
-Faker 是一个 Python软件包，可以成伪造数据。 无论是需要导入数据库，创建美观的 XML 文档，填充数据进行压力测试
+Faker 是一个 Python 软件包，可以成伪造数据。 无论是需要导入数据库，创建美观的 XML 文档，填充数据进行压力测试
 
 - <https://github.com/joke2k/faker>
 - <https://faker.readthedocs.io/>

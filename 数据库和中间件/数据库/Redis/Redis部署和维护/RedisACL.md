@@ -45,8 +45,8 @@ Redis 客户端默认使用用户 default
 - `~<pattern>`：将指定的键模式添加到用户可访问的键模式列表中，键模式是指符合 `Glob` 风格模式（快速匹配字符串的正则表达式）的键。用户具有匹配该模式的键的读写权限，示例：`~objects:*` 。
 - `%R~<pattern>`：类似于常规键模式，但仅授予读取的权限。
 - `%W~<pattern>`：类似于常规键模式，但仅授予写入的权限。
-- `%RW~<pattern>`：`~<pattern>`的别名。
-- `allkeys`：`~*`的别名，允许用户访问所有键。
+- `%RW~<pattern>`：`~<pattern>` 的别名。
+- `allkeys`：`~*` 的别名，允许用户访问所有键。
 - `resetkeys`：移除所有键模式。
 
 允许和禁用 Pub/Sub 频道
@@ -57,11 +57,11 @@ Redis 客户端默认使用用户 default
 
 ### 命令分组
 
-- `admin`：管理命令，普通应用程序永远不会需要使用这些命令。包括`REPLICAOF`、`CONFIG`、`DEBUG`、`SAVE`、`MONITOR`、`ACL`、`SHUTDOWN`等。
-- `dangerous`：可能危险的命令（每个命令都因为各种原因需要谨慎考虑）。这包括`FLUSHALL`、`MIGRATE`、`RESTORE`、`SORT`、`KEYS、CLIENT`、`DEBUG`、`INFO`、`CONFIG`、`SAVE`、`REPLICAOF`等。
-- `connection`： 影响连接或其他连接的命令。这包括`AUTH`、`SELECT`、`COMMAND`、`CLIENT`、`ECHO`、`PING`等。
+- `admin`：管理命令，普通应用程序永远不会需要使用这些命令。包括 `REPLICAOF`、`CONFIG`、`DEBUG`、`SAVE`、`MONITOR`、`ACL`、`SHUTDOWN` 等。
+- `dangerous`：可能危险的命令（每个命令都因为各种原因需要谨慎考虑）。这包括 `FLUSHALL`、`MIGRATE`、`RESTORE`、`SORT`、`KEYS、CLIENT`、`DEBUG`、`INFO`、`CONFIG`、`SAVE`、`REPLICAOF` 等。
+- `connection`： 影响连接或其他连接的命令。这包括 `AUTH`、`SELECT`、`COMMAND`、`CLIENT`、`ECHO`、`PING` 等。
 - `blocking`：可能会阻塞连接，直到被另一个命令释放。
-- `fast `： 快速`O(1)`命令。可能会根据参数数量进行循环，但不会根据键中的元素数量进行循环。
+- `fast `： 快速 `O(1)` 命令。可能会根据参数数量进行循环，但不会根据键中的元素数量进行循环。
 - `bitmap`：与位图相关的命令
 - `list` ：与列表相关的命令。
 - `set` ：与集合相关的命令。
@@ -72,12 +72,12 @@ Redis 客户端默认使用用户 default
 - `hash` ：与哈希相关的命令。
 - `hyperloglog` ： 与 `HyperLogLog` 相关的命令。
 - `pubsub`： 与发布/订阅相关的命令。
-- `transaction` ： 与`WATCH/MULTI/EXEC`相关的命令。
+- `transaction` ： 与 `WATCH/MULTI/EXEC` 相关的命令。
 - `scripting` ：与脚本相关的命令。
 - `slow` ：所有不是快速命令的命令。
 - `write`： 向键（值或元数据）写入。
 - `read` ： 从键（值或元数据）读取。请注意，不与键交互的命令既不属于读取也不属于写入类别。
-- `keyspace`： 以类型无关的方式对键、数据库或它们的元数据进行写入或读取。包括`DEL`、`RESTORE`、`DUMP`、`RENAME`、`EXISTS`、`DBSIZE`、`KEYS`、`EXPIR`E、`TTL`、`FLUSHALL`等。可能会修改键空间、键或元数据的命令也将具有写入（`write`）类别。仅读取键空间、键或元数据的命令将具有读取（`read`）类别。
+- `keyspace`： 以类型无关的方式对键、数据库或它们的元数据进行写入或读取。包括 `DEL`、`RESTORE`、`DUMP`、`RENAME`、`EXISTS`、`DBSIZE`、`KEYS`、`EXPIR`E、`TTL`、`FLUSHALL` 等。可能会修改键空间、键或元数据的命令也将具有写入（`write`）类别。仅读取键空间、键或元数据的命令将具有读取（`read`）类别。
 
 ### 使用 ACL SETUSER
 

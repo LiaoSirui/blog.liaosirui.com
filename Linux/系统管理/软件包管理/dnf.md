@@ -6,7 +6,7 @@ DNF 包管理器作为 YUM 包管理器的升级替代品，它能自动完成�
 
 ## 在旧的发行版中安装 DNF 包管理器
 
-DNF 并未默认安装在 RHEL 或 CentOS 7系统中，为了安装 DNF ，必须先安装并启用 epel-release 依赖。
+DNF 并未默认安装在 RHEL 或 CentOS 7 系统中，为了安装 DNF ，必须先安装并启用 epel-release 依赖。
 
 在系统中执行以下命令：
 

@@ -14,7 +14,7 @@
 - 实现 Cilium native-routing 功能
 - 支持 L3 层网络通信
 
-<img src="./.assets/BGP模式/90fb225514eb96aa9d2abbe502af3f37.png" alt="img" style="zoom: 50%;" />
+<img src="./.assets/BGP 模式/90fb225514eb96aa9d2abbe502af3f37.png" alt="img" style="zoom: 50%;" />
 
 在不改变 IDC 机房内部网络拓扑的情况下，接入层交换机和核心层交换机建立 BGP 连接，借助于机房内部已有的路由策略实现。针对 Node  所处的物理位置分配 PodCIDR，每个节点将 PodCIDR 通过 BGP 协议宣告给接入层交换机，实现全网通信的能力。
 
@@ -24,7 +24,7 @@
 2. 核心层交换机和接入层交换机之间的每个路由器单独占用一个 AS，物理直连，跑 BGP 协议。核心层交换机可以感知到全网的路由信息，接入层交换机可以感知与自己直连的 Node 上的路由信息。
 3. 每个 Node 上只有一条默认路由，直接指向接入层交换机。同一个接入层交换机下的 Node 通信下一跳指向对端。
 
-> TOR（Top of Rack）指的是在每个服务器机柜上部署1～2台交换机，服务器直接接入到本机柜的交换机上，实现服务器与交换机在机柜内的互联。
+> TOR（Top of Rack）指的是在每个服务器机柜上部署 1～2 台交换机，服务器直接接入到本机柜的交换机上，实现服务器与交换机在机柜内的互联。
 
 ## 邻居发现
 
@@ -32,15 +32,15 @@
 
 （1）通过接入层交换机实现动态邻居发现
 
-接入层交换机充当边界路由器，并开启 Dynamic Neighbors 功能，路由器具体开启 Dynamic Neighbors 配置参考官方文档。Node上的 BGP 服务主动与接入层交换机建立 iBGP 连接，并宣告本地路由，接入层交换机将学习到的路由宣告给整个数据机房内部。
+接入层交换机充当边界路由器，并开启 Dynamic Neighbors 功能，路由器具体开启 Dynamic Neighbors 配置参考官方文档。Node 上的 BGP 服务主动与接入层交换机建立 iBGP 连接，并宣告本地路由，接入层交换机将学习到的路由宣告给整个数据机房内部。
 
-<img src="./.assets/BGP模式/8e5a2049fa1b7691db1a6748b68585b2.png" alt="img" style="zoom:50%;" />
+<img src="./.assets/BGP 模式/8e5a2049fa1b7691db1a6748b68585b2.png" alt="img" style="zoom:50%;" />
 
 （2）通过 RR 实现动态邻居发现
 
-物理交换机或者 Node 节点充当反射路由器 RR，反射路由器与接入层交换机建立 iBGP 连接，Node 节点上的 BGP  服务与反射路由器建立连接。Node上的BGP服务将本地路由宣告给 RR，RR 反射到接入层交换机，接入层交换机接着宣告给整个数据机房内部。
+物理交换机或者 Node 节点充当反射路由器 RR，反射路由器与接入层交换机建立 iBGP 连接，Node 节点上的 BGP  服务与反射路由器建立连接。Node 上的 BGP 服务将本地路由宣告给 RR，RR 反射到接入层交换机，接入层交换机接着宣告给整个数据机房内部。
 
-<img src="./.assets/BGP模式/f8a355f3795976cb4cd1142e33404a0f.png" alt="img" style="zoom:50%;" />
+<img src="./.assets/BGP 模式/f8a355f3795976cb4cd1142e33404a0f.png" alt="img" style="zoom:50%;" />
 
 ## 下一跳
 
@@ -49,11 +49,11 @@
 - 同一个接入层交换机下通信链路：10.2.0.2 节点与 10.2.0.3 节点处在同一个接入层交换机下，具备二层连通，报文经过封装后不经过三层转发直接被送到对端。
 - 不同接入层交换机之间通信链路：10.2.0.2 节点与 10.3.0.3 节点处在不同的接入层交换机下，报文需要经过接入层交换机和核心交换机路由后才能到达对端。
 
-<img src="./.assets/BGP模式/6179f786fec83bfb6a677b43d52dc2c0.png" alt="img" style="zoom:50%;" />
+<img src="./.assets/BGP 模式/6179f786fec83bfb6a677b43d52dc2c0.png" alt="img" style="zoom:50%;" />
 
 ## 优雅重启
 
-BGP 是基于 TCP 实现的路由协议，TCP 连接异常断开后，开启 Graceful Restart 功能的交换机不会删除 RIB 和  FIB，仍然按照原有的转发表项转发报文，并启动 RIB 路由老化定时器。BGP Peer 需要两端同时开启 Graceful Restart  功能才能生效，Graceful Restart可以有效防止 BGP 链路震荡，提升底层网络的可用性。
+BGP 是基于 TCP 实现的路由协议，TCP 连接异常断开后，开启 Graceful Restart 功能的交换机不会删除 RIB 和  FIB，仍然按照原有的转发表项转发报文，并启动 RIB 路由老化定时器。BGP Peer 需要两端同时开启 Graceful Restart  功能才能生效，Graceful Restart 可以有效防止 BGP 链路震荡，提升底层网络的可用性。
 
 ## IPAM
 

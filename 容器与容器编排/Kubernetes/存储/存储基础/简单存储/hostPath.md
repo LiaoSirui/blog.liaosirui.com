@@ -112,7 +112,7 @@ pvc-hostpath   Bound    pv-hostpath   10Gi       RWO            manual         6
 
 ```
 
-输出结果表明该 PVC 绑定了到了上面创建的 `pv-hostpath` 这个 PV 上面了，这里虽然声明的3G的容量，但是由于 PV 里面是 10G，所以显然也是满足要求的。
+输出结果表明该 PVC 绑定了到了上面创建的 `pv-hostpath` 这个 PV 上面了，这里虽然声明的 3G 的容量，但是由于 PV 里面是 10G，所以显然也是满足要求的。
 
 ### 创建 Pod 使用 PVC
 

@@ -1,10 +1,10 @@
 ## Java 程序无法访问
 
-Java下载地址：<https://www.java.com/zh_CN/download/mac_download.jsp>
+Java 下载地址：<https://www.java.com/zh_CN/download/mac_download.jsp>
 
 （1）从 Java 8 Update 131 发行版开始，使用 MD5withRSA 或 MD5withDSA 算法签名的应用程序被视为未签名。
 
-未签名的应用程序请求不受限制地访问系统。 以下资源使用弱签名算法MD5withRSA 进行签名，并被视为未签名。
+未签名的应用程序请求不受限制地访问系统。 以下资源使用弱签名算法 MD5withRSA 进行签名，并被视为未签名。
 
 `C:\Program Files\JAVA\jre...\lib\security\java.security` 注释掉以“jdk.jar”开头的行，如下例所示 -
 

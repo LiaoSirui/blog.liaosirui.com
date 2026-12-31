@@ -1,5 +1,5 @@
 
-k8s、docker 等很多功能、特性需要较新的linux内核支持，所以有必要在集群部署前对内核进行升级。
+k8s、docker 等很多功能、特性需要较新的 linux 内核支持，所以有必要在集群部署前对内核进行升级。
 
 ## 查看当前信息
 
@@ -81,7 +81,7 @@ awk -F\' '$1=="menuentry " {print i++ " : " $2}' /boot/efi/EFI/centos/grub.cfg
 3 : CentOS Linux (0-rescue-ab25e83b1f644417b54070dca48529a4) 7 (Core)
 ```
 
-默认启动的顺序是从0开始，新内核是从头插入，所以需要选择 0。
+默认启动的顺序是从 0 开始，新内核是从头插入，所以需要选择 0。
 
 ```bash
 grub2-set-default 0

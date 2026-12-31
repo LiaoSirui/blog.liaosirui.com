@@ -45,11 +45,11 @@ https://commandnotfound.cn/linux/1/113/arptables-%E5%91%BD%E4%BB%A4
 
 
 
-arping 命令是用于发送 arp 请求到一个相邻主机的工具，arping使用arp数据包，通过ping命令检查设备上的硬件地址。
+arping 命令是用于发送 arp 请求到一个相邻主机的工具，arping 使用 arp 数据包，通过 ping 命令检查设备上的硬件地址。
 
-能够测试一个ip地址是否是在网络上已经被使用，并能够获取更多设备信息。功能类似于ping。
+能够测试一个 ip 地址是否是在网络上已经被使用，并能够获取更多设备信息。功能类似于 ping。
 
-arping命令选项：
+arping 命令选项：
 
 ```
 -b：用于发送以太网广播帧（FFFFFFFFFFFF）。arping一开始使用广播地址，在收到响应后就使用unicast地址。
@@ -73,7 +73,7 @@ arping -I ethN x.x.x.x
 
 命令检测地址冲突
 
-- 如果没有任何输出，则表示本IP地址无冲突
+- 如果没有任何输出，则表示本 IP 地址无冲突
 - 如果有冲突的话，该命令会显示冲突的 IP 地址使用的 MAC 地址
 
 ## arptables

@@ -1,6 +1,6 @@
-有时候经常会有个别容器占用磁盘空间特别大, 这个时候就需要通过docker overlay2目录名查找对应容器名
+有时候经常会有个别容器占用磁盘空间特别大, 这个时候就需要通过 docker overlay2 目录名查找对应容器名
 
-先进入overlay2的目录，这个目录可以通过docker的配置文件（/etc/docker/daemon.json）内找到。然后看看谁占用空间比较多。
+先进入 overlay2 的目录，这个目录可以通过 docker 的配置文件（/etc/docker/daemon.json）内找到。然后看看谁占用空间比较多。
 
 首先进入到 `/var/lib/docker/overlay2` 目录下,查看谁占用的较多
 

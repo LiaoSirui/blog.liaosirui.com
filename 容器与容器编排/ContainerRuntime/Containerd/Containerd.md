@@ -23,8 +23,8 @@ Containerd 是从 Docker 中分离出的容器运行时，与 runc 一样被分�
 
 Docker 公司与 CoreOS 和 Google 共同创建了 OCI (Open Container Initial) 并提供了两种规范：
 
-- 镜像规范 (<https://github.com/opencontainers/image-spec>) 镜像规范定义了OCI镜像的标准，high level 运行时将会下载一个OCI 镜像，并把它解压成 OCI 运行时文件系统包（filesystem bundle），例如制定镜像格式、操作等
-- 运行时规范 (<https://github.com/opencontainers/runtime-spec>)：描述了如何从OCI 运行时文件系统包运行容器程序，并且定义它的配置、运行环境和生命周期，如何为新容器设置命名空间（namepsaces）和控制组（cgroups），以及挂载根文件系统等等操作，都是在这里定义的。它的一个参考实现是runC（低层级运行时 - Low-level Runtime）除它以外也有很多其他的运行时遵循 OCI 标准，例如 kata-runtime。
+- 镜像规范 (<https://github.com/opencontainers/image-spec>) 镜像规范定义了 OCI 镜像的标准，high level 运行时将会下载一个 OCI 镜像，并把它解压成 OCI 运行时文件系统包（filesystem bundle），例如制定镜像格式、操作等
+- 运行时规范 (<https://github.com/opencontainers/runtime-spec>)：描述了如何从 OCI 运行时文件系统包运行容器程序，并且定义它的配置、运行环境和生命周期，如何为新容器设置命名空间（namepsaces）和控制组（cgroups），以及挂载根文件系统等等操作，都是在这里定义的。它的一个参考实现是 runC（低层级运行时 - Low-level Runtime）除它以外也有很多其他的运行时遵循 OCI 标准，例如 kata-runtime。
 
 文件系统束(filesystem bundle)：定义了一种将容器编码为文件系统束的格式，即以某种方式组织的一组文件，并包含所有符合要求的运行时对其执行所有标准操作的必要数据和元数据，即 config.json 与 根文件系统。
 
@@ -41,11 +41,11 @@ Docker、Google 等开源了用于运行容器的工具和库 runC 作为 OCI �
 
 ![img](.assets/runtime.png"  />
 
-主要关注如何与操作系统资源交互和创建并运行容器。目前常见的 low-level runtime有：
+主要关注如何与操作系统资源交互和创建并运行容器。目前常见的 low-level runtime 有：
 
 - lmctfy -- Google 的一个项目它是 Borg 使用的容器运行时。
-- runc -- 目前使用最广泛的容器运行时。它最初是作为 Docker 的一部分开发的，后来被提取出来作为一个单独的工具和库，其实现了 OCI 规范包含 config.json文件和容器的根文件系统。
-- rkt -- CoreOS 开发的 Docker/runc 的一个流行替代方案，提供了其他 low-level runtime（如runc）所提供的所有特性。
+- runc -- 目前使用最广泛的容器运行时。它最初是作为 Docker 的一部分开发的，后来被提取出来作为一个单独的工具和库，其实现了 OCI 规范包含 config.json 文件和容器的根文件系统。
+- rkt -- CoreOS 开发的 Docker/runc 的一个流行替代方案，提供了其他 low-level runtime（如 runc）所提供的所有特性。
 
 主要负责传输和管理容器镜像，解压镜像，并传递给 low-level runtime 来运行容器。目前主流的 high-level runtime 有：
 
@@ -63,7 +63,7 @@ CRI 是 Kubernetes 定义的一组 gRPC 服务。Kubelet 作为客户端，基�
 
 CRI 接口客户端工具：
 
-- ctr: 是containerd本身的 CLI (<https://github.com/containerd/containerd/tree/master/cmd/ctr>)
+- ctr: 是 containerd 本身的 CLI (<https://github.com/containerd/containerd/tree/master/cmd/ctr>)
 - crictl: 是 Kubernetes 社区定义的专门 CLI 工具 (<https://github.com/kubernetes-sigs/cri-tools>)
 
 ## CRI 的架构
@@ -111,7 +111,7 @@ Containerd 仍然采用标准的 C/S 架构，服务端通过 GRPC 协议提供�
 - Bundle : 在 Containerd 中，Bundle 包含了配置、元数据和根文件系统数据，可以理解为容器的文件系统。而 Bundle 子系统允许用户从镜像中提取和打包 Bundles。
 - Runtime : Runtime 子系统用来执行 Bundles，比如创建容器。
 
-其中，每一个子系统的行为都由一个或多个模块协作完成（架构图中的 Core 部分）。每一种类型的模块都以插件的形式集成到 Containerd 中，而且插件之间是相互依赖的。例如，上图中的每一个长虚线的方框都表示一种类型的插件，包括 Service Plugin、Metadata Plugin、GC Plugin、Runtime Plugin 等，其中Service Plugin 又会依赖 Metadata Plugin、GC Plugin 和 Runtime Plugin。每一个小方框都表示一个细分的插件，例如 Metadata Plugin 依赖 Containers Plugin、Content Plugin 等。
+其中，每一个子系统的行为都由一个或多个模块协作完成（架构图中的 Core 部分）。每一种类型的模块都以插件的形式集成到 Containerd 中，而且插件之间是相互依赖的。例如，上图中的每一个长虚线的方框都表示一种类型的插件，包括 Service Plugin、Metadata Plugin、GC Plugin、Runtime Plugin 等，其中 Service Plugin 又会依赖 Metadata Plugin、GC Plugin 和 Runtime Plugin。每一个小方框都表示一个细分的插件，例如 Metadata Plugin 依赖 Containers Plugin、Content Plugin 等。
 
 总之，万物皆插件，插件就是模块，模块就是插件。
 

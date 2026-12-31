@@ -38,7 +38,7 @@ TORTOISE_ORM = {
 aerich init -t db.TORTOISE_ORM
 ```
 
-生成后会生成一个`aerich.ini`文件和一个`migrations`文件夹
+生成后会生成一个 `aerich.ini` 文件和一个 `migrations` 文件夹
 
 ```bash
 aerich init-db

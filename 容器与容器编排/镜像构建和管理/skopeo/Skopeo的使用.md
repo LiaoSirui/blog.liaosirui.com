@@ -8,7 +8,7 @@ skopeo 是一个命令行实用程序，可对容器映像和映像存储库执�
 
 如果不想使用 docker 进行 images 镜像拉取上传，可以使用 skopeo 工具来完全替代 docker-cli 来搬运镜像。
 
-skopeo 使用 API V2 Registry，例如 Docker Registry、Atomic Registry、私有Registry、本地目录和本地 OCI 镜像目录。skopeo 不需要运行守护进程，它可以执行的操作包括：
+skopeo 使用 API V2 Registry，例如 Docker Registry、Atomic Registry、私有 Registry、本地目录和本地 OCI 镜像目录。skopeo 不需要运行守护进程，它可以执行的操作包括：
 
 - 通过各种存储机制复制镜像，例如，可以在不需要特权的情况下将镜像从一个 Registry 复制到另一个 Registry
 - 检测远程镜像并查看其属性，包括其图层，无需将镜像拉到本地
@@ -279,7 +279,7 @@ busybox
 2 directories, 5 files
 ```
 
-- 将镜像从 docker 本地存储 push 到 registry B中 （实际上替代 docker push 功能）
+- 将镜像从 docker 本地存储 push 到 registry B 中 （实际上替代 docker push 功能）
 
 ```bash
 skopeo copy \

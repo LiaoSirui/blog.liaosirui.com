@@ -55,7 +55,7 @@ spec:
 
 （1）nfs-subdir-external-provisioner（nfs-client-provisioner）
 
-是一个自动配置 P V程序，它必须使用已配置的 NFS 服务器来支持通过 PVC 动态配置 PV。
+是一个自动配置 P V 程序，它必须使用已配置的 NFS 服务器来支持通过 PVC 动态配置 PV。
 
 配置的 PV 名为 `${namespace-pvcname}-{$pvname}`。
 

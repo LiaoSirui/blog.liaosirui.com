@@ -10,21 +10,21 @@
 
 这个区域定义的 `Name`、`Version` 这些字段对应的值可以在后面通过 `%{name}`,`%{version}` 这样的方式来引用，类似于 C 语言中的宏
 
-- `Summary`：用一句话概括该软件s包尽量多的信息。
+- `Summary`：用一句话概括该软件 s 包尽量多的信息。
 
 - `Name`：软件包的名字，最终 rpm 软件包是用该名字与版本号（`Version`）、释出号(`Release`）及体系号来命名软件包的，后面可使用 `%{name}` 的方式引用
 
-- `Version`：软件版本号。仅当软件包比以前有较大改变时才增加版本号，后面可使用`%{version}`引用
+- `Version`：软件版本号。仅当软件包比以前有较大改变时才增加版本号，后面可使用 `%{version}` 引用
 
 - `Release`：软件包释出号/发行号。一般我们对该软件包做了一些小的补丁的时候就应该把释出号加 1，后面可使用 `%{release}` 引用
 
 - `Packager`：打包的人（一般喜欢写个人邮箱）
 
-- `Vendor`：软件开发者的名字，发行商或打包组织的信息，例如`RedFlagCo,Ltd`
+- `Vendor`：软件开发者的名字，发行商或打包组织的信息，例如 `RedFlagCo,Ltd`
 
-- `License`：软件授权方式，通常是GPL（自由软件）或GPLv2,BSD
+- `License`：软件授权方式，通常是 GPL（自由软件）或 GPLv2,BSD
 
-- `Copyright`：软件包所采用的版权规则。具体有：`GPL（自由软件）`，`BSD`，`MIT`，`Public Domain（公共域）`，`Distributable（贡献）`，`commercial（商业）`，`Share（共享）`等，一般的开发都写 `GPL`。
+- `Copyright`：软件包所采用的版权规则。具体有：`GPL（自由软件）`，`BSD`，`MIT`，`Public Domain（公共域）`，`Distributable（贡献）`，`commercial（商业）`，`Share（共享）` 等，一般的开发都写 `GPL`。
 
 - ```
   Group
@@ -38,7 +38,7 @@
 - `Source`：源程序软件包的名字/源代码包的名字，如 `stardict-2.0.tar.gz`。可以带多个用 `Source1`、`Source2` 等源，后面也可以用 `%{source1}`、`%{source2}` 引用
 
 ```perl
-CopySource0: %{name}-boost-%{version}.tar.gz    ← 源码包名称(可以使用URL)，可以用SourceN指定多个，如配置文件
+CopySource0: %{name}-boost-%{version}.tar.gz    ← 源码包名称(可以使用 URL)，可以用 SourceN 指定多个，如配置文件
 #Patch0: some-bugs0.patch                    ← 如果需要打补丁，则依次填写
 #Patch1: some-bugs1.patch                    ← 如果需要打补丁，则依次填写
 ```
@@ -59,7 +59,7 @@ CopySource0: %{name}-boost-%{version}.tar.gz    ← 源码包名称(可以使用
 
 - `BuildArch`: 指编译的目标处理器架构，`noarch` 标识不指定，但通常都是以 `/usr/lib/rpm/marcros` 中的内容为默认值
 
-- `%description`：软件包详细说明，可写在多个行上。这样任何人使用 `rpm -qi`查询您的软件包时都可以看到它。您可以解释这个软件包做什么，描述任何警告或附加的配置指令，等等。
+- `%description`：软件包详细说明，可写在多个行上。这样任何人使用 `rpm -qi` 查询您的软件包时都可以看到它。您可以解释这个软件包做什么，描述任何警告或附加的配置指令，等等。
 
 - `URL`：软件的主页
 
@@ -122,7 +122,7 @@ fi
 
 ### RPM 包依赖
 
-依赖关系定义了一个包正常工作需要依赖的其他包，RPM在升级、安装和删除的时候会确保依赖关系得到满足。
+依赖关系定义了一个包正常工作需要依赖的其他包，RPM 在升级、安装和删除的时候会确保依赖关系得到满足。
 
 #### BuildRequires
 
@@ -148,9 +148,9 @@ CopyRequires:       libpng-devel >= 1.0.20 zlib
 CopyRequires: bzip2 = %{version}, bzip2-libs =%{version}
 ```
 
-还有例如`PreReq`、`Requires(pre)`、`Requires(post)`、`Requires(preun)`、`Requires(postun)`、`BuildRequires`等都是针对不同阶段的依赖指定。
+还有例如 `PreReq`、`Requires(pre)`、`Requires(post)`、`Requires(preun)`、`Requires(postun)`、`BuildRequires` 等都是针对不同阶段的依赖指定。
 
-关于`pre`、`post`、`preun`、`postun`含义理解，感觉`post`有一种“完成”的意思：
+关于 `pre`、`post`、`preun`、`postun` 含义理解，感觉 `post` 有一种“完成”的意思：
 
 ```perl
 Copy# 安装前执行的脚本，语法和shell脚本的语法相同
@@ -189,7 +189,7 @@ Copy%{_tmppath}/%{name}-%{version}-%{release}-root
 
 这个阶段是「预处理」，通常用来执行一些解开源程序包的命令，为下一步的编译安装作准备。
 
-`%prep` 和下面的 `%build`，`%install` 段一样，除了可以执行 rpm 所定义的宏命令（以`%`开头）以外，还可以执行 `SHELL` 命令，命令可以有很多行，如我们常写的 `tar` 解包命令。功能上类似于 `./configure`。
+`%prep` 和下面的 `%build`，`%install` 段一样，除了可以执行 rpm 所定义的宏命令（以 `%` 开头）以外，还可以执行 `SHELL` 命令，命令可以有很多行，如我们常写的 `tar` 解包命令。功能上类似于 `./configure`。
 
 `%prep` 阶段进行实际的打包准备工作，它是使用节前缀 `%prep` 表示的。主要功能有：
 
@@ -218,7 +218,7 @@ Copy%prep
 Copy%setup -n %{name}-%{version} #把源码包解压并放好
 ```
 
-主要的用途就是将 `%sourcedir` 目录下的源代码解压到 `%builddir` 目录下，也就是将`~/rpmbuild/SOURCES` 里的包解压到 `~/rpmbuild/BUILD/%{name}-%{version}` 中。一般用 `%setup -c` 就可以了，但有两种情况：
+主要的用途就是将 `%sourcedir` 目录下的源代码解压到 `%builddir` 目录下，也就是将 `~/rpmbuild/SOURCES` 里的包解压到 `~/rpmbuild/BUILD/%{name}-%{version}` 中。一般用 `%setup -c` 就可以了，但有两种情况：
 
 - 一就是同时编译多个源码包，
 - 二就是源码的 tar 包的名称与解压出来的目录不一致，此时，就需要使用 `-n` 参数指定一下。
@@ -241,7 +241,7 @@ Copy%setup 不加任何选项，仅将软件包打开。
 
 应该 `-q` 参数给 `%setup` 宏。这会显著减少编译日志文件的输出，尤其是源代码包会解压出一堆文件的时候。
 
-在 `~/rmpbuild/BUILD/%{name}-%{version}` 目录中进行 ，使用标准写法，会引用`/usr/lib/rpm/marcros` 中定义的参数。
+在 `~/rmpbuild/BUILD/%{name}-%{version}` 目录中进行 ，使用标准写法，会引用 `/usr/lib/rpm/marcros` 中定义的参数。
 
 ### %patch
 
@@ -249,8 +249,8 @@ Copy%setup 不加任何选项，仅将软件包打开。
 
 通常补丁都会一起在源码 `tar.gz` 包中，或放到 `SOURCES` 目录下。一般参数为：
 
-- `%patch -p1` 使用前面定义的 `Patch` 补丁进行，`-p1`是忽略 `patch` 的第一层目录
-- `%Patch2 -p1 -b xxx.patch`打上指定的补丁，`-b`是指生成备份文件
+- `%patch -p1` 使用前面定义的 `Patch` 补丁进行，`-p1` 是忽略 `patch` 的第一层目录
+- `%Patch2 -p1 -b xxx.patch` 打上指定的补丁，`-b` 是指生成备份文件
 
 ## %build 阶段
 
@@ -270,7 +270,7 @@ Copy%configure
 make %{?_smp_mflags} OPTIMIZE="%{optflags}"           ← 多核则并行编译
 ```
 
-`%configure` 这个不是关键字，而是 rpm 定义的标准宏命令。意思是执行源代码的`configure`配置。会自动将 `prefix` 设置成 `/usr`。
+`%configure` 这个不是关键字，而是 rpm 定义的标准宏命令。意思是执行源代码的 `configure` 配置。会自动将 `prefix` 设置成 `/usr`。
 
 这个 `%{?_smp_mflags} %{optflags}` 是什么意思呢？
 
@@ -285,8 +285,8 @@ $ rpm --eval "%{optflags}"
 
 > 都是一些优化参数
 
-- [Linux kernel 笔记 （26）——利用“make -j”提高编译`kernel`速度](https://nanxiao.me/linux-kernel-note-26-make-j/)
-- [CSDB-make -j4是什么意思](https://bbs.csdn.net/topics/380072770)
+- [Linux kernel 笔记 （26）——利用“make -j”提高编译 `kernel` 速度](https://nanxiao.me/linux-kernel-note-26-make-j/)
+- [CSDB-make -j4 是什么意思](https://bbs.csdn.net/topics/380072770)
 
 ## %install 阶段
 
@@ -323,9 +323,9 @@ Copyinstall -d $RPM_BUILD_ROOT/
 cp -a * $RPM_BUILD_ROOT/
 ```
 
-其中 `%{buildroot}` 和 `$RPMBUILDROOT` 是等价的， `%{buildroot}`必须全部用小写，不然要报错。
+其中 `%{buildroot}` 和 `$RPMBUILDROOT` 是等价的， `%{buildroot}` 必须全部用小写，不然要报错。
 
-注意区分 `$RPM_BUILD_ROOT`和 `$RPM_BUILD_DIR`：
+注意区分 `$RPM_BUILD_ROOT` 和 `$RPM_BUILD_DIR`：
 
 - `$RPM_BUILD_ROOT` 是指开头定义的 `BuildRoot`，是 `%file` 需要的。
 - `$RPM_BUILD_DIR` 通常就是指 `~/rpmbuild/BUILD`
@@ -345,7 +345,7 @@ cp -a * $RPM_BUILD_ROOT/
 
 ## %files 阶段
 
-本段是文件段，主要用来说明会将 `%{buildroot}` 目录下的哪些文件和目录最终打包到rpm包里。定义软件包所包含的文件，分为三类：
+本段是文件段，主要用来说明会将 `%{buildroot}` 目录下的哪些文件和目录最终打包到 rpm 包里。定义软件包所包含的文件，分为三类：
 
 - 说明文档（doc）
 - 配置文件（config）
@@ -378,7 +378,7 @@ Copy%files
 
 关于 `%files` 阶段有两个特性：
 
-1. `%{buildroot}` 里的所有文件都要明确被指定是否要被打包到 rpm里。什么意思呢？假如，`%{buildroot}` 目录下有 4 个目录 a、b、c和d，在 `%files` 里仅指定 a 和 b 要打包到 rpm 里，如果不把 c 和 d 用 `exclude` 声明是要报错的；
+1. `%{buildroot}` 里的所有文件都要明确被指定是否要被打包到 rpm 里。什么意思呢？假如，`%{buildroot}` 目录下有 4 个目录 a、b、c 和 d，在 `%files` 里仅指定 a 和 b 要打包到 rpm 里，如果不把 c 和 d 用 `exclude` 声明是要报错的；
 2. 如果声明了 `%{buildroot}` 里不存在的文件或者目录也会报错。
 
 关于 `%doc` 宏，所有跟在这个宏后面的文件都来自 `%{_builddir}` 目录，当用户安装 rpm 时，由这个宏所指定的文件都会安装到 `/usr/share/doc/name-version/` 目录里。
@@ -513,7 +513,7 @@ echo 3: %{bar}
 ### %{?dist} 表示什么含义？
 
 不加问号，如果 `dist` 有定义，那么就会用定义的值替换，否则就会保 `%{dist}`;
-加问好，如果 `dist` 有定义，那么也是会用定义的值替换，否则就直接移除这个tag `%{?dist}`
+加问好，如果 `dist` 有定义，那么也是会用定义的值替换，否则就直接移除这个 tag `%{?dist}`
 
 举例：
 
@@ -533,4 +533,4 @@ bar:barv
 
 ## 小结
 
-看了以上SPEC的总结，以为了解差不多了，结果看了网络域的SPEC文件，自己真实`too young too simple`。
+看了以上 SPEC 的总结，以为了解差不多了，结果看了网络域的 SPEC 文件，自己真实 `too young too simple`。

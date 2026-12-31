@@ -20,11 +20,11 @@ MetalLB 是一个负载均衡器，专门解决裸金属 K8S 集群无法使用 
 
 - 地址分配
 
-在云环境中，当你请求一个负载均衡器时，云平台会自动分配一个负载均衡器的IP地址给你，应用程序通过此IP来访问经过负载均衡处理的服务。
+在云环境中，当你请求一个负载均衡器时，云平台会自动分配一个负载均衡器的 IP 地址给你，应用程序通过此 IP 来访问经过负载均衡处理的服务。
 
 使用 MetalLB 时，MetalLB 自己负责 IP 地址的分配工作。你需要为 MetalLB 提供一个 IP 地址池供其分配（给 k8s 服务）。
 
-- IP宣告
+- IP 宣告
 
 MetalLB 将 IP 分配给某个服务后，它需要对外“宣告”此 IP 地址，并让外部主机可以路由到此 IP。
 
@@ -144,7 +144,7 @@ helm upgrade --install \
 
 ### Layer2 配置
 
-参考[Layer 2 Configurationopen in new window](https://metallb.universe.tf/configuration/#layer-2-configuration)，我们新建一个 ConfigMap，内容如下然后提供配置：
+参考 [Layer 2 Configurationopen in new window](https://metallb.universe.tf/configuration/#layer-2-configuration)，我们新建一个 ConfigMap，内容如下然后提供配置：
 
 ```bash
 cat <<EOF | kubectl apply -f -

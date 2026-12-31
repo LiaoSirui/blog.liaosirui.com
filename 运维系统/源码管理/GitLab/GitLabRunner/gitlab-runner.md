@@ -1,6 +1,6 @@
 ## 基础概念
 
-`CI（continuous integration）`表示持续集成。是让一个自动化程序监测一个或是多个源代码仓库是否有变更。当有变更推送（`push/merge`）到仓库的时候，Gitlab 会检测到更改，并进行相关的单元测试等
+`CI（continuous integration）` 表示持续集成。是让一个自动化程序监测一个或是多个源代码仓库是否有变更。当有变更推送（`push/merge`）到仓库的时候，Gitlab 会检测到更改，并进行相关的单元测试等
 
 `Gitlab-CI` 是 `Gitlab` 中内置的进行持续集成的工具。Gitlab 提供了一个叫 Gitlab-runner 的软件，只要在对应的平台（机器或 `docker` ）上下载并运行这个命令行软件，并输入从 `gitlab` 交互界面获取的 `token`，就可以把当前机器和对应的 `gitlab-ci` 流程绑定，也即：每次跑 `ci` 都在这个平台上进行
 
@@ -10,7 +10,7 @@
 
 ### Pipeline 和 Job
 
-Pipeline 是 Gitlab 根据项目的 `.gitlab-ci.yml` 文件执行的流程，它由许多个任务节点组成，而这些Pipeline 上的每一个任务节点，都是一个独立的 `Job`
+Pipeline 是 Gitlab 根据项目的 `.gitlab-ci.yml` 文件执行的流程，它由许多个任务节点组成，而这些 Pipeline 上的每一个任务节点，都是一个独立的 `Job`
 
 在配置 `yml` 文件时，**每个 `Job` 都会配置一个 `stage` 属性，来表示这个 `Job` 所处的阶段。****一个 `Pipleline` 有若干个 `stage`，每个 `stage` 上有至少一个 Job（一个 stage 可以有多个 jobs）**，如下图所示，这张图会在后面有一个详细的说明：
 

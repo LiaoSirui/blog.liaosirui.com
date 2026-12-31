@@ -37,7 +37,7 @@ default            link#22            UCSIg       bridge101      !
 255.255.255.255/32 link#17            UCSI             ppp0
 ```
 
-接着`sudo vi /etc/ppp/ip-up`，添加如下内容：
+接着 `sudo vi /etc/ppp/ip-up`，添加如下内容：
 
 ```bash
 #!/bin/sh
@@ -52,7 +52,7 @@ default            link#22            UCSIg       bridge101      !
 sudo chmod 0755 /etc/ppp/ip-up
 ```
 
-这个文件以后就会在每次连接VPN的时候执行，把新的路由写入路由表，实现内外网的分流。
+这个文件以后就会在每次连接 VPN 的时候执行，把新的路由写入路由表，实现内外网的分流。
 
 重新连接公司 VPN，即可实现内外网分流。
 

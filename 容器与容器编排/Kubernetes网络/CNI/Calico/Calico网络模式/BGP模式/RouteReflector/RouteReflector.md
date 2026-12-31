@@ -10,7 +10,7 @@
 - 集群外部节点运行 calico node
 - 其他支持 route reflector 的软件或者设备
 
-在更大规模的集群中，需要通过 Route Reflector 模式专门创建一个或者几个专门的节点，负责跟所有的BGP客户端建立连接，从而学全全局的路由规则；
+在更大规模的集群中，需要通过 Route Reflector 模式专门创建一个或者几个专门的节点，负责跟所有的 BGP 客户端建立连接，从而学全全局的路由规则；
 
 ## 配置 Route reflector
 

@@ -51,13 +51,13 @@ storcli 基础语法为：`storcli <[object identifier]> <verb><[adverb | attrib
 | object identifier | description                                                  |
 | ----------------- | ------------------------------------------------------------ |
 | 空                | 当参数为空时，该命令为系统命令                               |
-| `/cx`             | 控制器（RAID卡）特定指令（`/controller x`），当服务器存在多张raid卡时，可通过指定不同控制器ID切换不同raid卡配置 |
+| `/cx`             | 控制器（RAID 卡）特定指令（`/controller x`），当服务器存在多张 raid 卡时，可通过指定不同控制器 ID 切换不同 raid 卡配置 |
 | `/cx/vx`          | 虚拟磁盘特定指令（`/controller x/virtual driver x`），可以选择指定控制器下的指定虚拟磁盘 |
-| `/cx/ex`          | 机箱面板特定指令（`/controller x/enclosure x`），可以选择指定控制器下的指定机箱面板 如36盘位服务通常有两个机箱面板，前面板一根SAS线拖24块盘，后面板一根SAS线拖12块盘 |
+| `/cx/ex`          | 机箱面板特定指令（`/controller x/enclosure x`），可以选择指定控制器下的指定机箱面板 如 36 盘位服务通常有两个机箱面板，前面板一根 SAS 线拖 24 块盘，后面板一根 SAS 线拖 12 块盘 |
 | `/cx/ex/sx`       | 插槽/物理磁盘特定指令( `/controller x/enclosure x/slot x`)，可以选择指定控制器下的指定机箱面板的指定磁盘 |
-| `/cx/fx`          | 外部配置特定指令（`/controller x/foreign configuration x`），可以选择指定控制器下的指定外部配置 如磁盘残留有之前的RAID配置信息，可以选择对应磁盘进行配置清理或者导入操作 |
+| `/cx/fx`          | 外部配置特定指令（`/controller x/foreign configuration x`），可以选择指定控制器下的指定外部配置 如磁盘残留有之前的 RAID 配置信息，可以选择对应磁盘进行配置清理或者导入操作 |
 
-`x` 代表数字编号，当 x 为 all 时表示所有，如`/c0/vall`表示控制器 0 下所有的虚拟磁盘
+`x` 代表数字编号，当 x 为 all 时表示所有，如 `/c0/vall` 表示控制器 0 下所有的虚拟磁盘
 
 | verb    | description                                   |
 | ------- | --------------------------------------------- |
@@ -82,10 +82,10 @@ storcli 基础语法为：`storcli <[object identifier]> <verb><[adverb | attrib
 storcli64 /c0 show all|grep -i jbod
 ```
 
-可以看到 `support JBOD = Yes` , 也就是说raid卡支持 jbod 模式
+可以看到 `support JBOD = Yes` , 也就是说 raid 卡支持 jbod 模式
 但是 `Enable JBOD = No` , 说明当前 raid 卡没有开启 jbod 模式,此时需要开启
 
-设置RAID卡的硬盘直通功能的使能情况，并指定直通硬盘
+设置 RAID 卡的硬盘直通功能的使能情况，并指定直通硬盘
 
 命令格式
 
@@ -100,7 +100,7 @@ storcli64 /c<controller_id>/e<enclosure_id>/s<slot_id> set JBOD
 | controller_id | 硬盘所在 RAID 卡的 ID      | –           |
 | enclosure_id  | 硬盘所在 Enclosure 的 ID   | –           |
 | slot_id       | 硬盘槽位号                 | –           |
-| state         | RAID 卡 JBOD功能的使能情况 | on 或者 off |
+| state         | RAID 卡 JBOD 功能的使能情况 | on 或者 off |
 
 例如使能 RAID 卡的硬盘直通功能，并设置 slot 7 硬盘为直通盘
 

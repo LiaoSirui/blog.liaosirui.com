@@ -2,7 +2,7 @@
 
 策略执行是通过 Kubernetes events 来捕获的，Kyverno 还报告现有资源的策略违规行为。下图为 Kyverno 的整体架构：
 
-<img src="./.assets/Kyverno/1712888653949.png" alt="Kyverno架构" style="zoom: 67%;" />
+<img src="./.assets/Kyverno/1712888653949.png" alt="Kyverno 架构" style="zoom: 67%;" />
 
 Kyverno 在 Kubernetes 集群中也是作为动态准入控制器运行的。Kyverno 从 kube-apiserver  接收验证和修改准入 webhook HTTP 回调，并应用匹配策略返回执行准入策略或拒绝请求的结果。Kyverno 策略可以使用资源  Kind、name 和标签选择器匹配资源，而且名称中支持通配符。
 
@@ -170,7 +170,7 @@ Kyverno 能够以两种不同的方式清理（即删除）集群中的现有资
 
 与验证、变异、生成或验证资源中的镜像的其他策略类似，Kyverno 可以通过定义称为 `CleanupPolicy` 的新策略类型来清理资源。清理策略有集群范围和命名空间两种类型。清理策略使用熟悉的 `match/exclude` 属性来选择和排除要进行清理过程的资源。 `Conditions{}` 属性（可选）使用类似于前提条件和拒绝规则中的通用表达式来查询所选资源的内容，以优化选择过程。上下文变量（可选）可用于从其他资源获取数据以纳入清理过程。最后，`schedule` 字段以 `cron` 格式定义规则应运行的时间。
 
-比如如果每 5 分钟的定时任务中发现副本数量少于两个，则此清理策略将删除具有标签 `canremove:true`的 Deployment。
+比如如果每 5 分钟的定时任务中发现副本数量少于两个，则此清理策略将删除具有标签 `canremove:true` 的 Deployment。
 
 ```yaml
 apiVersion: kyverno.io/v2beta1
@@ -256,7 +256,7 @@ Kyverno 会自动创建一些有用的变量并使其在规则中可用：
 
 ### 策略定义中的变量
 
-Kyverno 策略定义可以以`快捷方式`的形式引用策略定义中的其他字段。这是一种分析和比较值的有用方法，而无需显式定义它们。 为了让 Kyverno 在清单中引用这些现有值，它使用符号 `$(./../key_1/key_2)`。这可能看起来很熟悉，因为它本质上与 Linux/Unix 系统引用相对路径的方式相同。
+Kyverno 策略定义可以以 `快捷方式` 的形式引用策略定义中的其他字段。这是一种分析和比较值的有用方法，而无需显式定义它们。 为了让 Kyverno 在清单中引用这些现有值，它使用符号 `$(./../key_1/key_2)`。这可能看起来很熟悉，因为它本质上与 Linux/Unix 系统引用相对路径的方式相同。
 
 例如下面的策略清单片段：
 

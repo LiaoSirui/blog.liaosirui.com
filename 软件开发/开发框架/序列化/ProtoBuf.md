@@ -20,7 +20,7 @@ unzip protoc-${INST_PROTOC_VESION/v/}-linux-x86_64.zip -d /usr/local
 
 ## Proto 文件
 
-proto语法现在有 proto2 和 proto3 两个版本, 推荐使用 proto3
+proto 语法现在有 proto2 和 proto3 两个版本, 推荐使用 proto3
 
 ```protobuf
 syntax = "proto3";

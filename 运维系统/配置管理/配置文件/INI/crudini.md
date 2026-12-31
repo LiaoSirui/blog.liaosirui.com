@@ -95,7 +95,7 @@ crudini --del [--existing] config_file section [param]
 crudini --merge [--existing] config_file [section]
 ```
 
-`crudini` 用于操作ini文件，可以设置、获取、删除、合并其中的变量
+`crudini` 用于操作 ini 文件，可以设置、获取、删除、合并其中的变量
 
 其中：`config_file` 代表要操作的文件名，`section` 表示变量所在的部分，如以下配置文件：
 
@@ -114,7 +114,7 @@ client = 127.0.0.1:8088
 admin = 127.0.0.1:8080
 ```
 
-> `section` 则表示了以上配置文件中的`DEFAULT` 和 `URL`
+> `section` 则表示了以上配置文件中的 `DEFAULT` 和 `URL`
 >
 > 如果该标量不在某一个 section 里面，则 section 用一个空字符表示，即 `''`
 

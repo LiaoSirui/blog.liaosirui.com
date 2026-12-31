@@ -73,9 +73,9 @@ spec:
 
 ### Pod 隔离的两种类型
 
-`ingress`部分定义**流入流量规则**，而该`egress`部分定义**流出流量规则**
+`ingress` 部分定义**流入流量规则**，而该 `egress` 部分定义**流出流量规则**
 
-- 入口流量是指定向到Kubernetes 集群中的一个 Pod 或一组 Pod 的传入网络流量。例如，如果集群外部的用户向集群内的 Pod 发送请求，则该流量将被视为该 Pod 的入口流量
+- 入口流量是指定向到 Kubernetes 集群中的一个 Pod 或一组 Pod 的传入网络流量。例如，如果集群外部的用户向集群内的 Pod 发送请求，则该流量将被视为该 Pod 的入口流量
 - 出口流量是指 Kubernetes 集群中一个或一组 pod 的传出网络流量。例如，如果集群中的 Pod 向集群外部的服务或外部端点发送请求，则该流量将被视为来自该 Pod 的出口流量
 
 ![img](.assets/NetworkPolicy/10iq09Km7iVy1BlpLkLe6iw.png)Pod 有两种隔离
@@ -123,7 +123,7 @@ spec:
 
 4. （Egress 规则）允许从带有 "role=db" 标签的名字空间下的任何 Pod 到 CIDR 10.0.0.0/24 下 5978 TCP 端口的连接
 
-`podSelector`字段根据标签选择 Pod，并确定策略适用于哪些 Pod
+`podSelector` 字段根据标签选择 Pod，并确定策略适用于哪些 Pod
 
 ![img](.assets/NetworkPolicy/18HTW8sqUGy40L5FYpuo8cA.png)
 
@@ -131,7 +131,7 @@ namespaceSelector 是一个允许选择特定名称空间并将网络策略规�
 
 ![img](.assets/NetworkPolicy/14JD6O80WuPWaD-04KMOAQw.png)
 
-`ipBlock`选择器将选择特定的 IP CIDR 范围以用作入站流量来源或出站流量目的地。这些应该是集群外部 IP，因为 Pod IP 存在时间短暂的且随机产生
+`ipBlock` 选择器将选择特定的 IP CIDR 范围以用作入站流量来源或出站流量目的地。这些应该是集群外部 IP，因为 Pod IP 存在时间短暂的且随机产生
 
 ![img](.assets/NetworkPolicy/1aHp22HbOOUoPkO0yYL1EgQ.png)
 
@@ -185,11 +185,11 @@ ingress:
           role: client
 ```
 
-此时的 namespaceSelector 和 podSelector 都有“-”，配置的含义是允许具有 `user=Alice` 标签 的Namespace 下的所有 Pod 和当前 Namespace 下具有 `role=client` 标签的 Pod 访问，namespaceSelector 和 podSelector 是或的关系
+此时的 namespaceSelector 和 podSelector 都有“-”，配置的含义是允许具有 `user=Alice` 标签 的 Namespace 下的所有 Pod 和当前 Namespace 下具有 `role=client` 标签的 Pod 访问，namespaceSelector 和 podSelector 是或的关系
 
 在配置 ipBlock 时，可能也会出现差异性
 
 因为在接收或者发送流量时，很有可能伴随着数据包中源 IP 和目标 IP 的重写，也就是 SNAT 和  DNAT，此时会造成流量的目标 IP 和源 IP 与配置的 ipBlock 出现了差异性，造成网络策略不生效，所以在配置 IPBlock 时，需要确认网络交换中是否存在源目地址转换
 
-并且 IPBlock 最好不要配置 Pod的 IP，因为 Pod 发生重建时，它的 IP 地址一般就会发生变更，所以 IPBlock 一般用于配置集群的外部 IP
+并且 IPBlock 最好不要配置 Pod 的 IP，因为 Pod 发生重建时，它的 IP 地址一般就会发生变更，所以 IPBlock 一般用于配置集群的外部 IP
 

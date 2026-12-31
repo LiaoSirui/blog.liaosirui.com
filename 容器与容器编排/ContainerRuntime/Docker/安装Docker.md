@@ -2,7 +2,7 @@
 
 参考官网文档： <https://docs.docker.com/engine/install/binaries/#install-daemon-and-client-binaries-on-linux>
 
-下载 docker 二进制版本，请选择最新最稳定的CE版本
+下载 docker 二进制版本，请选择最新最稳定的 CE 版本
 
 <https://download.docker.com/linux/static/stable/x86_64/>
 
@@ -294,7 +294,7 @@ EOF
 
 `/usr/lib/systemd/system/docker.service`
 
-- docker 从 1.13 版本开始，将`iptables` 的`filter` 表的`FORWARD` 链的默认策略设置为`DROP`，从而导致 ping 其它 Node 上的 Pod IP 失败，因此必须在 `filter` 表的`FORWARD` 链增加一条默认允许规则 `iptables -I FORWARD -s 0.0.0.0/0 -j ACCEPT`
+- docker 从 1.13 版本开始，将 `iptables` 的 `filter` 表的 `FORWARD` 链的默认策略设置为 `DROP`，从而导致 ping 其它 Node 上的 Pod IP 失败，因此必须在 `filter` 表的 `FORWARD` 链增加一条默认允许规则 `iptables -I FORWARD -s 0.0.0.0/0 -j ACCEPT`
 - 运行 dockerd --help 查看所有可配置参数，确保默认开启 --iptables 和 --ip-masq 选项
 
 ```plain

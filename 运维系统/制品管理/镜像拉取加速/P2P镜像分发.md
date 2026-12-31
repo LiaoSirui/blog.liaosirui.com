@@ -19,7 +19,7 @@ Stargz Snapshotter：具有延迟拉动功能的快速容器镜像分发插件
 
 （https://github.com/containerd/stargz-snapshotter）
 
-Uber Kraken：Kraken 是一个 P2P Docker registry，能够在几秒钟内分发 TB数据
+Uber Kraken：Kraken 是一个 P2P Docker registry，能够在几秒钟内分发 TB 数据
 
 （https://github.com/uber/kraken）
 

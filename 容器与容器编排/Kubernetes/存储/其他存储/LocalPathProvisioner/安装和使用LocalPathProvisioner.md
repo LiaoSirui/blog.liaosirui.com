@@ -7,7 +7,7 @@
 
 kubernetes 提供的 local path 给持久化提供了相当大的便利, 但有一个问题是, 每次都需要手动提前在机器上创建相应的目录来做为被调度应用的持久化目录, 不是很方便, 有没有办法可以自动创建呢?
 
-rancher也提供了相应的工具 local-path-provisioner
+rancher 也提供了相应的工具 local-path-provisioner
 
 ## 简单的使用
 
@@ -522,9 +522,9 @@ The scripts receive their input as environment variables:
 
 <https://blog.csdn.net/styshoo/article/details/123221890>
 
-Kubernetes配置多个local-path-provisioner
+Kubernetes 配置多个 local-path-provisioner
 
-local-path-provisioner可设置环境变量PROVISIONER_NAME，只要该环境变量的值，与新创建local-path的存储类中的provisioner值一致即可。
+local-path-provisioner 可设置环境变量 PROVISIONER_NAME，只要该环境变量的值，与新创建 local-path 的存储类中的 provisioner 值一致即可。
 
 StorageClass
 

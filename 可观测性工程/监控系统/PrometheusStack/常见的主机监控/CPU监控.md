@@ -18,7 +18,7 @@
 node_cpu_scaling_frequency_hertz
 ```
 
-该指标表示每个CPU核心的时钟频率（赫兹）。它可以用于监视 CPU 的时钟速度，帮助了解 CPU 的性能和负载情况
+该指标表示每个 CPU 核心的时钟频率（赫兹）。它可以用于监视 CPU 的时钟速度，帮助了解 CPU 的性能和负载情况
 
 ## CPU 温度
 
@@ -66,7 +66,7 @@ node_hwmon_temp_celsius{instance="192.168.16.140:9100", chip=~".+coretemp.+"}
 node_cpu_seconds_total
 ```
 
-该指标包括了多个标签，分别标记每种处理模式使用的CPU时间，该指标为counter类型。
+该指标包括了多个标签，分别标记每种处理模式使用的 CPU 时间，该指标为 counter 类型。
 
 ```bash
 # HELP node_cpu_seconds_total Seconds the CPUs spent in each mode.

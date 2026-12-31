@@ -31,7 +31,7 @@ rm -rf chart-common/templates/*
 rm -f chart-common/values.yaml
 ```
 
-在templates/目录中， 所有以下划线开始的文件 (`_`) 不会输出到 Kubernetes 清单文件中。因此依照惯例，辅助模板和局部模板被放置在 `_*.tpl` 或 `_*.yaml`文件中。
+在 templates/目录中， 所有以下划线开始的文件 (`_`) 不会输出到 Kubernetes 清单文件中。因此依照惯例，辅助模板和局部模板被放置在 `_*.tpl` 或 `_*.yaml` 文件中。
 
 ## 编写公共库
 

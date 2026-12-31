@@ -24,7 +24,7 @@ spec:
 - `topologyKey`: 是 Node label 的 key，如果两个 Node 的 label 同时具有该 key 并且值相同，就说它们在同一个拓扑域。在上图中，指定 `topologyKey` 为 zone， 则具有 `zone=zone1` 标签的 Node 被分在一个拓扑域，具有 `zone=zone2` 标签的 Node 被分在另一个拓扑域。
 - `maxSkew`: 这个属性理解起来不是很直接，它描述了 Pod 在不同拓扑域中不均匀分布的最大程度（指定拓扑类型中任意两个拓扑域中匹配的 Pod 之间的最大允许差值），它必须大于零。每个拓扑域都有一个 skew 值，计算的公式是: `skew[i] = 拓扑域[i]中匹配的 Pod 个数 - min{其他拓扑域中匹配的 Pod 个数}`。在上图中，新建一个带有 `app=foo` 标签的 Pod：
   - 如果该 Pod 被调度到 zone1，那么 zone1 中 Node 的 skew 值变为 3，zone2 中 Node 的 skew 值变为 0 (zone1 有 3 个匹配的 Pod，zone2 有 0 个匹配的 Pod )
-  - 如果该 Pod 被调度到 zone2，那么 zone1 中 Node 的 skew 值变为 2，zone2 中 Node 的 skew 值变为 1(zone2 有 1 个匹配的 Pod，拥有全局最小匹配 Pod 数的拓扑域正是 zone2 自己 )，则它满足`maxSkew: 1` 的约束（差值为 1）
+  - 如果该 Pod 被调度到 zone2，那么 zone1 中 Node 的 skew 值变为 2，zone2 中 Node 的 skew 值变为 1(zone2 有 1 个匹配的 Pod，拥有全局最小匹配 Pod 数的拓扑域正是 zone2 自己 )，则它满足 `maxSkew: 1` 的约束（差值为 1）
 - `whenUnsatisfiable`: 描述了如果 Pod 不满足分布约束条件该采取何种策略：
   - `DoNotSchedule` (默认) 告诉调度器不要调度该 Pod，因此也可以叫作硬策略；
   - `ScheduleAnyway` 告诉调度器根据每个 Node 的 skew 值打分排序后仍然调度，因此也可以叫作软策略。
@@ -36,7 +36,7 @@ spec:
 - Pod 没有在其  `.spec.topologySpreadConstraints` 设置任何约束；
 - Pod 隶属于某个服务、副本控制器、ReplicaSet 或 StatefulSet。
 
-可以在  [调度方案（Schedulingg Profile）](https://kubernetes.io/zh/docs/reference/scheduling/config/#profiles)中将默认约束作为  `PodTopologySpread` 插件参数的一部分来进行设置。 约束的设置采用和前面 Pod 中的规范一致，只是  `labelSelector` 必须为空。配置的示例可能看起来像下面这个样子：
+可以在  [调度方案（Schedulingg Profile）](https://kubernetes.io/zh/docs/reference/scheduling/config/#profiles) 中将默认约束作为  `PodTopologySpread` 插件参数的一部分来进行设置。 约束的设置采用和前面 Pod 中的规范一致，只是  `labelSelector` 必须为空。配置的示例可能看起来像下面这个样子：
 
 ```yaml
 apiVersion: kubescheduler.config.k8s.io/v1beta1

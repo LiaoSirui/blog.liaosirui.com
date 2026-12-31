@@ -150,7 +150,7 @@ virt-builder centos-7.8 --format qcow2
 virt-builder centos-7.2 --arch aarch64
 ```
 
-构建自定义尺寸的镜像，使用如下命令构建大小为 50 GB 的 VM，在将客户机操作系统复制到输出时，将使用virt-resize 命令自动调整其大小：
+构建自定义尺寸的镜像，使用如下命令构建大小为 50 GB 的 VM，在将客户机操作系统复制到输出时，将使用 virt-resize 命令自动调整其大小：
 
 ```bash
 virt-builder centos-7.8 --size 50G

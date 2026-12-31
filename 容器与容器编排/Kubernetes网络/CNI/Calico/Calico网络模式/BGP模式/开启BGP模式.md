@@ -19,7 +19,7 @@ Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
 172.18.0.0      0.0.0.0         255.255.0.0     U     0      0        0 br-73377e18bc69
 ```
 
-修改`CALICO_IPV4POOL_IPIP`改为 off，添加新环境变量`FELIX_IPINIPENABLED`为 false
+修改 `CALICO_IPV4POOL_IPIP` 改为 off，添加新环境变量 `FELIX_IPINIPENABLED` 为 false
 
 ```bash
 kubectl set env daemonset/calico-node -n kube-system CALICO_IPV4POOL_IPIP=off

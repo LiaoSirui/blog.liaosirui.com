@@ -14,7 +14,7 @@
 
 ## `ansible-dev-tools` 包 (ADT)
 
-Ansible 开发工具旨在简化创建Ansible内容所需的一些工具的设置和使用。它将关键的 Ansible 开发包组合到一个统一的 Python 包中
+Ansible 开发工具旨在简化创建 Ansible 内容所需的一些工具的设置和使用。它将关键的 Ansible 开发包组合到一个统一的 Python 包中
 
 ## `ansible-creator`
 

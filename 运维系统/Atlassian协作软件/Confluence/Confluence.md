@@ -44,8 +44,8 @@ Confluence 集成国外几乎所有主流的工具
 | 插件名                         | 插件用途                                                     | 插件下载地址                                                 |
 | ------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | Slide Presenter for Confluence | 快速制作幻灯片                                               |                                                              |
-| MultiExcerpt                   | 该插件允许用户在Confluence页面上创建可重用的内容块（称为摘录）。这些摘录可以被插入到同一Confluence实例的其他页面上，并且当原始摘录更新时，所有插入的摘录也会自动更新 |                                                              |
-| Advanced Roadmaps for Jira     | 允许用户在Confluence中嵌入和展示复杂的项目路线图。这对于项目规划和追踪进度非常有帮助 |                                                              |
+| MultiExcerpt                   | 该插件允许用户在 Confluence 页面上创建可重用的内容块（称为摘录）。这些摘录可以被插入到同一 Confluence 实例的其他页面上，并且当原始摘录更新时，所有插入的摘录也会自动更新 |                                                              |
+| Advanced Roadmaps for Jira     | 允许用户在 Confluence 中嵌入和展示复杂的项目路线图。这对于项目规划和追踪进度非常有帮助 |                                                              |
 | Table Filter and Charts        | 筛选复杂的 Confluence 表格，在数据透视表中汇总数据，并将表格转换为创新的 Confluence 图表，以使信息易于检查 | <https://marketplace.atlassian.com/apps/27447/table-filter-and-charts-for-confluence> |
 | Custom Charts                  | 利用自定义条形图、漏斗图和饼图显示支持数据或制作业务案例     | <https://marketplace.atlassian.com/apps/1220493/custom-jira-charts-confluence-reports> |
 | Command Line Interface         | 通过简单的命令自动执行任务，从而节省时间，创建可扩展的流程，并在 Confluence 和其他工具之间执行操作 | <https://marketplace.atlassian.com/apps/284/confluence-command-line-interface-cli> |

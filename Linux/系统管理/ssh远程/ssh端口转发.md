@@ -9,7 +9,7 @@ sh -L [local_addr:]local_port:remote_addr:remote_port [user@]sshd_addr
 - 在本地机器上，SSH 客户端将会开始监听 `local_port` 端口（通常也会监听 `localhost` 端口，但具体取决于 `GatewayPorts` 设置）。
 - 任何访问此端口的流量都会被转发到 `remote_addr:remote_port` ，从而到达通过 SSH 连接到的远程机器。
 
-<img src="./.assets/ssh端口转发/ssh-local-port-forwarding.png" alt="SSH Tunnels visualized - local port forwarding." style="zoom: 20%;" />
+<img src="./.assets/ssh 端口转发/ssh-local-port-forwarding.png" alt="SSH Tunnels visualized - local port forwarding." style="zoom: 20%;" />
 
 ## 通过堡垒主机进行本地端口转发
 
@@ -19,7 +19,7 @@ sh -L [local_addr:]local_port:remote_addr:remote_port [user@]sshd_addr
 ssh -L [local_addr:]local_port:remote_addr:remote_port [user@]sshd_addr
 ```
 
-<img src="./.assets/ssh端口转发/ssh-local-port-forwarding-bastion.png" alt="SSH Tunnels visualized - local port forwarding with a bastion host." style="zoom:20%;" />
+<img src="./.assets/ssh 端口转发/ssh-local-port-forwarding-bastion.png" alt="SSH Tunnels visualized - local port forwarding with a bastion host." style="zoom:20%;" />
 
 ## 远程端口转发
 
@@ -31,7 +31,7 @@ ssh -L [local_addr:]local_port:remote_addr:remote_port [user@]sshd_addr
 ssh -R [remote_addr:]remote_port:local_addr:local_port [user@]gateway_addr
 ```
 
-<img src="./.assets/ssh端口转发/ssh-remote-port-forwarding.png" alt="SSH Tunnels visualized - remote port forwarding." style="zoom:20%;" />
+<img src="./.assets/ssh 端口转发/ssh-remote-port-forwarding.png" alt="SSH Tunnels visualized - remote port forwarding." style="zoom:20%;" />
 
 
 

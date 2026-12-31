@@ -12,11 +12,11 @@
 
 - Name: 仓库名，需要唯一，不能与其他已经仓库的仓库重名，最好能通过名称知道仓库的意义
 - Signing Key 和 Passphrase: gpg 签名相关，一般不使用
-- Remote storage: 远程存储仓库的 URL 地址，如直接代理清华大学的centos源，其地址是 <https://mirrors.tuna.tsinghua.edu.cn/centos/>
+- Remote storage: 远程存储仓库的 URL 地址，如直接代理清华大学的 centos 源，其地址是 <https://mirrors.tuna.tsinghua.edu.cn/centos/>
 - Block outbound connections on the repository， 阻止出站连接，不勾选。
 - Auto-block outbound connections on the repository if remote peer is detected as  unreachable/unresponsive,  如果检测到远程对等方无法访问/没有响应，则自动阻止存储库上的出站连接，建议关闭。即远程代理仓库不可用时，这个代理仓库会自动阻止出站连接，也就是不去访问这个远程仓库。
-- How long (in minutes) to cache artifacts before rechecking the remote  repository,  在多少分钟内会再次检查远程仓库，也就是在多少分钟内使用缓存的归档文件，默认 1440分 钟，也就是 1 天。可以改大点，测试时，保持默认即可。
-- How long (in minutes) to cache metadata before rechecking the remote repository. 原数据缓存多少分钟，默认1440分钟，也就是1天。如果一直保存，设置为 `-1`。建议是设置较大的值。
+- How long (in minutes) to cache artifacts before rechecking the remote  repository,  在多少分钟内会再次检查远程仓库，也就是在多少分钟内使用缓存的归档文件，默认 1440 分 钟，也就是 1 天。可以改大点，测试时，保持默认即可。
+- How long (in minutes) to cache metadata before rechecking the remote repository. 原数据缓存多少分钟，默认 1440 分钟，也就是 1 天。如果一直保存，设置为 `-1`。建议是设置较大的值。
 
 ![image-20251121152540817](./.assets/Nexus仓库管理/image-20251121152540817.png)
 

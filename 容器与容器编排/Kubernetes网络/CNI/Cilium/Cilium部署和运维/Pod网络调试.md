@@ -67,7 +67,7 @@ bpftool version
 bpftool net
 ```
 
-<img src="./.assets/Pod网络调试/image-20251211164447650.png" alt="image-20251211164447650" style="zoom:67%;" />
+<img src="./.assets/Pod 网络调试/image-20251211164447650.png" alt="image-20251211164447650" style="zoom:67%;" />
 
 看一下有哪些 maps
 
@@ -75,7 +75,7 @@ bpftool net
 bpftool map show
 ```
 
-<img src="./.assets/Pod网络调试/image-20251211164522301.png" alt="image-20251211164522301" style="zoom:67%;" />
+<img src="./.assets/Pod 网络调试/image-20251211164522301.png" alt="image-20251211164522301" style="zoom:67%;" />
 
 ### tc 与 tcx
 
@@ -217,7 +217,7 @@ k exec -it -n default client -- ping -c 4 10.3.0.158
 注意：
 
 - `cilium_host` interface 前面观察是真的有绑 `10.3.0.179/32`
-- 但 ARP 回覆的 MAC 并不是 cilium_host ( `ea:66:3a:6e:0c:b2` )，而是client Pod 对端 veth (lxcb56ea4219379) 的 MAC ( `3a:e7:76:b3:40:73` )
+- 但 ARP 回覆的 MAC 并不是 cilium_host ( `ea:66:3a:6e:0c:b2` )，而是 client Pod 对端 veth (lxcb56ea4219379) 的 MAC ( `3a:e7:76:b3:40:73` )
 
 分析：
 

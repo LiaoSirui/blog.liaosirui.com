@@ -104,11 +104,11 @@ To show all installed unit files use 'systemctl list-unit-files'.
 （1）服务生命周期控制相关
 
 - Type：定义启动时的进程行为，它有以下几种值：
-  - Type=simple：默认值，执行ExecStart指定的命令，启动主进程
+  - Type=simple：默认值，执行 ExecStart 指定的命令，启动主进程
   - Type=forking：以 fork 方式从父进程创建子进程，创建后父进程会立即退出
   - Type=oneshot：一次性进程，Systemd 会等当前服务退出，再继续往下执行
-  - Type=dbus：当前服务通过D-Bus启动
-  - Type=notify：当前服务启动完毕，会通知Systemd，再继续往下执行
+  - Type=dbus：当前服务通过 D-Bus 启动
+  - Type=notify：当前服务启动完毕，会通知 Systemd，再继续往下执行
   - Type=idle：若有其他任务执行完毕，当前服务才会运行
 - RemainAfterExit：值为 true 或 false（默认）。当配置为 true 时，Systemd 只会负责启动服务进程，之后即便服务进程退出了，Systemd 也仍然会认为这个服务还在运行中。这个配置主要是提供给一些并非常驻内存，而是启动注册后立即退出，然后等待消息按需启动的特殊类型服务使用的。
 - ExecStart：启动当前服务的命令

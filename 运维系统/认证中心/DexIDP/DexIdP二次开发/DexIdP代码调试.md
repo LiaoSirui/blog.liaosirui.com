@@ -53,9 +53,9 @@ curl --location --request POST 'http://localhost:3000/me' \
 
 ## 认证过程
 
-- login请求
+- login 请求
 
-（1）请求login接口
+（1）请求 login 接口
 
 ```plain
 http://127.0.0.1:8080/login?redirect_uri=http://127.0.0.1:8080/callback
@@ -63,7 +63,7 @@ http://127.0.0.1:8080/login?redirect_uri=http://127.0.0.1:8080/callback
 
 login 接口传递 redirect_uri 地址，作为回调地址
 
-（2）接下来login接口回去访问
+（2）接下来 login 接口回去访问
 
 ```plain
 dex/auth?client_id=test&redirect_uri=http://127.0.0.1:8080callback&response_type=code&scope=openid+email+groups+profile+offline_access&state=login

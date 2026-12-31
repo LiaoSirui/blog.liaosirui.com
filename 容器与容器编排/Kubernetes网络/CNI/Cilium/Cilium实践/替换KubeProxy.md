@@ -23,7 +23,7 @@ Kube Proxy 的负责以下几个方面的流量路由:
 
 DSR 模式流量如下：
 
-<img src="./.assets/替换KubeProxy/ac43fd4c5f52a0830dfeda49d4ab7bfb-20230725104451.png" alt="img" style="zoom:150%;" />
+<img src="./.assets/替换 KubeProxy/ac43fd4c5f52a0830dfeda49d4ab7bfb-20230725104451.png" alt="img" style="zoom:150%;" />
 
 DSR 模式的另一个优点是保留了客户端的源 IP，因此可以在后端节点对其进行策略匹配。而在 SNAT 模式下则无法做到这一点。鉴于一个特定的后端可被多个服务使用，后端需要知道它们需要回复的服务 IP / 端口。
 

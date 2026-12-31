@@ -52,7 +52,7 @@ pyenv --version
 # pyenv 2.3.6
 ```
 
-查询可安装的Python版本
+查询可安装的 Python 版本
 
 ```bash
 pyenv install --list
@@ -73,7 +73,7 @@ pyenv install -v 3.9.15
   3.9.15
 ```
 
-`pyenv local `指定文件夹 Python 版本
+`pyenv local ` 指定文件夹 Python 版本
 
 ```
 pyenv local 3.9.15

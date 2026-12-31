@@ -21,7 +21,7 @@ curl -sL https://github.com/voidint/g/releases/download/${I_G_VERSION}/g${I_G_VE
 tar zxvf g.tgz -C ~/.g/bin
 ```
 
-将所需的环境变量写入`~/.g/env`文件
+将所需的环境变量写入 `~/.g/env` 文件
 
 ```bash
 cat > ~/.g/env <<'EOF'

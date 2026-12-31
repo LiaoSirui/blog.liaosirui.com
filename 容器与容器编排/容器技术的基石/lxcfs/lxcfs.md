@@ -60,7 +60,7 @@ LXCFS 的示意图如下
 
 ![img](.assets/e1165184e7ffe5d96e4b863932c2a26f078.jpg)
 
-比如，把宿主机的 `/var/lib/lxcfs/proc/memoinfo` 文件挂载到Docker容器的`/proc/meminfo`位置后
+比如，把宿主机的 `/var/lib/lxcfs/proc/memoinfo` 文件挂载到 Docker 容器的 `/proc/meminfo` 位置后
 
 容器中进程读取相应文件内容时，LXCFS 的 FUSE 实现会从容器对应的 Cgroup 中读取正确的内存限制，从而使得应用获得正确的资源约束设定
 

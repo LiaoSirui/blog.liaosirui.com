@@ -1,6 +1,6 @@
 ## 配置概述
 
-镜像仓库配置文件由两大部分组成：`mirrors`和`configs`: 见 <https://github.com/containerd/containerd/blob/main/docs/cri/registry.md>
+镜像仓库配置文件由两大部分组成：`mirrors` 和 `configs`: 见 <https://github.com/containerd/containerd/blob/main/docs/cri/registry.md>
 
 - Mirrors 是一个用于定义专用镜像仓库的名称和 endpoint 的指令
 - Configs 部分定义了每个 mirror 的 TLS 和证书配置
@@ -52,7 +52,7 @@ version = 2
 
 通常存放在 `/etc/containerd/certs.d/<registry-domain>/hosts.toml`
 
-DockerHub 加速，创建后的文件路径为`/etc/containerd/certs.d/docker.io/hosts.toml`。
+DockerHub 加速，创建后的文件路径为 `/etc/containerd/certs.d/docker.io/hosts.toml`。
 
 ```bash
 server = "https://registry-1.docker.io"

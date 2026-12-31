@@ -1,6 +1,6 @@
 ## Supervisor 简介
 
-Supervisor 是用Python开发的一套通用的进程管理程序，能将一个普通的命令行进程变为后台daemon，并监控进程状态，异常退出时能自动重启
+Supervisor 是用 Python 开发的一套通用的进程管理程序，能将一个普通的命令行进程变为后台 daemon，并监控进程状态，异常退出时能自动重启
 
 官方：
 
@@ -172,7 +172,7 @@ startretries=1
 redirect_stderr=true
 ```
 
-可以使用`supervisorctl [start|stop] [program_name]`的方式来方便的启动、重启指定的进程
+可以使用 `supervisorctl [start|stop] [program_name]` 的方式来方便的启动、重启指定的进程
 
 更进一步，可以定义 program_group
 
@@ -181,13 +181,13 @@ redirect_stderr=true
 programs: A, B, C
 ```
 
-可以使用`supervisorctl [start|stop] [group_name:program_name]`的方式来管理进程
+可以使用 `supervisorctl [start|stop] [group_name:program_name]` 的方式来管理进程
 
-如果执行`supervisorctl stop [program_name]`， 是不会一并停止 program 的子进程的
+如果执行 `supervisorctl stop [program_name]`， 是不会一并停止 program 的子进程的
 
 supervisor 仅会停止 program 主进程的运行，而它的子进程会被 init 收养
 
-要想一并停止program子进程的运行，需要增加配置
+要想一并停止 program 子进程的运行，需要增加配置
 
 ```csharp
 [program: A]
@@ -199,7 +199,7 @@ killasgroup: true
 
 ## supervisorctl
 
-supervisorctl 是 supervisord的命令行客户端工具
+supervisorctl 是 supervisord 的命令行客户端工具
 
 查看所有进程的状态
 

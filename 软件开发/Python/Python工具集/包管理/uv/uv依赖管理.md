@@ -61,7 +61,7 @@ uv add git+https://github.com/psf/requests
 uv add -r requirements.txt -c constraints.txt
 ```
 
-通过`uv run`可以直接在项目环境中执行命令，无需手动激活虚拟环境
+通过 `uv run` 可以直接在项目环境中执行命令，无需手动激活虚拟环境
 
 同步项目依赖
 

@@ -83,7 +83,7 @@ using ethtool to disable checksum offload on your primary network interface, you
 now be able to stop doing that.
 ```
 
-升级`calico >=v3.20.0`或升级内核到`5.6.13, 5.4.41, 4.19.123, 4.14.181`，单独升级`K8S >= v1.18.5`版本待确认是否能解决
+升级 `calico >=v3.20.0` 或升级内核到 `5.6.13, 5.4.41, 4.19.123, 4.14.181`，单独升级 `K8S >= v1.18.5` 版本待确认是否能解决
 
 ## 根因分析
 

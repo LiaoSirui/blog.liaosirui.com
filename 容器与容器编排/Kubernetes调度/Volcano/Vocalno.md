@@ -65,7 +65,7 @@ EOF
 
 ```
 
-再创建一个名为`job-1` 的 Volcano Job。
+再创建一个名为 `job-1` 的 Volcano Job。
 
 ```bash
 cat <<EOF | kubectl apply -f -

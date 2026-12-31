@@ -4,7 +4,7 @@
 dnf install -y cachefilesd
 ```
 
-默认配置文件在`/etc/cachefilesd.conf`，其中第一行是 SSD 缓存的位置
+默认配置文件在 `/etc/cachefilesd.conf`，其中第一行是 SSD 缓存的位置
 
 ```bash
 dir /var/cache/fscache

@@ -95,7 +95,7 @@ pvc-local      Bound    pv-local      5Gi        RWO            local-storage   
 
 ```
 
-可以看到现在 PVC 和 PV 已经处于 `Bound` 绑定状态了。但实际上这是不符合我们的需求的，比如现在我们的 Pod 声明使用这个 pvc-local，并且也明确规定，这个 Pod 只能运行在 devnode2 这个节点上，如果按照上面我们这里的操作，这个 pvc-local 是不是就和我们这里的 pv-local 这个 `Local PV` 绑定在一起了，但是这个 PV 的存储卷又在 devnode1 这个节点上，显然就会出现冲突了，那么这个 Pod 的调度肯定就会失败了，所以我们在使用 `Local PV` 的时候，必须想办法延迟这个`“绑定”`操作。
+可以看到现在 PVC 和 PV 已经处于 `Bound` 绑定状态了。但实际上这是不符合我们的需求的，比如现在我们的 Pod 声明使用这个 pvc-local，并且也明确规定，这个 Pod 只能运行在 devnode2 这个节点上，如果按照上面我们这里的操作，这个 pvc-local 是不是就和我们这里的 pv-local 这个 `Local PV` 绑定在一起了，但是这个 PV 的存储卷又在 devnode1 这个节点上，显然就会出现冲突了，那么这个 Pod 的调度肯定就会失败了，所以我们在使用 `Local PV` 的时候，必须想办法延迟这个 `“绑定”` 操作。
 
 要怎么来实现这个延迟绑定呢？可以通过创建 `StorageClass` 来指定这个动作，在 StorageClass 种有一个 `volumeBindingMode=WaitForFirstConsumer` 的属性，就是告诉 Kubernetes 在发现这个 StorageClass 关联的 PVC 与 PV 可以绑定在一起，但不要现在就立刻执行绑定操作（即：设置 PVC 的 VolumeName 字段），而是要等到第一个声明使用该 PVC 的 Pod 出现在调度器之后，调度器再综合考虑所有的调度规则，当然也包括每个 PV 所在的节点位置，来统一决定，这个 Pod 声明的 PVC，到底应该跟哪个 PV 进行绑定。通过这个延迟绑定机制，原本实时发生的 PVC 和 PV 的绑定过程，就被延迟到了 Pod 第一次调度的时候在调度器中进行，从而保证了这个绑定结果不会影响 Pod 的正常调度。
 

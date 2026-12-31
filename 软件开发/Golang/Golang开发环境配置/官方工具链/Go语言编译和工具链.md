@@ -83,11 +83,11 @@ Use "go help <topic>" for more information about that topic.
 | mod      | module maintenance                                  |                                                              |
 | work     | workspace maintenance                               |                                                              |
 | run      | compile and run Go program                          | 编译并运行                                                   |
-| test     | test packages                                       | Go语言测试命令<br />在 Go 语言中可以使用测试框架编写单元测试，使用统一的命令行即可测试及输出测试报告的工作；<br />基准测试提供可自定义的计时器和一套基准测试算法，能方便快速地分析一段代码可能存在的 CPU 耗用和内存分配问题 |
+| test     | test packages                                       | Go 语言测试命令<br />在 Go 语言中可以使用测试框架编写单元测试，使用统一的命令行即可测试及输出测试报告的工作；<br />基准测试提供可自定义的计时器和一套基准测试算法，能方便快速地分析一段代码可能存在的 CPU 耗用和内存分配问题 |
 | tool     | run specified go tool                               |                                                              |
 | version  | print Go version                                    |                                                              |
 | vet      | report likely mistakes in packages                  |                                                              |
 
 Tool 命令：
 
-- pprof 命令（Go语言性能分析命令）性能分析工具可以将程序的 CPU 耗用、内存分配、竞态问题以图形化方式展现出来
+- pprof 命令（Go 语言性能分析命令）性能分析工具可以将程序的 CPU 耗用、内存分配、竞态问题以图形化方式展现出来

@@ -1,4 +1,4 @@
-`requests`只能发送同步请求；`aiohttp`只能发送异步请求；`httpx`既能发送同步请求，又能发送异步请求
+`requests` 只能发送同步请求；`aiohttp` 只能发送异步请求；`httpx` 既能发送同步请求，又能发送异步请求
 
 httpx:
 
@@ -9,7 +9,7 @@ httpx:
 
 httpx 是一个几乎继承了所有 requests 的特性并且支持 "异步" http 请求的开源库。简单来说，可以认为 httpx 是强化版 requests
 
-httpx 的同步模式与 requests 代码重合度99%，只需要把`requests`改成`httpx`即可正常运行
+httpx 的同步模式与 requests 代码重合度 99%，只需要把 `requests` 改成 `httpx` 即可正常运行
 
 ```python
 import httpx

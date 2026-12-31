@@ -14,7 +14,7 @@ docker compose exec -it nexus cat /opt/sonatype/sonatype-work/nexus3/admin.passw
 
 允许匿名访问：按需设置，如果是内部公共仓库则可以开启
 
-<img src="./.assets/Nexus部署/Snipaste_2023-08-21_23-31-20.png" alt="img" style="zoom: 33%;" />
+<img src="./.assets/Nexus 部署/Snipaste_2023-08-21_23-31-20.png" alt="img" style="zoom: 33%;" />
 
 ## 时区问题
 

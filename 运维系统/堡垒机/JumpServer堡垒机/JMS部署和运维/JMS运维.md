@@ -63,7 +63,7 @@ SSL_CERTIFICATE_KEY=test.jumpserver.key  # /opt/jumpserver/config/nginx/cert 目
 
 ### Razor 证书错误导致连接被终止
 
-<img src="./.assets/JMS运维/image-woun.png" alt="img" style="zoom:33%;" />
+<img src="./.assets/JMS 运维/image-woun.png" alt="img" style="zoom:33%;" />
 
 颁发证书的 dev 机构是代码自动生成
 

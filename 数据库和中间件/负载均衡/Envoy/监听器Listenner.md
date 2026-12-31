@@ -53,7 +53,7 @@ Envoy 的监听器也支持 `UDP` 协议，需要在监听器过滤器中指定�
 - **continue_on_listener_filters_timeout** : 布尔值。用来决定监听器过滤器处理超时后是否创建连接，默认为 `false`。
 - **freebind** : 布尔值。用来决定是否设置 Socket 的 `IP_FREEBIND` 选项。如果设置为 true，则允许监听器绑定到本地并不存在的 IP 地址上。默认不设置。
 - **socket_options** : 额外的 `Socket` 选项。
-- **tcp_fast_open_queue_length** : 控制 **TCP 快速打开**（TCP Fast Open，简称 `TFO`）。`TFO` 是对TCP 连接的一种简化握手手续的拓展，用于提高两端点间连接的打开速度。它通过握手开始时的 SYN 包中的 TFO cookie（一个 TCP 选项）来验证一个之前连接过的客户端。如果验证成功，它可以在三次握手最终的 `ACK` 包收到之前就开始发送数据，这样便跳过了一个绕路的行为，更在传输开始时就降低了延迟。该字段用来限制 `TFO cookie` 队列的长度，如果设为 0，则表示关闭 `TFO`。
+- **tcp_fast_open_queue_length** : 控制 **TCP 快速打开**（TCP Fast Open，简称 `TFO`）。`TFO` 是对 TCP 连接的一种简化握手手续的拓展，用于提高两端点间连接的打开速度。它通过握手开始时的 SYN 包中的 TFO cookie（一个 TCP 选项）来验证一个之前连接过的客户端。如果验证成功，它可以在三次握手最终的 `ACK` 包收到之前就开始发送数据，这样便跳过了一个绕路的行为，更在传输开始时就降低了延迟。该字段用来限制 `TFO cookie` 队列的长度，如果设为 0，则表示关闭 `TFO`。
 - **traffic_direction** : 定义流量的预期流向。有三个选项：`UNSPECIFIED`、`INBOUND` 和 `OUTBOUND`，分别代表未定义、入站流量和出站流量，默认是 `UNSPECIFIED`。
 - **udp_listener_config** : 如果 `address` 字段的类型是网络 Socket，且协议是 `UDP`，则使用该字段来指定 UDP 监听器。
 - **connection_balance_config** : 监听器连接的负载均衡配置，目前只支持 `TCP`。

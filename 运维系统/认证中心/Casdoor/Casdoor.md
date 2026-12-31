@@ -2,7 +2,7 @@
 
 Casdoor 是一个基于 OAuth 2.0、OIDC、SAML 和 CAS 的，UI-first 的身份和访问管理(IAM)/单点登录(SSO)平台
 
-Casdoor 可为网页UI和应用程序用户的登录请求提供服务
+Casdoor 可为网页 UI 和应用程序用户的登录请求提供服务
 
 Github 地址：
 
@@ -13,7 +13,7 @@ Github 地址：
 
 - <https://casdoor.org/docs/overview>
 
-Casdoor 可为网页UI和应用程序用户的登录请求提供服务
+Casdoor 可为网页 UI 和应用程序用户的登录请求提供服务
 
 ## 工作原理
 
@@ -25,7 +25,7 @@ Casdoor 的授权程序建立在 OAuth2 的基础上：OAuth2 是一个工业级
 
 ### 标准 OIDC 客户端
 
-CasDoor 完全实现了OIDC协议。 如果您的应用程序已经运行了另一个 OAuth 2，那么 (OIDC) 身份提供商一般会通过标准的 OIDC 客户端库提供服务，如果您想要迁移到Casdoor， 使用 OIDC discovery会帮助您非常容易地切换到Casdoor。CasDoor's OIDC discovery URL 是
+CasDoor 完全实现了 OIDC 协议。 如果您的应用程序已经运行了另一个 OAuth 2，那么 (OIDC) 身份提供商一般会通过标准的 OIDC 客户端库提供服务，如果您想要迁移到 Casdoor， 使用 OIDC discovery 会帮助您非常容易地切换到 Casdoor。CasDoor's OIDC discovery URL 是
 
 ```bash
 <your-casdoor-backend-host>/.well-known/openid-configuration

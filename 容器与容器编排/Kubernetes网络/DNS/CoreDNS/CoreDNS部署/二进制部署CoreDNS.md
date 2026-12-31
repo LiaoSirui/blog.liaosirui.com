@@ -1,6 +1,6 @@
 ## 预编译二进制
 
-CoreDNS 在 GitHub上面提供了各种版本的预编译包，只需要下载对应的版本即可
+CoreDNS 在 GitHub 上面提供了各种版本的预编译包，只需要下载对应的版本即可
 
 - GitHub Release：<https://github.com/coredns/coredns/releases/>
 

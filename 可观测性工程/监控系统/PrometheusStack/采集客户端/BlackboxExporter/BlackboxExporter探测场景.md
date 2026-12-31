@@ -72,7 +72,7 @@ modules:
         replacement: IP:9115
 ```
 
-### HTTP检测（监控网站状态）
+### HTTP 检测（监控网站状态）
 
 ```yaml
 modules:

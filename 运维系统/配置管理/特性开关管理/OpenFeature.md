@@ -194,7 +194,7 @@ go run main.go
 
 ### OpenFeature 标准
 
-依然使用 `go-feature-flag` 作为底层的Provider (供应商)，但在业务代码中，只使用 OpenFeature 的标准 API。
+依然使用 `go-feature-flag` 作为底层的 Provider (供应商)，但在业务代码中，只使用 OpenFeature 的标准 API。
 
 这意味着，业务逻辑不再知道底层是谁在提供服务。
 

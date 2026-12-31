@@ -407,7 +407,7 @@ Volumes:
 
 ## 自动 remount 问题
 
-故障恢复，如何自动 remount？ 如果 lxcfs 进程重启了，那么容器里的 `/proc/cpuinfo` 等等都会报`transport connected failed` 这个是因为 /var/lib/lxcfs 会删除再重建，inode 变了
+故障恢复，如何自动 remount？ 如果 lxcfs 进程重启了，那么容器里的 `/proc/cpuinfo` 等等都会报 `transport connected failed` 这个是因为 /var/lib/lxcfs 会删除再重建，inode 变了
 
 ```bash
 [root@debug-tools /]# free -g 

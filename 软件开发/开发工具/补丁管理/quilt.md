@@ -216,7 +216,7 @@ Now at patch 00-bt.patch
 
 可以看到，quilt 会把中间所有需要 pop 或 push 的 patch 都应用上。
 
-另外，注意 `quilt pop patches/00-bt.patch` 命令效果是回退到打上 `00-bt.patch` 的状态，并不回退 `00-bt.patch `本身
+另外，注意 `quilt pop patches/00-bt.patch` 命令效果是回退到打上 `00-bt.patch` 的状态，并不回退 `00-bt.patch ` 本身
 
 ### 查看当前 patch 状态
 
@@ -342,7 +342,7 @@ quilt refresh
 quilt diff
 ```
 
-会列出当前patch和上一个patch的区别，包括本地未提交的修改。
+会列出当前 patch 和上一个 patch 的区别，包括本地未提交的修改。
 
 `quilt diff -z` 则只能看到本地未提交的修改。但是只能看到当前 patch 关联的那些文件。
 

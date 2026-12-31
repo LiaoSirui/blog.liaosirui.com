@@ -10,7 +10,7 @@ strace 可跟踪进程产生的系统调用，包括参数、返回值和执行�
 
 ## 命令格式
 
-strace命令格式如下：
+strace 命令格式如下：
 
 ```bash
 strace [-dffhiqrtttTvVxx] [-a column] [-e expr] [-o file] [-p pid] [-s strsize] [-u username] [-E var=val] [command [arg ...]] 或
@@ -27,42 +27,42 @@ strace -c [-e expr] [-O overhead] [-S sortby] [-E var=val] [command [arg ...]]
 | **选项**    | **含义**                                                     |
 | ----------- | ------------------------------------------------------------ |
 | -c          | 统计和报告每个系统调用所执行的时间、调用次数和出错次数等     |
-| -d          | 输出strace关于标准错误的调试信息                             |
-| -f          | 跟踪当前进程及其通过fork系统调用所创建的子进程               |
-| -ff         | 常与-o选项联合使用，不同进程(子进程)的跟踪结果分别输出到相应的filename. pid文件中，pid是各个进程号 |
-| -F          | 尝试跟踪vfork系统调用。否则即使打开-f选项，vfork也不会被跟踪 |
+| -d          | 输出 strace 关于标准错误的调试信息                             |
+| -f          | 跟踪当前进程及其通过 fork 系统调用所创建的子进程               |
+| -ff         | 常与-o 选项联合使用，不同进程(子进程)的跟踪结果分别输出到相应的 filename. pid 文件中，pid 是各个进程号 |
+| -F          | 尝试跟踪 vfork 系统调用。否则即使打开-f 选项，vfork 也不会被跟踪 |
 | -h          | 显示帮助信息                                                 |
 | -i          | 显示发生系统调用时的指令指针(IP)寄存器值                     |
 | -q          | 抑制(禁止输出)关于结合(attaching)、脱离(detaching)的消息。当输出重定向到一个文件时，自动抑制此类消息 |
 | -r          | 显示每个系统调用发生时的相对时间戳，即连续的系统调用起点之间的时间差 |
-| -t-tt-ttt   | -t在每行输出前添加绝对时间戳(当前时钟)信息，精确到秒级-tt在每行输出前添加绝对时间戳信息，精确到微秒级-ttt在每行输出前添加相对时间信息，格式为”自纪元时间起经历的秒数.微秒数” |
+| -t-tt-ttt   | -t 在每行输出前添加绝对时间戳(当前时钟)信息，精确到秒级-tt 在每行输出前添加绝对时间戳信息，精确到微秒级-ttt 在每行输出前添加相对时间信息，格式为”自纪元时间起经历的秒数.微秒数” |
 | -T          | 显示每个系统调用所耗费的时间，其时间开销在输出行最右侧的尖括号内 |
-| -V          | 显示strace的版本信息                                         |
-| -v          | 冗余显示模式：显示系统调用中argv[]、envp[]、stat、termio(s)等数组/结构体参数所有的元素/成员内容。这些数组/结构体因使用频繁，默认仅显示其元素/成员的合理子集 |
-| -x          | 以16进制形式显示非标准(non-ascii)字符串，如"/x08"。默认为8进制，如"/10" |
-| -xx         | 以16进制形式显示所有字符串                                   |
-| -a column   | 设置显示系统调用返回值的列位置，默认为40(从0开始)，即"="出现在第40列 |
+| -V          | 显示 strace 的版本信息                                         |
+| -v          | 冗余显示模式：显示系统调用中 argv[]、envp[]、stat、termio(s)等数组/结构体参数所有的元素/成员内容。这些数组/结构体因使用频繁，默认仅显示其元素/成员的合理子集 |
+| -x          | 以 16 进制形式显示非标准(non-ascii)字符串，如"/x08"。默认为 8 进制，如"/10" |
+| -xx         | 以 16 进制形式显示所有字符串                                   |
+| -a column   | 设置显示系统调用返回值的列位置，默认为 40(从 0 开始)，即"="出现在第 40 列 |
 | -e expr     | 指定一个表达式，用于限定跟踪哪些事件及如何跟踪               |
-| -o file     | strace输出信息默认显示到标准错误输出，该选项将输出信息写入文件file中。以下两条命令等效：strace -c -o test.txt ./teststrace -c ./test 2>test.txt |
-| -O overhead | Set the overhead for tracing system calls to overhead microseconds. This is useful for overriding the default heuristic for guessing how much time is spent in mere measuring when timing system calls using the -c option. The acuracy of the heuristic can be gauged by timing a given program run without tracing (使用time命令) and comparing the accumulated system call time to the total produced using -c. |
-| -p pid      | 指定待跟踪的进程号(pid)，可用Ctrl-C终止跟踪而被跟踪进程继续运行。可指定多达32个(-p pid)选项以同时跟踪多个进程。该选项常用于调试后台进程 |
-| -s strsize  | 限制每行输出中字符串(如read参数)的最大显示长度，默认32字节。但文件名总是完整显示 |
-| -S sortby   | 按指定规则对-c选项的输出直方图进行排序。sortby取值可为time、calls、name和nothing(默认time) |
-| -u username | 用指定用户的UID和/或GID身份运行待跟踪程序                    |
+| -o file     | strace 输出信息默认显示到标准错误输出，该选项将输出信息写入文件 file 中。以下两条命令等效：strace -c -o test.txt ./teststrace -c ./test 2>test.txt |
+| -O overhead | Set the overhead for tracing system calls to overhead microseconds. This is useful for overriding the default heuristic for guessing how much time is spent in mere measuring when timing system calls using the -c option. The acuracy of the heuristic can be gauged by timing a given program run without tracing (使用 time 命令) and comparing the accumulated system call time to the total produced using -c. |
+| -p pid      | 指定待跟踪的进程号(pid)，可用 Ctrl-C 终止跟踪而被跟踪进程继续运行。可指定多达 32 个(-p pid)选项以同时跟踪多个进程。该选项常用于调试后台进程 |
+| -s strsize  | 限制每行输出中字符串(如 read 参数)的最大显示长度，默认 32 字节。但文件名总是完整显示 |
+| -S sortby   | 按指定规则对-c 选项的输出直方图进行排序。sortby 取值可为 time、calls、name 和 nothing(默认 time) |
+| -u username | 用指定用户的 UID 和/或 GID 身份运行待跟踪程序                    |
 | -E var=val  | 将 var=val 放入命令的环境变量列表                            |
 | -E var      | 从命令的环境变量列表中移除 var                               |
 
-为便于说明，使用strace跟踪ls -l命令执行过程(strace ls -l)，前几行输出如下：
+为便于说明，使用 strace 跟踪 ls -l 命令执行过程(strace ls -l)，前几行输出如下：
 
 strace 记录程序所产生的每次系统调用，并以类似 C 的格式(无论创建该程序时使用何种编程语言)各自显示为单独的一行
 
 - 每行起始为系统调用的函数名，括号内为参数，该调用的返回值则显示在等号右侧
   - 当参数为数组或结构体时，显示其元素(方括号)或成员(花括号)内容，见 execve 和 fstat64
-  - 当参数为 bit 时，使用方括号并用空格隔开每项参数，如 sigprocmask(SIG_BLOCK,[CHLD TTOU],[]) = 0第二个参数代表信号 SIGCHLD 和 SIGTTOU；若 bit 型参数全部置位，则输出如sigprocmask(SIG_UNBLOCK,~[],NULL) = 0，此处第二个参数全部置位
+  - 当参数为 bit 时，使用方括号并用空格隔开每项参数，如 sigprocmask(SIG_BLOCK,[CHLD TTOU],[]) = 0 第二个参数代表信号 SIGCHLD 和 SIGTTOU；若 bit 型参数全部置位，则输出如 sigprocmask(SIG_UNBLOCK,~[],NULL) = 0，此处第二个参数全部置位
 
-通过使用-c选项，strace可统计分析进程所有的系统调用(strace -c ./ChangeSysTime)，如：
+通过使用-c 选项，strace 可统计分析进程所有的系统调用(strace -c ./ChangeSysTime)，如：
 
-可看到程序调用哪些系统函数，调用次数、所耗时间及出错次数等信息，有助于分析程序运行速度瓶颈。同时注意到，settimeofday调用出错两次，而该函数在ChangeSysTime程序中被显式调用两次，亦即这两次调用均出错！但ChangeSysTime程序中并未对settimeofday调用作出错处理，故在运行中没有输出任何错误提示。假定程序源码不可修改，则此时就可借助strace找出错误所在(*strace -e trace=settimeofday ./ChangeSysTime*)： 
+可看到程序调用哪些系统函数，调用次数、所耗时间及出错次数等信息，有助于分析程序运行速度瓶颈。同时注意到，settimeofday 调用出错两次，而该函数在 ChangeSysTime 程序中被显式调用两次，亦即这两次调用均出错！但 ChangeSysTime 程序中并未对 settimeofday 调用作出错处理，故在运行中没有输出任何错误提示。假定程序源码不可修改，则此时就可借助 strace 找出错误所在(*strace -e trace=settimeofday ./ChangeSysTime*)： 
 
 ### expr
 
@@ -70,11 +70,11 @@ strace 记录程序所产生的每次系统调用，并以类似 C 的格式(无
 strace -e expr
 ```
 
-指定一个表达式，用于限定跟踪哪些事件及如何跟踪，其格式为 `[qualifier=][!]all `或 `[qualifier=][!]value1[,value2]...`
+指定一个表达式，用于限定跟踪哪些事件及如何跟踪，其格式为 `[qualifier=][!]all ` 或 `[qualifier=][!]value1[,value2]...`
 
 qualifier 取值为 trace(默认)、abbrev、verbose、raw、signal、read 或 write
 
-value 是用于限定的符号(包括all和none)或数字
+value 是用于限定的符号(包括 all 和 none)或数字
 
 感叹号为否定符号
 

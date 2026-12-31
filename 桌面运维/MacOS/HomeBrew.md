@@ -119,7 +119,7 @@ brew search go
 brew versions go
 ```
 
-### 卸载Homebrew
+### 卸载 Homebrew
 
 ```bash
 cd `brew --prefix`

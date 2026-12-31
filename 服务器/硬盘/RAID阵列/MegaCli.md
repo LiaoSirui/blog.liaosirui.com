@@ -19,7 +19,7 @@ dnf localinstall -y MegaCli-8.07.14-1.noarch.rpm
 dnf install -y ncurses-compat-libs
 ```
 
-安装完毕之后 MegaCli64 所在路径为`/opt/MegaRAID/MegaCli/ MegaCli64`，在此路径下可以运行 MegaCli64 工具，切换到其它路径下则不能执行，此时为了使用方便，可以考虑将 `/opt/MegaRAID/MegaCli/MegaCli64` 追加到系统 PATH 变量
+安装完毕之后 MegaCli64 所在路径为 `/opt/MegaRAID/MegaCli/ MegaCli64`，在此路径下可以运行 MegaCli64 工具，切换到其它路径下则不能执行，此时为了使用方便，可以考虑将 `/opt/MegaRAID/MegaCli/MegaCli64` 追加到系统 PATH 变量
 
 ```bash
 ln -s /opt/MegaRAID/MegaCli/MegaCli64 /usr/sbin/MegaCli64
@@ -192,7 +192,7 @@ MegaCli64 -LDGetProp -DskCache -LALL -aALL
 - WB (Write back)，即回写，表示数据写入硬盘时，先写入阵列卡缓存，当缓存写满时再写入硬盘；使用回写策略既能提高逻辑盘写入性能，也能增加磁盘寿命。使用回写策略，数据可能会留在缓存，在服务器断电且阵列卡没有电池时会导致数据丢失
 - NORA (No Read Ahead)，即不预读
 - RA (Read Ahead)，即强制预读，在进行读取操作时，预先把后面顺序的数据载入阵列卡卡缓存，这样能在顺序读写环境提供很好的性能，但是在随机读的环境中反而降低读取性能，它适合文件系统，而不适合数据库系统
-- ADRA (Adaptive Read Ahead)，即自适应预读，在缓存和I/O空闲时进行预读，是默认策略
+- ADRA (Adaptive Read Ahead)，即自适应预读，在缓存和 I/O 空闲时进行预读，是默认策略
 - C (Cached)，表示读取操作先缓存到阵列卡，这有利于数据的再次快速读取
 - D (Direct)，表示读取操作不缓存到阵列卡缓存，是默认策略
 

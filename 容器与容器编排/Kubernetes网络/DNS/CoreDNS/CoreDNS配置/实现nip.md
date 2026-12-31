@@ -1,4 +1,4 @@
-在 CoreDNS中实现类似 nip.io 或 sslip.io 的泛域名解析（即提取域名中的 IP 地址并直接返回对应的 A/AAAA 记录）
+在 CoreDNS 中实现类似 nip.io 或 sslip.io 的泛域名解析（即提取域名中的 IP 地址并直接返回对应的 A/AAAA 记录）
 ```corefile
 nip.local:53 {
     template IN A {

@@ -10,7 +10,7 @@ Velero 依赖对象存储保存备份数据，这里部署 MinIO 替代公有云
 
 ### Velero 客户端
 
-在 Github (<https://github.com/vmware-tanzu/velero/releases>)下载指定的 velero 二进制客户端，解压放置 `$PATH`路径
+在 Github (<https://github.com/vmware-tanzu/velero/releases>)下载指定的 velero 二进制客户端，解压放置 `$PATH` 路径
 
 ```bash
 # refer: https://github.com/vmware-tanzu/velero/releases
@@ -28,7 +28,7 @@ alternatives --set velero /usr/local/velero-${INST_VELERO_VERSION}-linux-amd64/v
 
 ### Velero 服务端
 
-首先准备密钥文件，access key id 和 secret access key 为MinIO 的用户名和密码
+首先准备密钥文件，access key id 和 secret access key 为 MinIO 的用户名和密码
 
 ```ini
 # 秘钥文件 credentials-velero

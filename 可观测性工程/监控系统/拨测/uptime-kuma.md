@@ -1,6 +1,6 @@
 ## uptime-kuma
 
-uptime-kuma 是一款开源监控工具，类似于“Uptime Robot”，UI简洁美观，支持TCP/PING/HTTP监控等，支持多语言其中包括中文。当服务出现故障时，可自动通过 Telegram、Discord、Gotify、Slack、Pushover、Email (SMTP) 等多种服务发送通知消息
+uptime-kuma 是一款开源监控工具，类似于“Uptime Robot”，UI 简洁美观，支持 TCP/PING/HTTP 监控等，支持多语言其中包括中文。当服务出现故障时，可自动通过 Telegram、Discord、Gotify、Slack、Pushover、Email (SMTP) 等多种服务发送通知消息
 
 项目地址：<https://github.com/louislam/uptime-kuma>
 

@@ -57,7 +57,7 @@ selector:
 
 ## Request Authentication
 
-Request authentication 用于外部请求的用户认证， Istio 使用 JWT（JSON Web Token) 来验证客户端的请求，并使用自定义认证实现或任何 OpenID Connect 的Request authentication 认证实现来简化的开发人员体验
+Request authentication 用于外部请求的用户认证， Istio 使用 JWT（JSON Web Token) 来验证客户端的请求，并使用自定义认证实现或任何 OpenID Connect 的 Request authentication 认证实现来简化的开发人员体验
 
 支持以下认证类型：
 
@@ -67,9 +67,9 @@ Request authentication 用于外部请求的用户认证， Istio 使用 JWT（J
 - Firebase Auth
 - Google Auth
 
-Istio 的 RequestAuthentication 是一种安全策略，用于验证和授权客户端访问Istio服务网格中的服务
+Istio 的 RequestAuthentication 是一种安全策略，用于验证和授权客户端访问 Istio 服务网格中的服务
 
-RequestAuthencation 需要搭配一个 AuthorizationPolicy来 使用。RequestAuthentication 和 AuthorizationPolicy 这两个策略用于验证和授权客户端访问服务网格中的服务
+RequestAuthencation 需要搭配一个 AuthorizationPolicy 来 使用。RequestAuthentication 和 AuthorizationPolicy 这两个策略用于验证和授权客户端访问服务网格中的服务
 
 RequestAuthentication 负责验证客户端提供的 JWT，而 AuthorizationPolicy 负责基于角色的访问控制（RBAC），允许定义细粒度的权限以限制对特定服务、方法和路径的访问
 
@@ -102,11 +102,11 @@ spec:
 
 一个典型的 jwtRules 配置可能包括以下几个部分：
 
-- `issuer`: 发行者，表示JWT的发行方，例如：`https://accounts.google.com`。这个字段用于验证JWT的iss（发行者）声明。
-- `audiences`: 受众列表，表示接受JWT的一组实体。这个字段用于验证JWT的aud（受众）声明。例如：`["my-audience-1", "my-audience-2"]`。
-- `jwksUri`: JSON Web Key Set（JWKS）的URL，用于获取JWT签名公钥。Istio会从这个URL下载公钥，用于验证JWT的签名。例如：`https://www.googleapis.com/oauth2/v3/certs`。
-- `jwtHeaders`: 一个字符串数组，表示可以从HTTP请求头中获取JWT的头名称。默认情况下，Istio会从"Authorization"头中获取令牌。例如：`["x-jwt-assertion", "x-jwt-assertion-original"]`。
-- `jwtParams`: 一个字符串数组，表示可以从HTTP请求参数中获取JWT的参数名称。例如：`["access_token"]`。
-- `forward`: 一个布尔值，表示是否将JWT转发给上游服务。默认值为`false`，表示JWT令牌不会转发给上游服务。如果设置为`true`，则Istio会将令牌添加到请求头中，并转发给上游服务。
+- `issuer`: 发行者，表示 JWT 的发行方，例如：`https://accounts.google.com`。这个字段用于验证 JWT 的 iss（发行者）声明。
+- `audiences`: 受众列表，表示接受 JWT 的一组实体。这个字段用于验证 JWT 的 aud（受众）声明。例如：`["my-audience-1", "my-audience-2"]`。
+- `jwksUri`: JSON Web Key Set（JWKS）的 URL，用于获取 JWT 签名公钥。Istio 会从这个 URL 下载公钥，用于验证 JWT 的签名。例如：`https://www.googleapis.com/oauth2/v3/certs`。
+- `jwtHeaders`: 一个字符串数组，表示可以从 HTTP 请求头中获取 JWT 的头名称。默认情况下，Istio 会从"Authorization"头中获取令牌。例如：`["x-jwt-assertion", "x-jwt-assertion-original"]`。
+- `jwtParams`: 一个字符串数组，表示可以从 HTTP 请求参数中获取 JWT 的参数名称。例如：`["access_token"]`。
+- `forward`: 一个布尔值，表示是否将 JWT 转发给上游服务。默认值为 `false`，表示 JWT 令牌不会转发给上游服务。如果设置为 `true`，则 Istio 会将令牌添加到请求头中，并转发给上游服务。
 
 通过正确配置 jwtRules，Istio 可以对请求中的 JWT 进行验证，确保客户端访问服务网格中的服务时具有适当的授权。

@@ -118,8 +118,8 @@ spec:
 
 ## Dashboard
 
-- 13230 SSL证书监控 <https://grafana.com/grafana/dashboards/13230-certificate-monitor/>
-- 13659 HTTP状态监控 <https://grafana.com/grafana/dashboards/13659-blackbox-exporter-http-prober/>
+- 13230 SSL 证书监控 <https://grafana.com/grafana/dashboards/13230-certificate-monitor/>
+- 13659 HTTP 状态监控 <https://grafana.com/grafana/dashboards/13659-blackbox-exporter-http-prober/>
 
 - 9965 SSL TCP HTTP 综合监控图标
 

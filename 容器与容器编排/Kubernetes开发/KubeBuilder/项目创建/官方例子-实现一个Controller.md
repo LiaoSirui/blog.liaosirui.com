@@ -491,7 +491,7 @@ kubebuilder create api --group batch --version v1 --kind CronJob
 
 当第一次为每个组-版本调用这个命令的时候，它将会为新的组-版本创建一个目录
 
-非常简单地开始：导入`meta/v1` API 组，通常本身并不会暴露该组，而是包含所有 Kubernetes 种类共有的元数据
+非常简单地开始：导入 `meta/v1` API 组，通常本身并不会暴露该组，而是包含所有 Kubernetes 种类共有的元数据
 
 ```go
 package v1
@@ -529,7 +529,7 @@ type CronJobStatus struct {
 
 下一步，我们定义与实际种类相对应的类型，`CronJob` 和 `CronJobList`
 
-- `CronJob` 是一个根类型, 它描述了 `CronJob` 种类。像所有 Kubernetes 对象，它包含 `TypeMeta` (描述了API版本和种类)，也包含其中拥有像名称,名称空间和标签的东西的 `ObjectMeta`
+- `CronJob` 是一个根类型, 它描述了 `CronJob` 种类。像所有 Kubernetes 对象，它包含 `TypeMeta` (描述了 API 版本和种类)，也包含其中拥有像名称,名称空间和标签的东西的 `ObjectMeta`
 
 - `CronJobList` 只是多个 `CronJob` 的容器。它是批量操作中使用的种类，像 LIST
 
@@ -979,7 +979,7 @@ type Clock interface {
 
 ```
 
-注意，我们需要获得RBAC权限——我们需要一些额外权限去 创建和管理 job，添加如下一些字段
+注意，我们需要获得 RBAC 权限——我们需要一些额外权限去 创建和管理 job，添加如下一些字段
 
 ```go
 /*
@@ -1183,7 +1183,7 @@ func (r *CronJobReconciler) Reconcile(ctx context.Context, req ctrl.Request) (ct
 
 ```
 
-使用收集到日期信息来更新 CRD 状态。和之前类似，通过 client 来完成操作。 针对 status 这一子资源，我们可以使用`Status`部分的`Update`方法。
+使用收集到日期信息来更新 CRD 状态。和之前类似，通过 client 来完成操作。 针对 status 这一子资源，我们可以使用 `Status` 部分的 `Update` 方法。
 
 status 子资源会忽略掉对 spec 的变更。这与其它更新操作的发生冲突的风险更小， 而且实现了权限分离。
 
@@ -1564,7 +1564,7 @@ func (r *CronJobReconciler) SetupWithManager(mgr ctrl.Manager) error {
 
 ## 实现 defaulting/validating webhooks
 
-如果你想为你的 CRD 实现一个 admission webhooks，你需要做的一件事就是去实现`Defaulter` 和/或 `Validator` 接口。
+如果你想为你的 CRD 实现一个 admission webhooks，你需要做的一件事就是去实现 `Defaulter` 和/或 `Validator` 接口。
 
 Kubebuilder 会帮你处理剩下的事情，像下面这些：
 
@@ -1776,7 +1776,7 @@ func (r *CronJob) validateCronJob() error {
 
 ```
 
-OpenAPI schema 声明性地验证一些字段。 你可以在 API 中发现 kubebuilder 验证标记(前缀是 `// +kubebuilder:validation`)。 你可以通过运行 `controller-gen crd -w` 查找到 kubebuilder支持的用于声明验证的所有标记。
+OpenAPI schema 声明性地验证一些字段。 你可以在 API 中发现 kubebuilder 验证标记(前缀是 `// +kubebuilder:validation`)。 你可以通过运行 `controller-gen crd -w` 查找到 kubebuilder 支持的用于声明验证的所有标记。
 
 ```go
 /*

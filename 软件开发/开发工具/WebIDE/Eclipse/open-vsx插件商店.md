@@ -28,13 +28,13 @@ ghcr.io/eclipse/openvsx-server:v0.6.0
 ghcr.io/eclipse/openvsx-webui:v0.6.0
 ```
 
-- 主体为OpenVSX-Server，spring boot框架的java服务，我们在部署时需要自行添加 application.yml 配置文件，并将其放置对应位置，以便Server启动后加载。
-- 后台数据库使用PostgreSql，并使用Pgadmin进行数据库的管理和查询等操作，数据库的创建和表结构的初始化过程Server进程启动时会自动执行。
-- 前端界面为NodeJS架构的Web UI，我们在部署时会将前端代码库构建的静态网站结果放入Server服务的对应文件夹，使其二者变为一个进程即Server进程加入前端界面。这也是Sprint Boot框架的灵活性功能，使用者可以基于Web UI代码库自定制前端界面，并将自定制的前端页面嵌入Server服务。
-- 用户登陆验证，目前只支持OAuth Provider，官方文档中声明目前只支持Github AuthApp和 Eclipse OAuth，我们在部署时使用Github AuthApp。
-- 插件存储可以使用数据库（默认）、Google Storage或 Azure Blob Storage三种模式，推荐添加Google Storage或 Azure Blob Storage以避免数据库过大的情况出现。
-- 插件搜索服务支持数据库搜索和附加Elastic Search服务两种模式，推荐有条件的情况下添加Elastic Search搜索服务提高搜索效率，降低数据库压力。
-- 除以上架构图中展现内容外，Marketplace网站需要配置HTTPS证书，这样才服务器的扩展才能够正确被IDE加载，我们使用Nginx进行服务器的部署端口转发。
+- 主体为 OpenVSX-Server，spring boot 框架的 java 服务，我们在部署时需要自行添加 application.yml 配置文件，并将其放置对应位置，以便 Server 启动后加载。
+- 后台数据库使用 PostgreSql，并使用 Pgadmin 进行数据库的管理和查询等操作，数据库的创建和表结构的初始化过程 Server 进程启动时会自动执行。
+- 前端界面为 NodeJS 架构的 Web UI，我们在部署时会将前端代码库构建的静态网站结果放入 Server 服务的对应文件夹，使其二者变为一个进程即 Server 进程加入前端界面。这也是 Sprint Boot 框架的灵活性功能，使用者可以基于 Web UI 代码库自定制前端界面，并将自定制的前端页面嵌入 Server 服务。
+- 用户登陆验证，目前只支持 OAuth Provider，官方文档中声明目前只支持 Github AuthApp 和 Eclipse OAuth，我们在部署时使用 Github AuthApp。
+- 插件存储可以使用数据库（默认）、Google Storage 或 Azure Blob Storage 三种模式，推荐添加 Google Storage 或 Azure Blob Storage 以避免数据库过大的情况出现。
+- 插件搜索服务支持数据库搜索和附加 Elastic Search 服务两种模式，推荐有条件的情况下添加 Elastic Search 搜索服务提高搜索效率，降低数据库压力。
+- 除以上架构图中展现内容外，Marketplace 网站需要配置 HTTPS 证书，这样才服务器的扩展才能够正确被 IDE 加载，我们使用 Nginx 进行服务器的部署端口转发。
 
 更多仓库： https://github.com/eclipsefdn/open-vsx.org
 

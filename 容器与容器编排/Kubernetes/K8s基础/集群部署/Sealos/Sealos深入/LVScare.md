@@ -6,7 +6,7 @@ LVScare 是一款基于 IPVS 技术的轻量级负载均衡和健康检查工具
 
 LVScare 通过 IPVS 实时监控后端服务（real servers）的健康状态。如果某个服务变得不可用，LVScare 会立即将其权重设为 0（用于 TCP 优雅终止），并在下一次检查期间从服务列表中移除。服务恢复正常后，LVScare 会自动将其重新加入到服务列表。LVScare 的这种设计使得它具备轻量级，0 依赖，高可用的特性。占用资源少，稳定可靠，类似于 kube-proxy 的实现，可以通过 ipvs 实现的 localLB 保证服务的持续可用。
 
-通过`sealctl static-pod`命令生成 LVScare 的配置
+通过 `sealctl static-pod` 命令生成 LVScare 的配置
 
 ```bash
 # 通过 `sealctl static-pod` 命令生成 LVScare 的配置
@@ -20,7 +20,7 @@ sealctl static-pod lvscare \
   --mode route
 ```
 
-当 master 节点有变化时，Sealos 只需重新执行`sealctl static-pod`命令即可调整 master 节点，简化了维护静态 Pod 的逻辑。在集群 join 节点之前，需要调用`sealctl ipvs`（该命令直接调用 LVScare sdk）手动启动 IPVS 规则，维护好 IPVS 集群。节点 join 成功后，Kubernetes 的静态 Pod 就可以接管 IPVS 规则了。
+当 master 节点有变化时，Sealos 只需重新执行 `sealctl static-pod` 命令即可调整 master 节点，简化了维护静态 Pod 的逻辑。在集群 join 节点之前，需要调用 `sealctl ipvs`（该命令直接调用 LVScare sdk）手动启动 IPVS 规则，维护好 IPVS 集群。节点 join 成功后，Kubernetes 的静态 Pod 就可以接管 IPVS 规则了。
 
 以下是 `lvscare care` 全部参数的表格解析：
 

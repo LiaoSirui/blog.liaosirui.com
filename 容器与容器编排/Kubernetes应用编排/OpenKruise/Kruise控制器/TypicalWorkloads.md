@@ -72,7 +72,7 @@ spec:
 
 上面配置 `scaleStrategy.maxUnavailable` 为 1，结合 `minReadySeconds` 参数，表示在扩容时，只有当上一个扩容出的 Pod 已经 Ready 超过一分钟后，CloneSet 才会执行创建下一个 Pod
 
-比如这里扩容成5个副本，更新上面对象后查看 CloneSet 的事件：
+比如这里扩容成 5 个副本，更新上面对象后查看 CloneSet 的事件：
 
 ```bash
 > kubectl describe cloneset cs-demo
@@ -369,7 +369,7 @@ web    5         5         5         1       32s
 - 在 P4 升级完成后，把 partition 调整为 0，此时，控制器会同时升级 P1、P2、P3 三个 Pod。注意，如果是原生 StatefulSet，只能串行升级 P3、P2、P1
 - 一旦这三个 Pod 中有一个升级完成了，控制器会立即开始升级 P0
 
-比如这里把上面应用的镜像版本进行修改，更新后查看 Pod 状态，可以看到有3个 Pod 并行升级的：
+比如这里把上面应用的镜像版本进行修改，更新后查看 Pod 状态，可以看到有 3 个 Pod 并行升级的：
 
 ## Advanced DaemonSet
 

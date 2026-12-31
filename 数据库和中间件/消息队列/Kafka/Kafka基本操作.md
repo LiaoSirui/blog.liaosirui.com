@@ -46,7 +46,7 @@ bin/kafka-console-producer.sh --broker-list localhost:9092 --topic topic-name
 bin/kafka-console-producer.sh --broker-list localhost:9092 --topic Hello-Kafka
 ```
 
-生产者将等待来自 `stdin` 的输入并发布到 `Kafka` 集群。 默认情况下，每个新行都作为新消息发布，然后在` config / producer.properties` 文件中指定默认生产者属性。 现在，您可以在终端中键入几行消息，如下所示。
+生产者将等待来自 `stdin` 的输入并发布到 `Kafka` 集群。 默认情况下，每个新行都作为新消息发布，然后在 ` config / producer.properties` 文件中指定默认生产者属性。 现在，您可以在终端中键入几行消息，如下所示。
 
 **输出**
 
@@ -61,7 +61,7 @@ My second message
 
 ### 启动消费者以接收消息
 
-与生产者类似，在`config / consumer.proper-ties` 文件中指定了缺省使用者属性。 打开一个新终端并键入以下消息消息语法。
+与生产者类似，在 `config / consumer.proper-ties` 文件中指定了缺省使用者属性。 打开一个新终端并键入以下消息消息语法。
 
 **语法**
 

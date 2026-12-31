@@ -27,15 +27,15 @@ services:
 
 创建 `nexus` 备份文件
 
-<img src="./.assets/Nexus升级/image-20250617174136094.png" alt="image-20250617174136094"  />
+<img src="./.assets/Nexus 升级/image-20250617174136094.png" alt="image-20250617174136094"  />
 
-<img src="./.assets/Nexus升级/image-20250617174145826.png" alt="image-20250617174145826" style="zoom: 67%;" />
+<img src="./.assets/Nexus 升级/image-20250617174145826.png" alt="image-20250617174145826" style="zoom: 67%;" />
 
-<img src="./.assets/Nexus升级/image-20250617174212940.png" alt="image-20250617174212940" style="zoom:50%;" />
+<img src="./.assets/Nexus 升级/image-20250617174212940.png" alt="image-20250617174212940" style="zoom:50%;" />
 
-<img src="./.assets/Nexus升级/image-20250617174228826.png" alt="image-20250617174228826" style="zoom:67%;" />
+<img src="./.assets/Nexus 升级/image-20250617174228826.png" alt="image-20250617174228826" style="zoom:67%;" />
 
-<img src="./.assets/Nexus升级/image-20250617174259882.png" alt="image-20250617174259882" style="zoom: 67%;" />
+<img src="./.assets/Nexus 升级/image-20250617174259882.png" alt="image-20250617174259882" style="zoom: 67%;" />
 
 ### 升级
 

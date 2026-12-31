@@ -29,7 +29,7 @@ K8s 中有多种类型的 Controller，例如 Deployment Controller、ReplicaSet
 - Kopf（kubernetes Operator Pythonic Framework）：<https://github.com/nolar/kopf>
 - kube-rs（Rust）：<https://kube.rs/>
 - KubeOps （.NET operator SDK）：<https://buehler.github.io/dotnet-operator-sdk/>
-- KUDO（Kubernetes 通用声明式Operator）：<https://kudo.dev/>
+- KUDO（Kubernetes 通用声明式 Operator）：<https://kudo.dev/>
 - Mast：<https://docs.ansi.services/mast/user_guide/operator/>
 - Metacontroller：<https://metacontroller.github.io/metacontroller/intro.html>
 

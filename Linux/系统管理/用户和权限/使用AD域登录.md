@@ -87,7 +87,7 @@ uid=404201230(sirui.liao) gid=404200513(domain users) 组=404200513(domain users
 pam-auth-update --enable mkhomedir
 ```
 
-赋予域账号sudo权限
+赋予域账号 sudo 权限
 
 ```bash
 VISUAL="vim" ; export VISUAL

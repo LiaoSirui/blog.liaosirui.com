@@ -17,7 +17,7 @@ Let's Encrypt 通过公钥识别服务器管理员。证书管理软件首次与
 
 Let’s Encrypt 利用 ACME 协议校验域名的归属，校验成功后可以自动颁发免费证书。
 
-免费证书有效期只有90天，需在到期前再校验一次实现续期。使用 cert-manager 可以自动续期，即实现永久使用免费证书。
+免费证书有效期只有 90 天，需在到期前再校验一次实现续期。使用 cert-manager 可以自动续期，即实现永久使用免费证书。
 
 校验域名归属的两种方式分别是 HTTP-01 和 DNS-01，校验原理详情可参见 Let's Encrypt 的运作方式 <https://letsencrypt.org/zh-cn/how-it-works/>。
 

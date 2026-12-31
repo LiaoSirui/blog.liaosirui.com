@@ -68,7 +68,7 @@ pool ntp3.aliyun.com iburst
 
 ### chronyc
 
-在服务器端查看有哪些客户端通过此NTP服务器进行时钟同步
+在服务器端查看有哪些客户端通过此 NTP 服务器进行时钟同步
 
 ```bash
 chronyc clients
@@ -98,7 +98,7 @@ chronyc -a makestep
 
 ### 非守护进程同步时间
 
-就像`ntpdate`命令一样，可以使用`chronyd`命令手动将Linux服务器的时间与远程NTP服务器进行同步。
+就像 `ntpdate` 命令一样，可以使用 `chronyd` 命令手动将 Linux 服务器的时间与远程 NTP 服务器进行同步。
 
 ```bash
 chronyd -q 'server 172.16.11.141 iburst'

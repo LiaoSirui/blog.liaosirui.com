@@ -6,7 +6,7 @@
 kubectl edit ippool/default-ipv4-ippool
 ```
 
-将 `natOutgoing: true`修改为`natOutgoing: false`
+将 `natOutgoing: true` 修改为 `natOutgoing: false`
 
 此时，calico 网络访问集群外的 ip 源 ip 就不会 snat 成 宿主机的 ip 地址。
 

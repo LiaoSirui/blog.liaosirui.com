@@ -92,7 +92,7 @@ static int handle_event(void *ctx, void *data, size_t data_sz){
 
 查看这个文件 `inet_timewait_sock.h` 我们大概就能找到一个连接进入和离开 `time_wait` 状态需要调用的函数了
 
-进入我们采用fexit，可以获得生成的 `inet_timewait_sock` 的结构体，便于和离开时作对比：
+进入我们采用 fexit，可以获得生成的 `inet_timewait_sock` 的结构体，便于和离开时作对比：
 
 ```c
 SEC("fexit/inet_twsk_alloc")

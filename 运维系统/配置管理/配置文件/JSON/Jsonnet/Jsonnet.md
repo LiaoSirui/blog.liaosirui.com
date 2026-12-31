@@ -33,15 +33,15 @@ cd project_dir
 jb init
 ```
 
-这将生成一个`jsonnetfile.json`文件，表示项目现在是一个 Jsonnet 包
+这将生成一个 `jsonnetfile.json` 文件，表示项目现在是一个 Jsonnet 包
 
-假设想依赖一个名为`kustomize-libsonnet`的包，可以使用以下命令安装：
+假设想依赖一个名为 `kustomize-libsonnet` 的包，可以使用以下命令安装：
 
 ```bash
 jb install https://github.com/anguslees/kustomize-libsonnet
 ```
 
-安装完成后，依赖包将被放置在`vendor`目录中
+安装完成后，依赖包将被放置在 `vendor` 目录中
 
 在 Jsonnet 配置文件中，可以导入并使用安装的依赖包：
 
@@ -58,7 +58,7 @@ kustomize.namePrefix('staging-')(my_resource)
 
 ```
 
-运行 Jsonnet 时，使用`-J vendor`选项来包含`vendor`目录：
+运行 Jsonnet 时，使用 `-J vendor` 选项来包含 `vendor` 目录：
 
 ```bash
 jsonnet -J vendor myconfig.jsonnet

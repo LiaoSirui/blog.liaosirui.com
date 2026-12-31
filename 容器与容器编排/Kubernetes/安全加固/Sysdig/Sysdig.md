@@ -81,7 +81,7 @@ $ sudo sysdig
 - **`proc.name`**： 生成事件的进程名字，也就是哪个进程在运行
 - **`thread.tid`**： 线程的 id，如果是单线程的程序，这也是进程的 pid
 - **`evt.dir`**： 事件的方向（direction），`>` 代表进入事件，`<` 代表退出事件
-- **`evt.type`**： 事件的名称，比如 `open`、`stat`等，一般是系统调用
+- **`evt.type`**： 事件的名称，比如 `open`、`stat` 等，一般是系统调用
 - **`evt.args`**： 事件的参数。如果是系统调用，这些对应着系统调用的参数
 
 ### 过滤
@@ -257,7 +257,7 @@ $ sysdig -r sysdig.pcap -c spy_users
 
 更多的使用案例，可以参考 [Sysdig Example](https://github.com/draios/sysdig/wiki/Sysdig-Examples) 这篇 wiki。
 
-在 linux 机器上，这些 chisel 保存在 `/usr/share/sysdig/chisels` 文件夹中，每个 chisel 对应一个 lua 脚本文件。如果提供的这些 chisel 还不能满足需求，用户也可以根据需求[编写自己的 chisel](https://github.com/draios/sysdig/wiki/writing-a-sysdig-chisel,-a-tutorial)。
+在 linux 机器上，这些 chisel 保存在 `/usr/share/sysdig/chisels` 文件夹中，每个 chisel 对应一个 lua 脚本文件。如果提供的这些 chisel 还不能满足需求，用户也可以根据需求 [编写自己的 chisel](https://github.com/draios/sysdig/wiki/writing-a-sysdig-chisel,-a-tutorial)。
 
 ## 对容器的支持
 

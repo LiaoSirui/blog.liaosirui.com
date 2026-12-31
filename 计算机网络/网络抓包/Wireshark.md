@@ -117,7 +117,7 @@ editcap 的几个常见功能：
 editcap -A '2014-12-10 10:11:01' -B '2014-12-10 10:21:01' input.pcap output.pcap
 ```
 
-也可以从某个文件中提取指定的 N 个包。下面的命令行从 input.pcap 文件中提取100个包（从 401 到 500）并将它们保存到 output.pcap 中：
+也可以从某个文件中提取指定的 N 个包。下面的命令行从 input.pcap 文件中提取 100 个包（从 401 到 500）并将它们保存到 output.pcap 中：
 
 ```bash
 editcap input.pcap output.pcap 401-500

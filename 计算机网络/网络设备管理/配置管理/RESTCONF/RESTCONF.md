@@ -13,7 +13,7 @@ https://<ADDRESS>/<ROOT>/data/<[YANG_MODULE:]CONTAINER>/<LEAF>[?<OPTIONS>]
 - `LEAF` 则为 YANG 模型里的分支元素，比如 hostname，version，interface, vlan 等等。
 - 最后 `[?<OPTIONS>]` 则是可选的参数来对 HTTP 响应的内容做各种额外的过滤处理（不是所有厂商的设备都支持）
 
-`RESTCONF`操作如何与`NETCONF`协议操作对比
+`RESTCONF` 操作如何与 `NETCONF` 协议操作对比
 
 | RESTCONF | NETCONF                                                 |
 | :------- | :------------------------------------------------------ |
@@ -62,7 +62,7 @@ curl -k -u admin:password https://<设备IP>/restconf/data/h3c-system:system/sta
 
 ## 根资源发现
 
-`RESTCONF`使部署能够指定`RESTCONF API`的位置。当第一次连接到`RESTCONF`服务器时，`RESTCONF`客户端必须确定`RESTCONF API`的根。必须正好有一个由设备返回的 “`restconf`” 链接关系。
+`RESTCONF` 使部署能够指定 `RESTCONF API` 的位置。当第一次连接到 `RESTCONF` 服务器时，`RESTCONF` 客户端必须确定 `RESTCONF API` 的根。必须正好有一个由设备返回的 “`restconf`” 链接关系。
 
 ```bash
 GET /.well-known/host-meta HTTP/1.1

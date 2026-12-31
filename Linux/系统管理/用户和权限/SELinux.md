@@ -1,6 +1,6 @@
 ## SELinux 简介
 
-SELinux的策略与规则管理相关命令：seinfo 命令、sesearch 命令、getsebool 命令、setsebool 命令、semanage 命令
+SELinux 的策略与规则管理相关命令：seinfo 命令、sesearch 命令、getsebool 命令、setsebool 命令、semanage 命令
 
 ## 实例
 

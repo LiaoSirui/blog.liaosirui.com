@@ -10,7 +10,7 @@
 
 准入控制存在两种 WebHook
 
-- 变更准入控制 MutatingAdmissionWebhook：Mutating 控制器可以修改他们处理的资源对象，该 Webhook 在验证阶段之前调用，可以改变用户提交的 API server 的对象。例如，可能希望所有创建的Pod具有某些标签，或者你想修改特定资源的规格以满足某种需求，这可以通过 Mutating Admission Webhook 实现
+- 变更准入控制 MutatingAdmissionWebhook：Mutating 控制器可以修改他们处理的资源对象，该 Webhook 在验证阶段之前调用，可以改变用户提交的 API server 的对象。例如，可能希望所有创建的 Pod 具有某些标签，或者你想修改特定资源的规格以满足某种需求，这可以通过 Mutating Admission Webhook 实现
 - 验证准入控制 ValidatingAdmissionWebhook：如果任何一个阶段中的任何控制器拒绝了请求，则会立即拒绝整个请求，并将错误返回给最终的用户，它仅是在对象持久化之前对其进行验证检查，并接收或拒绝该对象
 
 执行的顺序是先执行 MutatingAdmissionWebhook 再执行 ValidatingAdmissionWebhook
@@ -212,7 +212,7 @@ Webhook 禁止请求的最简单响应示例：
 }
 ```
 
-当允许请求时，mutating准入 Webhook 也可以选择修改传入的对象。这是通过在响应中使用 patch 和 patchType 字段来完成的。当前唯一支持的 patchType 是 JSONPatch。有关更多详细信息，请参见 JSON patch。对于 patchType: JSONPatch，patch 字段包含一个以 base64 编码的 JSON patch 操作数组。
+当允许请求时，mutating 准入 Webhook 也可以选择修改传入的对象。这是通过在响应中使用 patch 和 patchType 字段来完成的。当前唯一支持的 patchType 是 JSONPatch。有关更多详细信息，请参见 JSON patch。对于 patchType: JSONPatch，patch 字段包含一个以 base64 编码的 JSON patch 操作数组。
 
 例如，设置 spec.replicas 的单个补丁操作将是 `[{"op": "add", "path": "/spec/replicas", "value": 3}]`。
 

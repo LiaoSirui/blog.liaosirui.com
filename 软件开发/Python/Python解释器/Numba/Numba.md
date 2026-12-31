@@ -27,13 +27,13 @@ Numba 会将这些函数使用即时编译 JIT 方式编译成机器码，这些
 
 官方文档：<https://numba.pydata.org/numba-doc/latest/user/installing.html>
 
-使用`conda`安装 Numba：
+使用 `conda` 安装 Numba：
 
 ```bash
 conda install numba
 ```
 
-或者使用`pip`安装：
+或者使用 `pip` 安装：
 
 ```bash
 pip3 install numba

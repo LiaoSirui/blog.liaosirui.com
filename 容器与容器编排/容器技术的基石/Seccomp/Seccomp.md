@@ -171,9 +171,9 @@ services:
       - seccomp=unconfined
 ```
 
-容器中 seccomp的使用，本质是对Seccomp-BPF的再封装使用；通过简单的配置文件来达快速设置多个容器的seccomp安全应用(以下全部以docker为例)。
+容器中 seccomp 的使用，本质是对 Seccomp-BPF 的再封装使用；通过简单的配置文件来达快速设置多个容器的 seccomp 安全应用(以下全部以 docker 为例)。
 
-docker中，通过配置一个profile.json文件来告知容器需要限制的系统 API，比如：
+docker 中，通过配置一个 profile.json 文件来告知容器需要限制的系统 API，比如：
 
 ```json
 {

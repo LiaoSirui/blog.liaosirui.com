@@ -57,7 +57,7 @@ tcpdump -ttttt -nn -vvv -i any 'tcp port 9153'
 1. 当 Service 负载均衡到本机的 Pod 时畅通，负载均衡到其它节点的 Pod 时卡住。这就是 50% 卡住的原因
 2. 并非彻底卡死，在 63 秒后，SYN 成功
 
-### iptables规则
+### iptables 规则
 
 从上面的抓包结果分析，初步判断故障和 iptables 没有关系。iptables 导致的问题可能是无限卡死直到超时（静默的丢弃了报文）、ICMP 错误、TCP RST 等，通常不会出现过了一段时间自动恢复的情况。
 
@@ -307,7 +307,7 @@ dmesg -wH
 -A KUBE-POSTROUTING  -m mark --mark 0x4000/0x4000 -j MASQUERADE --random-fully
 ```
 
-原因可能是两个iptables的版本不同。有一点可以明确，`--random-fully` 在我们的环境下的确产生了影响，因为禁用该参数后，问题就消失了。
+原因可能是两个 iptables 的版本不同。有一点可以明确，`--random-fully` 在我们的环境下的确产生了影响，因为禁用该参数后，问题就消失了。
 
 ## 解决方法
 
@@ -331,7 +331,7 @@ ethtool --offload flannel.1 rx off tx off
 iptables -t nat -R KUBE-POSTROUTING 1 -m mark --mark 0x4000/0x4000 -j MASQUERADE
 ```
 
-第二种，将发往 8472 端口的 UDP 封包，做一个重置标记的操作。Kubernetes社区就是这种做法。
+第二种，将发往 8472 端口的 UDP 封包，做一个重置标记的操作。Kubernetes 社区就是这种做法。
 
 ```bash
 iptables -A OUTPUT -p udp -m udp --dport 8472 -j MARK --set-mark 0x0 
@@ -339,11 +339,11 @@ iptables -A OUTPUT -p udp -m udp --dport 8472 -j MARK --set-mark 0x0
 
 ### 永久方案
 
-升级K8S版本
+升级 K8S 版本
 
-查看 Kubernetes v1.18.5 的Changelog，可以发现PR [92035](https://github.com/kubernetes/kubernetes/pull/92035)修复了这个故障。这个PR会在不需要0x4000标记时，将其清除。
+查看 Kubernetes v1.18.5 的 Changelog，可以发现 PR [92035](https://github.com/kubernetes/kubernetes/pull/92035) 修复了这个故障。这个 PR 会在不需要 0x4000 标记时，将其清除。
 
-在Kubelet初始化期间，会在NAT表创建KUBE-MARK-MASQ、KUBE-MARK-DROP、KUBE-POSTROUTING等链，并添加一些规则。该PR对这部分的逻辑进行了修改：
+在 Kubelet 初始化期间，会在 NAT 表创建 KUBE-MARK-MASQ、KUBE-MARK-DROP、KUBE-POSTROUTING 等链，并添加一些规则。该 PR 对这部分的逻辑进行了修改：
 
 ```go
 func (kl *Kubelet) syncNetworkUtil() {

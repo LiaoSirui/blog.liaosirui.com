@@ -1,6 +1,6 @@
 ## RedPanda
 
-RedPanda 使用 C++ 编写，是一个与 Kafka 兼容的流数据平台，事实证明它的速度提高了10 倍。
+RedPanda 使用 C++ 编写，是一个与 Kafka 兼容的流数据平台，事实证明它的速度提高了 10 倍。
 
 - 官方：<https://redpanda.com>
 

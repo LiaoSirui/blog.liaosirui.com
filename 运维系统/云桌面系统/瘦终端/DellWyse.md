@@ -32,7 +32,7 @@ Wyse Management Suite 提供以下版本：
 - 标准（免费）— Wyse Management Suite 的标准版提供基本功能，仅用于私有云部署。无需许可证密钥便可使用标准版。此版本只能管理 Dell 瘦客户端。标准版适合中小型企业
 - Pro（付费） — Wyse Management Suite 的 Pro 版是更稳健的解决方案。它可用于公有云和私有云部署。使用 Pro 版本需要许可证密钥（基于订阅的许可）。利用 Pro 解决方案，如果需要，组织能够采用介于私有云与公有云之间的混合型号和浮动许可证。此版本是管理任何基于 Teradici 的设备、基于 Wyse Covert for PC 的瘦客户端、Dell 混合客户端设备、嵌入式 PC 和边缘网关设备所必需的。它还提供更多高级功能来管理 Dell 瘦客户端。对于公有云部署，Pro 版本可以在非公司网络上进行管理（例如家庭办公、第三方、合作伙伴、移动瘦客户端等）
 
-直接DELL官网下载最新版，下载地址：<https://www.dell.com/support/home/zh-cn/product-support/product/wyse-wms/drivers>
+直接 DELL 官网下载最新版，下载地址：<https://www.dell.com/support/home/zh-cn/product-support/product/wyse-wms/drivers>
 
 安装和初始化：
 
@@ -46,4 +46,4 @@ Wyse Management Suite 提供以下版本：
 
 - 仪表盘，和公有云试用版一样。组注册密钥记录下来，瘦客户机那边等会需要设置。
 
-瘦客户机如何注册到管理控制台：进入瘦客户机之后，设置，集中配置，填写组注册密钥和WMS服务器地址，并验证，（没有 CA 可以取消勾选底部 Enable CA Validation）通过后会提示：“已签入 WMS 服务器！”，按确定即可，瘦客户机这端配置完成。返回 WMS 管理控制台，登陆后可以看到设备已经注册到 WMS 控制台，并处于注册待定状态。找到该设备勾选，验证注册。
+瘦客户机如何注册到管理控制台：进入瘦客户机之后，设置，集中配置，填写组注册密钥和 WMS 服务器地址，并验证，（没有 CA 可以取消勾选底部 Enable CA Validation）通过后会提示：“已签入 WMS 服务器！”，按确定即可，瘦客户机这端配置完成。返回 WMS 管理控制台，登陆后可以看到设备已经注册到 WMS 控制台，并处于注册待定状态。找到该设备勾选，验证注册。

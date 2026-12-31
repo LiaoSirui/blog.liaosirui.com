@@ -158,7 +158,7 @@ staticClients:
 
 ```
 
-dex-server认证流程:
+dex-server 认证流程:
 
 （1）解析 oauth2-client 发来的 http 请求，解析为 AuthRequest 结构体
 

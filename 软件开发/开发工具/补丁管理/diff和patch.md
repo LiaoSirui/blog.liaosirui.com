@@ -59,7 +59,7 @@ patch -pN < compdir.patch
 patch -p3 < compdir.patch
 ```
 
-即剥掉 patch 文件中的 `/home/myname/personale/`前缀。
+即剥掉 patch 文件中的 `/home/myname/personale/` 前缀。
 
 或者将 patch 拷贝到 `/home/yourname/compdir01/` 目录下，然后执行
 
@@ -69,4 +69,4 @@ patch -p4 < compdir.patch
 
 即剥掉 patch 文件中的 `/home/myname/personale/compdir01/` 前缀。
 
-记住，打 patch 的时候不要过分依赖 patc h命令，打完之后一定要检查代码。另外，尽量在原始项目中打 patch，避免冲突。
+记住，打 patch 的时候不要过分依赖 patc h 命令，打完之后一定要检查代码。另外，尽量在原始项目中打 patch，避免冲突。

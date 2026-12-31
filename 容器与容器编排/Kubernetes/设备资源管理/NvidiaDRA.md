@@ -17,13 +17,13 @@ Kubernetes 工作负载可以分配并消耗以下两种资源：
 
 ## 部署
 
-添加`NVIDIA Helm`仓库并更新
+添加 `NVIDIA Helm` 仓库并更新
 
 ```bash
 helm repo add nvidia https://helm.ngc.nvidia.com/nvidia
 ```
 
-安装版本为`25.12.0`的`NVIDIA DRA GPU`驱动程序。
+安装版本为 `25.12.0` 的 `NVIDIA DRA GPU` 驱动程序。
 
 ```bash
 helm install \
@@ -33,7 +33,7 @@ helm install \
     --set gpuResourcesEnabledOverride=true
 ```
 
-验证`NVIDIA DRA`驱动是否正常运行，并确认GPU资源已成功上报到Kubernetes集群。
+验证 `NVIDIA DRA` 驱动是否正常运行，并确认 GPU 资源已成功上报到 Kubernetes 集群。
 
 ```bash
 kubectl get deviceclass,resourceslice

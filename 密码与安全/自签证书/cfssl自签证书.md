@@ -102,7 +102,7 @@ cfssl gencert -self-signed server.json
 
 分层设计：使用根 CA → 中间 CA → 终端证书的三级结构
 
-<img src="./.assets/cfssl自签证书/da766226a4223e95fa1298575d13406b-20260209154756336.png" alt="fe54269ed4d707957a5ee208066fe774.png" style="zoom:80%;" />
+<img src="./.assets/cfssl 自签证书/da766226a4223e95fa1298575d13406b-20260209154756336.png" alt="fe54269ed4d707957a5ee208066fe774.png" style="zoom:80%;" />
 
 参考配置
 

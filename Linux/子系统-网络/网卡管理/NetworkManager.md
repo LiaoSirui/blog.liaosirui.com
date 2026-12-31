@@ -46,7 +46,7 @@ nmcli con 				           # 检查设备的连接情况
 | `autoconnect yes`    | 对应配置文件中的 `ONBOOT=yes`，默认为 yes      |      |
 | `autoconnect no`     | 对应配置文件中的 `ONBOOT=no`                   |      |
 | `ipv4.method auto`   | 对应配置文件中的 `BOOTPROTO=dhcp`，默认为 auto |      |
-| `ipv4.method manual` | 对应配置文件中的 `BOOTPROTO=none`，表示静态IP  |      |
+| `ipv4.method manual` | 对应配置文件中的 `BOOTPROTO=none`，表示静态 IP  |      |
 
 ### device
 

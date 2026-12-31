@@ -5,7 +5,7 @@ Service 是一种抽象的对象，它定义了一组 Pod 的逻辑集合和一�
 1. pod 的 ip 不是固定的，利用非固定 ip 进行网络调用不现实
 2. 服务调用需要对不同 pod 进行负载均衡
 
-service 通过 label 选择器选取合适的 pod，构建出一个 endpoints，即 pod 负载均衡列表。实际运用中，一般我们会为同一个微服务的 pod 实例都打上类似`app=xxx`的标签，同时为该微服务创建一个标签选择器为`app=xxx`的 service。
+service 通过 label 选择器选取合适的 pod，构建出一个 endpoints，即 pod 负载均衡列表。实际运用中，一般我们会为同一个微服务的 pod 实例都打上类似 `app=xxx` 的标签，同时为该微服务创建一个标签选择器为 `app=xxx` 的 service。
 
 ## 三种类型的 IP
 

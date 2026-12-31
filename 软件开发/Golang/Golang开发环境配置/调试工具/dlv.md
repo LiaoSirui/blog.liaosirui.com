@@ -194,7 +194,7 @@ q
 
 ## test
 
-go语言里面 `_test.go` 结尾的文件会被认为是测试文件，go 语言作为现代化的语言，语言工具层面就支持单元测试
+go 语言里面 `_test.go` 结尾的文件会被认为是测试文件，go 语言作为现代化的语言，语言工具层面就支持单元测试
 
 利用 `go test` 命令，会直接编译测试文件为二进制文件后，再运行
 
@@ -270,7 +270,7 @@ dlv --headless --listen=:2345 --log exec ./cmdb-node-detector
 
 ```
 
-在 Visual Studio Code 中，打开刚才编辑的`launch.json`文件，选择 “Connect to server”，然后按下 F5 开始调试
+在 Visual Studio Code 中，打开刚才编辑的 `launch.json` 文件，选择 “Connect to server”，然后按下 F5 开始调试
 
 ## 参考资料
 

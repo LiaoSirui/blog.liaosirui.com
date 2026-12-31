@@ -82,8 +82,8 @@ staticClients:
 
 这里均为自定义参数，其中
 
-- `client_id`为`kubernetes``
-- ``client_secret`为`ZXhhbXBsZS1hcHAtc2Vjcm`
+- `client_id` 为 `kubernetes``
+- ``client_secret` 为 `ZXhhbXBsZS1hcHAtc2Vjcm`
 
 - `redirectURIs` 为后续需要向 Dex 发起认证的可信任应用 callback 列表
 
@@ -91,7 +91,7 @@ staticClients:
 
 Dex 部署完后需要修改 apiserver 配置 OIDC 服务地址
 
-如果使用 kubeadm 部署的 Kubernetes 集群，需要修改 `/etc/kubernetes/manifests/kube-apiserver.yaml` 文件，在kube-apiserver 启动命令行中增加如下参数
+如果使用 kubeadm 部署的 Kubernetes 集群，需要修改 `/etc/kubernetes/manifests/kube-apiserver.yaml` 文件，在 kube-apiserver 启动命令行中增加如下参数
 
 ```bash
 - --oidc-issuer-url=https://192.168.193.172:32000
@@ -106,7 +106,7 @@ Dex 部署完后需要修改 apiserver 配置 OIDC 服务地址
 
 - `--oidc-issuer-url` 为 Dex 的地址，可以是 IP 也可以是域名，如果配置域名需要按照前面的方法配置静态解析
 - `--oidc-client-id` 为 Dex 部署时初始化的 client id
-- Kubernetes 中有 User 和 Group 的概念，`--oidc-username-claim`以及`--oidc-groups-claim` 两个参数分别指定 ID Token 中字段对应的 User 和 Group
+- Kubernetes 中有 User 和 Group 的概念，`--oidc-username-claim` 以及 `--oidc-groups-claim` 两个参数分别指定 ID Token 中字段对应的 User 和 Group
 - `--oidc-ca-file` 由于 Dex 使用的自签证书，为了让 Kubernetes 信任这个证书链必须指定 Dex CA 根证书路径
 
 ## 生成 kubeconfig 文件

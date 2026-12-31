@@ -1,6 +1,6 @@
-在部署之前需要确保各个 k8s 个服务节点内核参数都设置了`user.max_user_namespaces=28633`，以支持 rootless 模式运行容器
+在部署之前需要确保各个 k8s 个服务节点内核参数都设置了 `user.max_user_namespaces=28633`，以支持 rootless 模式运行容器
 
-buildkit 源码的`examples/kubernetes`目录中已经给出了以各种形式在 k8s 上部署 buildkit 的示例 yaml 文件
+buildkit 源码的 `examples/kubernetes` 目录中已经给出了以各种形式在 k8s 上部署 buildkit 的示例 yaml 文件
 
 例如：
 
@@ -218,7 +218,7 @@ spec:
 
 ```
 
-buildctl 构建镜像时需要访问的私有镜像仓库的 secret 的 yaml 文件`buildkit-client-registry-secret.yaml`：
+buildctl 构建镜像时需要访问的私有镜像仓库的 secret 的 yaml 文件 `buildkit-client-registry-secret.yaml`：
 
 ```bash
 kubectl create secret docker-registry buildkit-client-registry-secret \

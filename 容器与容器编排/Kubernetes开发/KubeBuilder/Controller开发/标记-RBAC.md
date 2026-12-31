@@ -5,7 +5,7 @@
 
 - <https://kubernetes.io/zh-cn/docs/reference/access-authn-authz/rbac/>
 
-用域控制器的`Reconcile`方法上方，用于获取`Client-go`需要的权限
+用域控制器的 `Reconcile` 方法上方，用于获取 `Client-go` 需要的权限
 
 ```go
 // +kubebuilder:rbac:group=,resources=,verbs={}
@@ -14,10 +14,10 @@
 可选参数：
 
 1. `group`:权限的组（group.domain)
-2. `resources`资源类型
-3. `verbs`需要的权限类型
-4. `resourceNames`：API名称
-5. `namespace`权限需要的范围
+2. `resources` 资源类型
+3. `verbs` 需要的权限类型
+4. `resourceNames`：API 名称
+5. `namespace` 权限需要的范围
 
 示例：
 

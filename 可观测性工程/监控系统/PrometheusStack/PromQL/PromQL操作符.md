@@ -1,4 +1,4 @@
-使用 PromQL 除了能够方便的按照查询和过滤时间序列以外，PromQL还支持丰富的操作符，用户可以使用这些操作符对进一步的对事件序列进行二次加工。这些操作符包括：数学运算符，逻辑运算符，布尔运算符等等
+使用 PromQL 除了能够方便的按照查询和过滤时间序列以外，PromQL 还支持丰富的操作符，用户可以使用这些操作符对进一步的对事件序列进行二次加工。这些操作符包括：数学运算符，逻辑运算符，布尔运算符等等
 
 官方文档：
 
@@ -246,7 +246,7 @@ group 修饰符只能在比较和数学运算符中使用。在逻辑运算 and,
 <aggr-op>([parameter,] <vector expression>) [without|by (<label list>)]
 ```
 
-其中只有 `count_values`, `quantile`, `topk`, `bottomk`支持参数(parameter)。
+其中只有 `count_values`, `quantile`, `topk`, `bottomk` 支持参数(parameter)。
 
 通过 without 和 by 可以按照样本的问题对数据进行聚合
 
@@ -293,7 +293,7 @@ topk(5, http_requests_total)
 
 ### quantile
 
-quantile 用于计算当前样本数据值的分布情况 `quantile(φ, express)` 其中0 ≤ `φ` ≤ 1
+quantile 用于计算当前样本数据值的分布情况 `quantile(φ, express)` 其中 0 ≤ `φ` ≤ 1
 
 例如，当 `φ` 为 0.5 时，即表示找到当前样本数据中的中位数：
 

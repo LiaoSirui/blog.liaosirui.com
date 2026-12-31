@@ -6,7 +6,7 @@
 
 ## 创建静态 Pod
 
-创建静态 Pod 有两种方式：`配置文件`和 `HTTP` 两种方式
+创建静态 Pod 有两种方式：`配置文件` 和 `HTTP` 两种方式
 
 ### 配置文件
 
@@ -23,7 +23,7 @@
 # 和命令行的 pod-manifest-path 参数一致
 ```
 
-打开这个文件可以看到其中有一个属性为 `staticPodPath` 的配置，其实和命令行的 `--pod-manifest-path` 配置是一致的，所以如果通过 kubeadm 的方式来安装的集群环境，对应的 kubelet 已经配置了静态 Pod 文件的路径，默认地址为 `/etc/kubernetes/manifests`，所以只需要在该目录下面创建一个标准的 Pod 的 JSON 或者 YAML 文件即可，如果 kubelet 启动参数中没有配置上面的`--pod-manifest-path` 参数的话，那么添加上这个参数然后重启 kubelet 即可：
+打开这个文件可以看到其中有一个属性为 `staticPodPath` 的配置，其实和命令行的 `--pod-manifest-path` 配置是一致的，所以如果通过 kubeadm 的方式来安装的集群环境，对应的 kubelet 已经配置了静态 Pod 文件的路径，默认地址为 `/etc/kubernetes/manifests`，所以只需要在该目录下面创建一个标准的 Pod 的 JSON 或者 YAML 文件即可，如果 kubelet 启动参数中没有配置上面的 `--pod-manifest-path` 参数的话，那么添加上这个参数然后重启 kubelet 即可：
 
 ```
 cat << _EOF_ >/etc/kubernetes/manifests/static-web.yaml
@@ -47,7 +47,7 @@ _EOF_
 
 kubelet 周期地从 `--manifest-url=` 参数指定的地址下载文件，并且把它翻译成 JSON/YAML 格式的 pod 定义。
 
-此后的操作方式与`–-pod-manifest-path=` 相同，kubelet 会不时地重新下载该文件，当文件变化时对应地终止或启动静态 pod。
+此后的操作方式与 `–-pod-manifest-path=` 相同，kubelet 会不时地重新下载该文件，当文件变化时对应地终止或启动静态 pod。
 
 ## 静态 Pod 的启动
 

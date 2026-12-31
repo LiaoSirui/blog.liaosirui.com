@@ -131,7 +131,7 @@ k8s 里的 GC 的工作相对比较简单，更像是只是一个被动的函数
 2. 执行删除前清理工作（finalizer）
 3. 删除资源
 
-k8s 的资源间存在上下游依赖，当你删除一个上游资源时，其下游资源也需要被删除，这被称为`级联删除 cascading deletion`。
+k8s 的资源间存在上下游依赖，当你删除一个上游资源时，其下游资源也需要被删除，这被称为 `级联删除 cascading deletion`。
 
 删除一个资源有三种策略（`propagationPolicy/DeletionPropagation`）：
 

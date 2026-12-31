@@ -22,13 +22,13 @@
 
 单串线性 DP 问题中最经典的问题就是「最长递增子序列（Longest Increasing Subsequence，简称 LIS）」
 
--  [0300最长递增子序列.md](../../LeetCode题解/0300_0399题解/0300最长递增子序列.md) 
+-  [0300 最长递增子序列.md](../../LeetCode题解/0300_0399题解/0300最长递增子序列.md) 
 
 ## 双串线性 DP 问题
 
 双串线性 DP 问题中最经典的问题就是「最长公共子序列（Longest Common Subsequence，简称 LCS）」
 
-## 矩阵线性 DP问题
+## 矩阵线性 DP 问题
 
 ## 无串线性 DP 问题
 

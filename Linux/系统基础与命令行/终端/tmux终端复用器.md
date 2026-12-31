@@ -2,7 +2,7 @@
 
 Tmux 是一个终端复用器（terminal multiplexer）
 
-<img src="./.assets/tmux终端复用器/bg2019102005.png" alt="img" style="zoom:25%;" />
+<img src="./.assets/tmux 终端复用器/bg2019102005.png" alt="img" style="zoom:25%;" />
 
 类似的终端复用器还有 GNU Screen。Tmux 与它功能相似，但是更易用，也更强大
 
@@ -32,7 +32,7 @@ a. 同时按下 `Ctrl+b 再按 d`
 
 或者
 
-b. 输入 `tmux detach `命令
+b. 输入 `tmux detach ` 命令
 
 就会将当前会话与窗口分离
 

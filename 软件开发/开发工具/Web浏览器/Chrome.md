@@ -40,7 +40,7 @@ https://www.google.cn/chrome/?standalone=1&platform=win64&extra=stablechannel
 ## ERR_UNSAFE_PORT
 
 添加信任站点 
-1. 打开Chrome浏览器的设置页面，方法是在地址栏中输入`chrome://settings`并回车
+1. 打开 Chrome 浏览器的设置页面，方法是在地址栏中输入 `chrome://settings` 并回车
 2. 在搜索栏中输入“网站设置”
 3. 找到并点击“内容设置”中的“更多内容设置”
 4. 选择“不安全内容”选项
@@ -75,9 +75,9 @@ https://www.google.cn/chrome/?standalone=1&platform=win64&extra=stablechannel
 - x:关闭当前标签
 - X:打开刚刚关闭的标签 = `Cmd\Ctrl + shift + t`
 - f:给当前页面所有链接创建快捷键，并在当前标签打开
-- F:同f，但是在新标签打开
+- F:同 f，但是在新标签打开
 - /:进入查找模式
 - b:打开书签
 - r:刷新当前页面
 - yt:复制当前标签并打开
-- T:显示浏览器打开的所有URL
+- T:显示浏览器打开的所有 URL

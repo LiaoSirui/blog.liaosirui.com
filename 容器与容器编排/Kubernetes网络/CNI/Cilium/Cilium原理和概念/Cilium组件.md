@@ -34,7 +34,7 @@ Cilium Client 可执行文件包含在每个 Cilium Agent pod 中，必要时可
 
 ## Hubble
 
-<img src="./.assets/Cilium组件/image-20251211130441519.png" alt="image-20251211130441519" style="zoom:67%;" />
+<img src="./.assets/Cilium 组件/image-20251211130441519.png" alt="image-20251211130441519" style="zoom:67%;" />
 
 Hubble 由以下几个部分组成
 

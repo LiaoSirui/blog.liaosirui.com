@@ -10,7 +10,7 @@ repo 库的主要特征是存在一个名为的特殊文件 index.yaml，它具�
 
 ## OCI 存储支持
 
-Helm 3 支持 OCI 用于包分发。 Chart包可以通过基于OCI的注册中心存储和分发。
+Helm 3 支持 OCI 用于包分发。 Chart 包可以通过基于 OCI 的注册中心存储和分发。
 
 ```bash
 # helm version <= v3.8.0

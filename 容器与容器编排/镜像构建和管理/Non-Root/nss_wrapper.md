@@ -70,4 +70,4 @@ docker_init_database_dir() {
 
 HOME 权限靠构建时的 `chgrp 0` + `chmod g=u` + setgid + `umask 002` 保证；nss_wrapper 只负责让随机 UID 获得用户名和 HOME 路径。
 
-出于安全原因，setuid 二进制文件和具有文件功能的二进制文件都禁用了`LD_PRELOAD`
+出于安全原因，setuid 二进制文件和具有文件功能的二进制文件都禁用了 `LD_PRELOAD`

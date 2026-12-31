@@ -11,7 +11,7 @@
 rm /var/lib/kubelet/cpu_manager_state
 ```
 
-cpu-manager-policy有两种策略：none和static
+cpu-manager-policy 有两种策略：none 和 static
 
 - `none` 策略：显式地启用现有的默认 CPU 亲和方案，不提供操作系统调度器默认行为之外的亲和性策略。 通过 CFS 配额来实现 Guaranteed Pods 和 Burstable Pods 的 CPU 使用限制。
 - `static` 策略：针对具有整数型 CPU requests 的 Guaranteed Pod， 它允许该类 Pod 中的容器访问节点上的独占 CPU 资源。这种独占性是使用 cpuset cgroup 控制器来实现的。

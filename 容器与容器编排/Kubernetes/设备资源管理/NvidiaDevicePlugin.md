@@ -216,7 +216,7 @@ done
 
 Device-Plugin 在为 Pod 分配设备时会在节点上创建一份 Checkpoint 文件，用于记录和保存哪些设备已经被分配，以及它们对应 Pod 的信息。在 NVIDIA Device Plugin 中，Checkpoint 文件默认使用 GPU 的 UUID 作为每个 GPU 设备的唯一标识符（Key）。可以参见下文将该 Key 修改为设备的 Index，以解决 VM 冷迁移导致的 UUID 丢失等问题。
 
-添加如下环境变量`CHECKPOINT_DEVICE_ID_STRATEGY`。
+添加如下环境变量 `CHECKPOINT_DEVICE_ID_STRATEGY`。
 
 ```yaml
     env:
@@ -243,7 +243,7 @@ Device-Plugin 在为 Pod 分配设备时会在节点上创建一份 Checkpoint �
 
 ### GPU 容器出现 Failed to initialize NVML: Unknown Error
 
-若节点操作系统为 Ubuntu 22.04 或 Red Hat Enterprise Linux(RHEL) 9.3 64 位时，在 GPU 容器内部执行`nvidia-smi`可能会出现如下报错。
+若节点操作系统为 Ubuntu 22.04 或 Red Hat Enterprise Linux(RHEL) 9.3 64 位时，在 GPU 容器内部执行 `nvidia-smi` 可能会出现如下报错。
 
 ```bash
 sudo nvidia-smi
@@ -259,7 +259,7 @@ Failed to initialize NVML: Unknown Error
 - 在 Pod 中为容器设置环境变量 `NVIDIA_VISIBLE_DEVICES`，以便 Pod 能够访问节点上的 GPU 资源。
 - Pod 所使用的容器镜像在制作时默认设置 `NVIDIA_VISIBLE_DEVICES` 的环境变量，且 Pod 希望访问节点 GPU 资源。
 
-可以通过重建该应用Pod的方式来临时修复此问题。应用 Pod 通过将环境变量`NVIDIA_VISIBLE_DEVICES=all`的方式来申请 GPU 资源时，可以为该应用容器添加`privileged`权限
+可以通过重建该应用 Pod 的方式来临时修复此问题。应用 Pod 通过将环境变量 `NVIDIA_VISIBLE_DEVICES=all` 的方式来申请 GPU 资源时，可以为该应用容器添加 `privileged` 权限
 
 ## 参考文档
 

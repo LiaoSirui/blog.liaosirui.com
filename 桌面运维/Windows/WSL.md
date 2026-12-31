@@ -24,4 +24,4 @@ processors=1  # 限制最大使用cpu个数
 localhostForwarding=true
 ```
 
-然后运行cmd，输入 `wsl --shutdown` 来关闭当前的子系统，重新运行 `bash` 进入子系统
+然后运行 cmd，输入 `wsl --shutdown` 来关闭当前的子系统，重新运行 `bash` 进入子系统

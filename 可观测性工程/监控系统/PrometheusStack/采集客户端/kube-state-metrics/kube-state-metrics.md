@@ -50,7 +50,7 @@ kube-state-metrics 通过监听 Kubernetes API 服务器来生成不同资源的
 kube_pod_status_ready{condition="false"} == 1
 ```
 
-示例，警报将等待10分钟后触发，以过滤掉误触发情况，并返回遇到故障的 Pod 的名称
+示例，警报将等待 10 分钟后触发，以过滤掉误触发情况，并返回遇到故障的 Pod 的名称
 
 ```yaml
 ### ALert Configuration

@@ -51,7 +51,7 @@ sealos run \
 
 - <https://sealos.run/docs/k8s/advanced-guide/sealos-run>
 
-<img src="./.assets/Sealos使用/sealos-run.png" alt="img" style="zoom:33%;" />
+<img src="./.assets/Sealos 使用/sealos-run.png" alt="img" style="zoom:33%;" />
 
 ## 参数详解
 

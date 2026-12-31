@@ -67,7 +67,7 @@ Systemd 默认从目录 /etc/systemd/system/ 读取配置文件。但是，里�
 
 可以创建一个用户级别的 systemd 服务来实现开机启动。这种方式更加灵活和规范，适用于需要长期运行的服务或后台任务。
 
-- 创建一个 `.service` 文件，通常放置在 `~/.config/systemd/user/` 目录下，例如` ~/.config/systemd/user/my_service.service`。
+- 创建一个 `.service` 文件，通常放置在 `~/.config/systemd/user/` 目录下，例如 ` ~/.config/systemd/user/my_service.service`。
 - 编辑 `.service` 文件，定义服务的启动命令、工作目录等信息。
 - 使用 `systemctl --user` 命令启用、停止、启动或重启服务
 

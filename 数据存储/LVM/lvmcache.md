@@ -42,7 +42,7 @@ origin_lv         vg   -wi-a----- 100.00g
 
 创建超速缓存池 LV。将数据 LV 和元数据 LV 组合成一个超速缓存池 LV。同时还可以设置超速缓存池 LV 的行为
 
-- `CACHE_POOL_LV` 与 `CACHE_DATA_LV `同名
+- `CACHE_POOL_LV` 与 `CACHE_DATA_LV ` 同名
 - `CACHE_DATA_LV` 重命名为 `CACHE_DATA_LV_cdata`，并且会隐藏起来
 - `CACHE_META_LV` 重命名为 `CACHE_DATA_LV_cmeta`，并且会隐藏起来
 

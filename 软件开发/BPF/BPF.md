@@ -2,7 +2,7 @@
 
 BPF ( Berkeley Packet Filter ) : cBPF ( classic ) 和 eBPF ( extended )，简单来说就是传统的和新版的
 
-BPF 最初被应用于网络监测，例如知名的`TCPdump` 工具中，它可以在内核态根据用户定义的规则直接过滤收到的包，相较竞争者 CSPF 更加高效
+BPF 最初被应用于网络监测，例如知名的 `TCPdump` 工具中，它可以在内核态根据用户定义的规则直接过滤收到的包，相较竞争者 CSPF 更加高效
 
 它设计了一个基于寄存器的虚拟机用来过滤包，而 CSPF 则使用的是基于栈的虚拟机
 
@@ -51,7 +51,7 @@ BPF 有两个组成部分：
 
 <img src=".assets/eBPF/1737506-2ed76adb3807ce6a.png" alt="img" style="zoom:67%;" />
 
-Linux 3.0 中增加了JIT（即时编译），性能比解释执行更快，类似 java 的虚拟机，可以解释执行也可以即时编译执行
+Linux 3.0 中增加了 JIT（即时编译），性能比解释执行更快，类似 java 的虚拟机，可以解释执行也可以即时编译执行
 
 现在 BPF 的执行过程如下示意图：
 

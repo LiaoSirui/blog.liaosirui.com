@@ -3,7 +3,7 @@
 默认 KV 无版本控制，易导致数据丢失。KV v2 支持版本历史
 
 1. 在 UI：`Secret Engines` > `Enable new engine`
-2. 选择 `KV`，比如 `Maximum number of versions`最多保留几个版本输入 `2`，路径 `kv`
+2. 选择 `KV`，比如 `Maximum number of versions` 最多保留几个版本输入 `2`，路径 `kv`
 3. 启用后，创建 `/dev_db` secret（同上）
 
 ![image-20251206141618463](./.assets/KV引擎/image-20251206141618463.png)

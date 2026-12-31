@@ -2,7 +2,7 @@
 
 ### image
 
-该关键字指定一个任务（job）所使用的 docker 镜像。例如`image: python:latest`使用 Python 的最新镜像。或是 `image: python:3.7` 指定某一个特定版本的 python
+该关键字指定一个任务（job）所使用的 docker 镜像。例如 `image: python:latest` 使用 Python 的最新镜像。或是 `image: python:3.7` 指定某一个特定版本的 python
 
 ### stage 与 stages
 

@@ -9,7 +9,7 @@ SNMP 协议是指简单网络管理协议（Simple Network Management Protocol�
 
 ## SNMP 的组织结构
 
-SNMP 由三部分组成： SNMP内核 、 管理信息结构SMI 和 管理信息库MIB 。
+SNMP 由三部分组成： SNMP 内核 、 管理信息结构 SMI 和 管理信息库 MIB 。
 
 SNMP 内核负责协议结构分析，根据分析结果完成网管动作； SMI 是一种通用规则，用来命名对象和定义对象类型，以及把对象和对象的值进行编码的规则； MIB 在被管理的实体中创建命名对象，也就是一个实例。 SMI 规定游戏规则，在规则基础上由 MIB 实现实例化，而 SNMP 则是实例化的终极执行 BOSS 。
 

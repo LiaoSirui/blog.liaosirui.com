@@ -97,7 +97,7 @@ istio-ingressgateway   NodePort   10.96.2.189   <none>        15021:30613/TCP,80
 
 设置 `EXTERNAL-IP` 的值之后， 环境就有了一个外部的负载均衡器，可以将其用作入站网关。但如果 EXTERNAL-IP 的值为 (或者一直是 <`pending`> 状态)， 则环境则没有提供可作为入站流量网关的外部负载均衡器
 
-在这个情况下，还可以用服务（Service）的`NodePort`访问网关
+在这个情况下，还可以用服务（Service）的 `NodePort` 访问网关
 
 ```bash
 export INGRESS_PORT=$(kubectl get service -n istio-system istio-ingressgateway -o jsonpath='{.spec.ports[?(@.name=="http2")].nodePort}')

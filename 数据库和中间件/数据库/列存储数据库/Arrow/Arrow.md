@@ -10,7 +10,7 @@ Feather 数据格式
 
 
 
-数据存储格式选择：Parquet、HDF还是Feather？
+数据存储格式选择：Parquet、HDF 还是 Feather？
 
 - <https://www.sitstars.com/archives/113/>
 

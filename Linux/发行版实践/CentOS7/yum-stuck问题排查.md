@@ -73,9 +73,9 @@ Update: I've added LimitNOFILE=1048576 to the service unit of containerd now and
 docker run --ulimit nofile=1024:262144 -it --rm dockerhub.bigquant.ai:5000/bigquant/dockerstacks-base:master_latest bash
 ```
 
-LimitNOFILE是Linux系统中用来限制一个进程可以打开的文件描述符数量的参数。文件描述符是操作系统对文件、网络套接字等I/O资源的抽象，Linux系统可以使用文件描述符来读取、写入和执行I/O操作。每个进程在启动时会分配一定数量的文件描述符，若进程需要打开更多的文件，则需要使用额外的文件描述符。如果进程没有被限制使用文件描述符的数量，那么它可以无限制地打开文件，这可能会导致系统资源耗尽。
+LimitNOFILE 是 Linux 系统中用来限制一个进程可以打开的文件描述符数量的参数。文件描述符是操作系统对文件、网络套接字等 I/O 资源的抽象，Linux 系统可以使用文件描述符来读取、写入和执行 I/O 操作。每个进程在启动时会分配一定数量的文件描述符，若进程需要打开更多的文件，则需要使用额外的文件描述符。如果进程没有被限制使用文件描述符的数量，那么它可以无限制地打开文件，这可能会导致系统资源耗尽。
 
-通过设置LimitNOFILE参数，管理员可以限制一个进程可以打开的文件描述符数量，从而避免系统资源的过度占用。如果进程尝试打开超出此限制的文件描述符，将会收到"Too many open files"错误。
+通过设置 LimitNOFILE 参数，管理员可以限制一个进程可以打开的文件描述符数量，从而避免系统资源的过度占用。如果进程尝试打开超出此限制的文件描述符，将会收到"Too many open files"错误。
 
 综上给出解决方法：
 

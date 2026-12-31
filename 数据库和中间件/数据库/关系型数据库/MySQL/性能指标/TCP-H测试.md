@@ -4,28 +4,28 @@
 
 TPC-H 是事务处理性能委员会（ Transaction Processing Performance Council ）制定的基准程序之一，TPC-H 主要目的是评价特定查询的决策支持能力，该基准模拟了决策支持系统中的数据库操作，测试数据库系统复杂查询的响应时间，以每小时执行的查询数(TPC-H QphH@Siz)作为度量指标。
 
-用于进行并行查询（OLAP）测试，以评估商业分析中决策支持系统（DSS）的性能。它包含了一整套面向商业的ad-hoc查询和并发数据修改，强调测试的是数据库、平台和I/O性能，关注查询能力。
+用于进行并行查询（OLAP）测试，以评估商业分析中决策支持系统（DSS）的性能。它包含了一整套面向商业的 ad-hoc 查询和并发数据修改，强调测试的是数据库、平台和 I/O 性能，关注查询能力。
 
-TPC-H基准模型中定义了一个数据库模型，容量可以在1GB~10000GB的8个级别中进行选择。数据库模型包括CUSTOMER、LINEITEM、NATION、ORDERS、PART、PARTSUPP、REGION和SUPPLIER 8张数据表，涉及22条复杂的select查询流语句和2条带有insert和delete程序段的更新流语句。
+TPC-H 基准模型中定义了一个数据库模型，容量可以在 1GB~10000GB 的 8 个级别中进行选择。数据库模型包括 CUSTOMER、LINEITEM、NATION、ORDERS、PART、PARTSUPP、REGION 和 SUPPLIER 8 张数据表，涉及 22 条复杂的 select 查询流语句和 2 条带有 insert 和 delete 程序段的更新流语句。
 
-测试分为Power测试和Throughout测试两种类型
+测试分为 Power 测试和 Throughout 测试两种类型
 
 * Power 测试是随机执行 22 条查询流中的一条测试流和 2 条更新流中的一条测试流，考核指标为 QppH@Size；
-* Throughout 测试执行的是多条查询流和一条更新流对数据库的混合操作，考核指标是QthH@Size
+* Throughout 测试执行的是多条查询流和一条更新流对数据库的混合操作，考核指标是 QthH@Size
 
-Power测试和Throughout测试通过数理方式合成的结果为TPC-H基准测试中最关键的一项指标：每小时数据库查询数(QphH@Size)，是QppH@Size和QthH@Size结果的乘积的1/2次方。
+Power 测试和 Throughout 测试通过数理方式合成的结果为 TPC-H 基准测试中最关键的一项指标：每小时数据库查询数(QphH@Size)，是 QppH@Size 和 QthH@Size 结果的乘积的 1/2 次方。
 
 ## 相关链接
 
-* tpch下载地址（TPC-H 需要完成注册后才可以下载）：<https://www.tpc.org/tpc_documents_current_versions/download_programs/tools-download-request5.asp?bm_type=TPC-H&bm_vers=3.0.1&mode=CURRENT-ONLY>
+* tpch 下载地址（TPC-H 需要完成注册后才可以下载）：<https://www.tpc.org/tpc_documents_current_versions/download_programs/tools-download-request5.asp?bm_type=TPC-H&bm_vers=3.0.1&mode=CURRENT-ONLY>
 
-* tpch工具github仓库地址：<https://github.com/electrum/tpch-dbgen>
+* tpch 工具 github 仓库地址：<https://github.com/electrum/tpch-dbgen>
 
-* 参考阿里云tpch工具使用：<https://help.aliyun.com/document_detail/146099.html?spm=a2c4g.11186623.6.773.4797364bCS7aO5>
+* 参考阿里云 tpch 工具使用：<https://help.aliyun.com/document_detail/146099.html?spm=a2c4g.11186623.6.773.4797364bCS7aO5>
 
 ## 部署 MySQL
 
-建议Pod资源配置：
+建议 Pod 资源配置：
 
 CPU： 2GHz （2000m）
 
@@ -96,7 +96,7 @@ show variables like 'local_infile';
 cp makefile.suite makefile
 ```
 
-修改makefile文件中的CC、DATABASE、MACHINE、WORKLOAD等定义：
+修改 makefile 文件中的 CC、DATABASE、MACHINE、WORKLOAD 等定义：
 
 ```
   ################
@@ -113,7 +113,7 @@ cp makefile.suite makefile
   WORKLOAD = TPCH
 ```
 
-修改`tpcd.h`文件，并添加新的宏定义
+修改 `tpcd.h` 文件，并添加新的宏定义
 
 ```
 #ifdef MYSQL
@@ -134,8 +134,8 @@ make
 
 编译完成后该目录下会生成两个可执行文件：
 
-* `dbgen`：数据生成工具。在使用InfiniDB官方测试脚本进行测试时，需要用该工具生成tpch相关表数据。
-* `qgen`：SQL生成工具。生成初始化测试查询，由于不同的seed生成的查询不同，为了结果的可重复性。
+* `dbgen`：数据生成工具。在使用 InfiniDB 官方测试脚本进行测试时，需要用该工具生成 tpch 相关表数据。
+* `qgen`：SQL 生成工具。生成初始化测试查询，由于不同的 seed 生成的查询不同，为了结果的可重复性。
 
 
 ### 创建测试用数据库
@@ -186,15 +186,15 @@ source dss.ri
 
 ### 生成测试数据
 
-通过 dbgen工具生成数据, 执行：
+通过 dbgen 工具生成数据, 执行：
 
 ```
 ./dbgen -s 5
 ```
 
-dbgen参数`-s`的作用是指定生成测试数据的仓库数
+dbgen 参数 `-s` 的作用是指定生成测试数据的仓库数
 
-生成数据大小，默认为1G
+生成数据大小，默认为 1G
 
 ```
 ls *.tbl
@@ -230,7 +230,7 @@ load data local INFILE 'supplier.tbl' INTO TABLE supplier FIELDS TERMINATED BY '
 
 ### 生成查询
 
-将 `qgen` 与 `dists.dss` 复制到 `queries`目录下。
+将 `qgen` 与 `dists.dss` 复制到 `queries` 目录下。
 
 ```bash
 cp qgen queries

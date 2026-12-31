@@ -22,20 +22,20 @@ systemctl enable --now vsftpd.service
 netstat -antup | grep ftp
 ```
 
-`/etc/vsftpd`目录下文件说明如下：
+`/etc/vsftpd` 目录下文件说明如下：
 
-- `/etc/vsftpd/vsftpd.conf`是vsftpd的核心配置文件。
-- `/etc/vsftpd/ftpusers`是黑名单文件，此文件中的用户不允许访问FTP服务器。
-- `/etc/vsftpd/user_list`是白名单文件，此文件中的用户允许访问FTP服务器
+- `/etc/vsftpd/vsftpd.conf` 是 vsftpd 的核心配置文件。
+- `/etc/vsftpd/ftpusers` 是黑名单文件，此文件中的用户不允许访问 FTP 服务器。
+- `/etc/vsftpd/user_list` 是白名单文件，此文件中的用户允许访问 FTP 服务器
 
-`vsftpd.conf`配置文件参数说明如下：
+`vsftpd.conf` 配置文件参数说明如下：
 
 - 用户登录控制参数说明如下表所示
 
 | 参数                   | 说明                      |
 | ---------------------- | ------------------------- |
 | `anonymous_enable=YES` | 接受匿名用户              |
-| `no_anon_password=YES` | 匿名用户login时不询问口令 |
+| `no_anon_password=YES` | 匿名用户 login 时不询问口令 |
 | `anon_root=（none）`   | 匿名用户主目录            |
 | `local_enable=YES`     | 接受本地用户              |
 | `local_root=（none）`  | 本地用户主目录            |
@@ -46,7 +46,7 @@ netstat -antup | grep ftp
 | ---------------------------- | --------------------------- |
 | `write_enable=YES`           | 可以上传文件（全局控制）    |
 | `local_umask=022`            | 本地用户上传的文件权限      |
-| `file_open_mode=0666`        | 上传文件的权限配合umask使用 |
+| `file_open_mode=0666`        | 上传文件的权限配合 umask 使用 |
 | `anon_upload_enable=NO`      | 匿名用户可以上传文件        |
 | `anon_mkdir_write_enable=NO` | 匿名用户可以建目录          |
 | `anon_other_write_enable=NO` | 匿名用户修改删除            |
@@ -74,7 +74,7 @@ netstat -antup | grep ftp
 - idle_session_timeout 数据传输中断间隔时间
 - data_connection_timeout 数据连接超时时间
 - nopriv_user=ftpsecure 运行 vsftpd 需要的非特权系统用户
-- use_localtime 是否使用主机的时间，默认使用 GMT 时间，比北京时间晚 8小时，建议设定为 YES
+- use_localtime 是否使用主机的时间，默认使用 GMT 时间，比北京时间晚 8 小时，建议设定为 YES
 - ascii_upload_enable 以 ASCII 方式上传数据
 - ascii_download_enable 以 ASCII 方式下载数据
 - ftpd_banner 登录 FTP 服务器时显示的欢迎信息
@@ -113,7 +113,7 @@ local_enable=YES
 listen=YES
 ```
 
-在配置文件的末尾添加下列参数，其中`pasv_address`参数需要替换为 IP 地址：
+在配置文件的末尾添加下列参数，其中 `pasv_address` 参数需要替换为 IP 地址：
 
 ```ini
 # 设置本地用户登录后所在目录

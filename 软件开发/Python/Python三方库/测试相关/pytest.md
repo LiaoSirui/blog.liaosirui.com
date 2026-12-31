@@ -13,7 +13,7 @@ uv add pytest --dev
 - 测试文件应以 `test_*.py` 或 `*_test.py` 命名
 - 测试函数应以 `test_` 开头，否则 `pytest` 不会自动发现
 
-即 pytest 运行规则：查找当前目录及其子目录下以 `test_*.py`文件和 `*_test.py` 文件，找到文件后，在文件中找到以 test 开头函数并执行
+即 pytest 运行规则：查找当前目录及其子目录下以 `test_*.py` 文件和 `*_test.py` 文件，找到文件后，在文件中找到以 test 开头函数并执行
 
 运行用例
 
@@ -89,7 +89,7 @@ test_class.py:8: AssertionError
 
 用例设计原则
 
-- 文件名以 `test_*.py`文件和 `*_test.py`
+- 文件名以 `test_*.py` 文件和 `*_test.py`
 - 以 `test_` 开头的函数
 - 以 `Test` 开头的类
 - 以 `test_` 开头的方法
@@ -115,7 +115,7 @@ pytest 脚本名称.py
 pytest -k "MyClass and not method"
 ```
 
-这将运行包含与给定字符串表达式匹配的名称的测试，其中包括 Python 使用文件名，类名和函数名作为变量的运算符。 上面的例子将运行`TestMyClass.test_something` 但不运行 `TestMyClass.test_method_simple`
+这将运行包含与给定字符串表达式匹配的名称的测试，其中包括 Python 使用文件名，类名和函数名作为变量的运算符。 上面的例子将运行 `TestMyClass.test_something` 但不运行 `TestMyClass.test_method_simple`
 
 （4）按节点运行
 
@@ -171,7 +171,7 @@ pytest --pyargs pkg.testing
 
 这将导入 `pkg.testing` 并使用其文件系统位置来查找和运行测试
 
-（7）在第一个（或N个）失败后停止
+（7）在第一个（或 N 个）失败后停止
 
 ```bash
 # stop after first failure
@@ -392,7 +392,7 @@ def test_two(text):
 
 ### 作用域
 
-fixture可以通过 scope 参数声明作用域，比如
+fixture 可以通过 scope 参数声明作用域，比如
 
 - function: 函数级，每个测试函数都会执行一次固件；
 - class: 类级别，每个测试类执行一次，所有方法都可以使用；

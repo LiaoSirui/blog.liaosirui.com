@@ -10,7 +10,7 @@ ESXi 的 VSAN 命名空间包括配置并维护 VSAN 的很多命令，包括数
 esxcli vsan
 ```
 
-本地主机脱离/加入VSAN集群
+本地主机脱离/加入 VSAN 集群
 
 ```
 # esxcli vsan cluster

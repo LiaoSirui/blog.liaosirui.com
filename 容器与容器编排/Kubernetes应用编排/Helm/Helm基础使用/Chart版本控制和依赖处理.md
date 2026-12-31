@@ -11,7 +11,7 @@ Semantic Versioning 2.0.0 文档：<https://semver.org/>
 
 更复杂的 SemVer 2 命名也是支持的，例如 `version: 1.2.3-alpha.1+ef365`。但非 SemVer 命名是明确禁止的。
 
-- appVersion字段
+- appVersion 字段
 
 请注意，appVersion 字段与 version 字段无关。这是一种指定应用程序版本的方法
 
@@ -21,7 +21,7 @@ Semantic Versioning 2.0.0 文档：<https://semver.org/>
 
 如果存储库中最新版本的 chart 标记为已弃用，则整个 chart 被视为已弃用。chart 名称稍后可以通过发布未标记为已弃用的较新版本来重新使用。
 
-废弃 chart 的工作流程根据 kubernetes/charts 项目的工作流程如下：（1）更新 chart的Chart.yaml 以将 chart 标记为启用，并且更新版本（2）在chart Repository中发布新的chart版本
+废弃 chart 的工作流程根据 kubernetes/charts 项目的工作流程如下：（1）更新 chart 的 Chart.yaml 以将 chart 标记为启用，并且更新版本（2）在 chart Repository 中发布新的 chart 版本
 
 ## Chart 依赖关系
 
@@ -29,7 +29,7 @@ Semantic Versioning 2.0.0 文档：<https://semver.org/>
 
 虽然有一些团队需要手动管理依赖关系的优势，但声明依赖关系的首选方法是使用 chart 内部的 requirements.yaml 文件
 
-注意：传统 Helm 的 Chart.yaml `dependencies:`部分字段已被完全删除弃用
+注意：传统 Helm 的 Chart.yaml `dependencies:` 部分字段已被完全删除弃用
 
 ### 用 requirements.yaml 来管理依赖关系
 

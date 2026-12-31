@@ -36,7 +36,7 @@ FlexVolume 提供了一种扩展 Kubernetes 存储插件的方式，用户可以
 
 在实现自定义存储插件的时候，需要实现 FlexVolume 的部分接口，因为要看实际需求，并不一定所有接口都需要实现。
 
-比如对于类似于 NFS 这样的存储就没必要实现 `attach/detach` 这些接口，因为不需要，只需要实现 `init/mount/umount` 3个接口即可。
+比如对于类似于 NFS 这样的存储就没必要实现 `attach/detach` 这些接口，因为不需要，只需要实现 `init/mount/umount` 3 个接口即可。
 
 实现上面的这些接口需要返回如下所示的 JSON 格式的数据：
 
@@ -56,7 +56,7 @@ FlexVolume 提供了一种扩展 Kubernetes 存储插件的方式，用户可以
 
 ## 示例
 
-实现一个 NFS 的 FlexVolume 插件，最简单的方式就是写一个脚本，然后实现 init、mount、unmount 3个命令即可，然后按照上面的 JSON 格式返回数据，最后把这个脚本放在节点的 FlexVolume 插件目录下面即可。
+实现一个 NFS 的 FlexVolume 插件，最简单的方式就是写一个脚本，然后实现 init、mount、unmount 3 个命令即可，然后按照上面的 JSON 格式返回数据，最后把这个脚本放在节点的 FlexVolume 插件目录下面即可。
 
 下面就是官方给出的一个 NFS 的 FlexVolume 插件示例，可以从 https://github.com/kubernetes/examples/blob/master/staging/volumes/flexvolume/nfs 获取脚本：
 

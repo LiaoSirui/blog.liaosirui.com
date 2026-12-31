@@ -15,7 +15,7 @@
 
 采用 Informer 库编写的 Controller 的架构如下图所示：
 
-<img src="./.assets/Informer机制/client-go-controller-interaction.jpeg" alt="img" style="zoom: 67%;" />
+<img src="./.assets/Informer 机制/client-go-controller-interaction.jpeg" alt="img" style="zoom: 67%;" />
 
 图中间的虚线将图分为上下两部分，其中上半部分是 Informer 库中的组件，下半部分则是使用 Informer 库编写的自定义 Controller 中的组件，这两部分一起组成了一个完整的 Controller。
 

@@ -55,4 +55,4 @@ helm repo add jumpserver https://jumpserver.github.io/helm-charts
 
 ## 参考资料
 
-- Jumpserver安全一窥：Sep系列漏洞深度解析 <https://www.leavesongs.com/PENETRATION/jumpserver-sep-2023-multiple-vulnerabilities-go-through.html>
+- Jumpserver 安全一窥：Sep 系列漏洞深度解析 <https://www.leavesongs.com/PENETRATION/jumpserver-sep-2023-multiple-vulnerabilities-go-through.html>

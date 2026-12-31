@@ -129,7 +129,7 @@ IPv4 映射地址（IPv4-mapped address）形如 `::FFFF:w.x.y.z`，这里的 `w
 
 ### 6over4 地址
 
-形如 `[64bit-prefix]:0:0:WWXX:YYZZ`，其中的 `WWXX:YYZZ`是 `w.x.y.z` IPv4 公共地址的十进制点号表示法，用于一个使用 6to4 协议的隧道机制的节点。
+形如 `[64bit-prefix]:0:0:WWXX:YYZZ`，其中的 `WWXX:YYZZ` 是 `w.x.y.z` IPv4 公共地址的十进制点号表示法，用于一个使用 6to4 协议的隧道机制的节点。
 
 ### 6to4 地址
 

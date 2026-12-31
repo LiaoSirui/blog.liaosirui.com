@@ -33,4 +33,4 @@ sudo scvpn start
 
 - <https://kb.hillstonenet.com/cn/sslvpn-communication-stability-optimization/>
 
-开启 TCP 协议传输；当两端都配置tcp时，正常协商，使用tcp传输
+开启 TCP 协议传输；当两端都配置 tcp 时，正常协商，使用 tcp 传输

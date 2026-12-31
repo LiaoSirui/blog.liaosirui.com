@@ -18,7 +18,7 @@ USER       PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
 root         1  0.0  0.0   7140   768 ?        Rs+  02:22   0:00 ps aux
 ```
 
-一般是在`entrypoint.sh`使用，例如 PG
+一般是在 `entrypoint.sh` 使用，例如 PG
 
 ```bash
 #!/bin/bash

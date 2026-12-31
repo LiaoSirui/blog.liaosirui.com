@@ -6,9 +6,9 @@ Conan 是一个可以对 C/C++ 进行依赖管理的包管理器
 
 - GitHub 仓库：<https://github.com/conan-io/conan>
 
-Conan 会在第一次启动时自动配置好默认的 Profile 和 Remote 设置。它的配置以及本地的二进制仓库均存储在用户目录下`~/.conan/`中
+Conan 会在第一次启动时自动配置好默认的 Profile 和 Remote 设置。它的配置以及本地的二进制仓库均存储在用户目录下 `~/.conan/` 中
 
-另外，当使用 Artifactory 来搭建私有仓库时，需要启用 `general.revisions_enabled = 1`这个开关
+另外，当使用 Artifactory 来搭建私有仓库时，需要启用 `general.revisions_enabled = 1` 这个开关
 
 ## 基本概念
 
@@ -34,7 +34,7 @@ Conan 中的远程仓库使用 REST API 进行通信，因此你可以使用 Con
 
 ### 绑定远程仓库
 
-使用`conan remote`命令来管理远程仓库。首先，可以查看当前有哪些远程仓库已经绑定
+使用 `conan remote` 命令来管理远程仓库。首先，可以查看当前有哪些远程仓库已经绑定
 
 ```bash
 conan remote list
@@ -55,23 +55,23 @@ conan remote remove <remote_name>
 # conan remote remove conancenter
 ```
 
-假设我们想要绑定一个新的远程仓库，使用`conan remote add`命令。语法如下：
+假设我们想要绑定一个新的远程仓库，使用 `conan remote add` 命令。语法如下：
 
 ```bash
 conan remote add conancenter --insecure http://nexus.alpha-quant.tech/repository/conan
 ```
 
-执行完毕后，可以再次运行`conan remote list`查看新仓库是否成功绑定
+执行完毕后，可以再次运行 `conan remote list` 查看新仓库是否成功绑定
 
-在 Conan中，远程仓库是按照顺序进行查询的。当我们执行`conan install`命令时，Conan会依次从已绑定的远程仓库中查找所需的依赖库。因此，仓库的顺序非常重要
+在 Conan 中，远程仓库是按照顺序进行查询的。当我们执行 `conan install` 命令时，Conan 会依次从已绑定的远程仓库中查找所需的依赖库。因此，仓库的顺序非常重要
 
-如果希望将`conancenter`设置为优先仓库，可以使用：
+如果希望将 `conancenter` 设置为优先仓库，可以使用：
 
 ```bash
 conan remote update conancenter 0
 ```
 
-`0`表示该仓库将成为首要查询的仓库
+`0` 表示该仓库将成为首要查询的仓库
 
 ### 查看远程仓库中的包
 
@@ -83,13 +83,13 @@ Conan 提供了几个实用的命令来帮助我们查询远程仓库中的包�
 - 查看包的详细信息
 - 查询某个包在远程仓库中的状态
 
-当我们想要查找某个库的可用版本时，`conan search`命令是非常有用的工具。这个命令不仅可以在本地查询包信息，还可以在远程仓库中进行搜索
+当我们想要查找某个库的可用版本时，`conan search` 命令是非常有用的工具。这个命令不仅可以在本地查询包信息，还可以在远程仓库中进行搜索
 
 ```bash
 conan search <package_name> -r <remote_name>
 ```
 
-假设我们想要查看远程仓库`conan-center`中的`fmt`库的所有可用版本，命令如下：
+假设我们想要查看远程仓库 `conan-center` 中的 `fmt` 库的所有可用版本，命令如下：
 
 ```bash
 conan search fmt -r conancenter
@@ -97,13 +97,13 @@ conan search fmt -r conancenter
 
 在确定要使用的库版本后，我们可能需要进一步查看该包的详细信息。Conan 允许我们查询库的配置信息，包括编译选项、平台支持等
 
-为了查看某个包的详细信息，仍然使用`conan search`命令，但要加上包的完整配方信息（包括版本和可选的选项）
+为了查看某个包的详细信息，仍然使用 `conan search` 命令，但要加上包的完整配方信息（包括版本和可选的选项）
 
 ```bash
 conan search <package_name>/<version>@<user>/<channel> -r <remote_name>
 ```
 
-假设我们想要查看`fmt/8.0.1`版本包在远程仓库`conan-center`中的详细信息：
+假设我们想要查看 `fmt/8.0.1` 版本包在远程仓库 `conan-center` 中的详细信息：
 
 ```bash
 conan search fmt/8.0.1 -r conancenter
@@ -111,15 +111,15 @@ conan search fmt/8.0.1 -r conancenter
 
 这个命令输出的信息包括包的选项（如是否为共享库）、支持的架构、编译器版本等。通过这些信息，我们可以确定该包是否满足项目的需求
 
-除了查看远程仓库中的包，我们还可以查询包的状态。通过Conan，能够查看本地和远程仓库中包的同步状态，确保包的版本和配置是否匹配。
+除了查看远程仓库中的包，我们还可以查询包的状态。通过 Conan，能够查看本地和远程仓库中包的同步状态，确保包的版本和配置是否匹配。
 
-使用`conan info`命令可以深入了解包的依赖关系和构建细节
+使用 `conan info` 命令可以深入了解包的依赖关系和构建细节
 
 ```bash
 conan info <package_name>/<version>@<user>/<channel> -r <remote_name>
 ```
 
-假设我们想要查询`fmt/8.0.1`包在`conan-center`中的状态，命令如下：
+假设我们想要查询 `fmt/8.0.1` 包在 `conan-center` 中的状态，命令如下：
 
 ```bash
 conan info fmt/8.0.1@ -r conan-center
@@ -127,17 +127,17 @@ conan info fmt/8.0.1@ -r conan-center
 
 通过这种方式，我们可以清楚地了解到包的来源、许可证信息、依赖关系等
 
-除了命令行工具，Conan 还提供了一些可视化的图形工具，帮助开发者更直观地管理包和依赖。`conan info --graph`命令允许我们生成包的依赖关系图，进一步帮助理解项目中的依赖结构
+除了命令行工具，Conan 还提供了一些可视化的图形工具，帮助开发者更直观地管理包和依赖。`conan info --graph` 命令允许我们生成包的依赖关系图，进一步帮助理解项目中的依赖结构
 
 ```bash
 conan info <package_name>/<version> --graph=file.html
 ```
 
-这个命令会将依赖关系图导出为HTML文件，方便在浏览器中查看
+这个命令会将依赖关系图导出为 HTML 文件，方便在浏览器中查看
 
 ### 指定远程仓库及管理项目依赖的下载
 
-只想下载某个依赖包而不需要立即安装它。这在需要提前缓存某些包或构建流程中需要避免延迟下载时非常有用。Conan提供了`conan download`命令来执行这个操作。
+只想下载某个依赖包而不需要立即安装它。这在需要提前缓存某些包或构建流程中需要避免延迟下载时非常有用。Conan 提供了 `conan download` 命令来执行这个操作。
 
 ```bash
 conan download <package_reference> -r <remote_name>
@@ -153,7 +153,7 @@ conan search
 
 这将列出所有已经缓存到本地的包，包括它们的版本和构建配置
 
-如果我们需要清理某些包的缓存，可以使用`conan remove`命令来删除它们：
+如果我们需要清理某些包的缓存，可以使用 `conan remove` 命令来删除它们：
 
 ```bash
 conan remove <package_reference>

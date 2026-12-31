@@ -1,6 +1,6 @@
 ## Distroless 简介
 
-Distroless Docker Images是谷歌为了帮助构建更轻薄的容器而提出的一个项目
+Distroless Docker Images 是谷歌为了帮助构建更轻薄的容器而提出的一个项目
 
 GitHub 地址：<https://github.com/GoogleContainerTools/distroless>
 

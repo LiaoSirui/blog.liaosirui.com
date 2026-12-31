@@ -258,7 +258,7 @@ func (r *KBDev) Default() {
 
 ### 实现 ValidatingAdmissionWebhook 接口
 
-实现 `ValidatingAdmissionWebhook`也是一样只需要实现对应的方法就行了，默认是注册了 Create 和 Update 事件的校验
+实现 `ValidatingAdmissionWebhook` 也是一样只需要实现对应的方法就行了，默认是注册了 Create 和 Update 事件的校验
 
 ```go
 //+kubebuilder:webhook:path=/validate-devops-aipaas-io-v1-kbdev,mutating=false,failurePolicy=fail,sideEffects=None,groups=devops.aipaas.io,resources=kbdevs,verbs=create;update,versions=v1,name=vkbdev.kb.io,admissionReviewVersions=v1

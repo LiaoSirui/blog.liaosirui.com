@@ -22,13 +22,13 @@ CRUD 代表 Create、Read、Update、Delete，这些是任何数据驱动应用�
 
 例如：
 
-- 要添加新产品（创建），将通过 POST 请求发送到`/api/products`，其中产品详情包含在请求体中
+- 要添加新产品（创建），将通过 POST 请求发送到 `/api/products`，其中产品详情包含在请求体中
 
-- 要检索产品（读取），需要使用 GET 请求从`/products`获取数据
+- 要检索产品（读取），需要使用 GET 请求从 `/products` 获取数据
 
-- 要更新产品信息（更新），使用 PUT 或 PATCH 请求到`/products/:id`，其中 id 是需要更新的产品的 id
+- 要更新产品信息（更新），使用 PUT 或 PATCH 请求到 `/products/:id`，其中 id 是需要更新的产品的 id
 
-- 删除类似于更新；通过 DELETE 请求到`/products/:id`，其中 id 是需要移除的产品
+- 删除类似于更新；通过 DELETE 请求到 `/products/:id`，其中 id 是需要移除的产品
 
 另一部分是决定要使用通信协议，比如 HTTP、WebSockets 等，以及数据传输机制：JSON、XML 或 Protocol Buffers
 
@@ -44,7 +44,7 @@ API 有不同的范例，每个范例都有其自己的一套协议和标准
 
 **缺点：** 这可能导致数据的过多或过少获取-因为可能需要更多的端点来访问特定的数据
 
-**特性：** 支持分页、过滤（`limit`、`offset`）和排序。使用 JSON进 行数据交换
+**特性：** 支持分页、过滤（`limit`、`offset`）和排序。使用 JSON 进 行数据交换
 
 ### GraphQL
 
@@ -54,7 +54,7 @@ API 有不同的范例，每个范例都有其自己的一套协议和标准
 
 **特性：** 通常以 HTTP 200 状态码回应，即使在错误的情况下也是如此，并在响应体中提供错误详细信息
 
-### gRPC（Google远程过程调用）
+### gRPC（Google 远程过程调用）
 
 **优势：** 构建在 HTTP/2 之上，提供了高级功能，如多路复用和服务器推送。使用 Protocol Buffers，一种语言中立、平台中立、可扩展的序列化结构化数据的方式。在带宽和资源方面效率高，特别适用于微服务
 
@@ -68,11 +68,11 @@ API 有不同的范例，每个范例都有其自己的一套协议和标准
 
 ![img](.assets/API设计/b8r1Kxg2cLIjOORpbEeibfcU9aXKr650qwdbvqVAqdRicvdRWiahNvvjmPMnibMwJ9gRKibWLq9iandthSBpu9cZ60wg.png)
 
-设计端点以反映这些关系是重要的。例如，在这种情况下，`GET /users/{userId}/orders`应该为特定用户获取订单
+设计端点以反映这些关系是重要的。例如，在这种情况下，`GET /users/{userId}/orders` 应该为特定用户获取订单
 
 ## GET 请求的查询、限制和幂等性
 
-常见的查询还包括用于分页的`limit`和`offset`，或者用于在某个日期范围内过滤产品的`startDate`和`endDate`。这允许用户检索特定集合的数据，而不会一次性向系统或用户提供太多信息
+常见的查询还包括用于分页的 `limit` 和 `offset`，或者用于在某个日期范围内过滤产品的 `startDate` 和 `endDate`。这允许用户检索特定集合的数据，而不会一次性向系统或用户提供太多信息
 
 ![img](.assets/API设计/b8r1Kxg2cLIjOORpbEeibfcU9aXKr650qEjXsBHPicjibtrLOufciaicO2NSGibDujicfCJ8Bl6T8eGQibXBAx9R5A0chA.png)
 
@@ -84,6 +84,6 @@ GET 请求永远不应该改变数据。它们只用于检索
 
 在修改端点时，保持向后兼容性非常重要。这意味着确保更改不会破坏现有客户端
 
-**版本控制：** 引入版本（比如`/v2/products`）是处理重大更改的常见做法
+**版本控制：** 引入版本（比如 `/v2/products`）是处理重大更改的常见做法
 
 ![img](.assets/API设计/b8r1Kxg2cLIjOORpbEeibfcU9aXKr650qVuicQ1gPsrgf2ff4VRGDd2dxgkxrRh62QPWnlEa1ocFn8Mnnwvm8X9Q.png)

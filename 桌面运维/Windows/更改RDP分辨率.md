@@ -16,7 +16,7 @@
 
 ![另存为](./.assets/更改RDP分辨率/edit-resolution.png)
 
-在记事本中打开文件后，您可以将“desktopwidth”和“desktopheight”调整为所需的像素。例如，设置为1920x1080。
+在记事本中打开文件后，您可以将“desktopwidth”和“desktopheight”调整为所需的像素。例如，设置为 1920x1080。
 
 ![调整为所需的像素](./.assets/更改RDP分辨率/desktop-hw.png)
 

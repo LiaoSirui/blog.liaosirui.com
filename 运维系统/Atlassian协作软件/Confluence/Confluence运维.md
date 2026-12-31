@@ -23,7 +23,7 @@ Confluence 提供给了对附件内容索引的功能，比如上传一个 word 
 
 jar 包文件的路劲挂在 confluence 的安装目录（默认是 `/opt/atlassian/confluence`）下的 `confluence/WEB-INF/atlassian-bundled-plugins/`  的目录下 
 
-解开 jar 包， 并修改 `atlassian-plugin.xml `文件（插件的模块文件）， 把相关模块禁用， 然后再重新打包
+解开 jar 包， 并修改 `atlassian-plugin.xml ` 文件（插件的模块文件）， 把相关模块禁用， 然后再重新打包
 
 `confluence-attachment-extractors-x.x.jar` 把 pdfContentExtractor 注释掉
 
@@ -112,7 +112,7 @@ jar 包文件的路劲挂在 confluence 的安装目录（默认是 `/opt/atlass
 3. 删除以下目录:
    - `<confluence-home>/index/`
    - `<confluence-home>/journal/`
-4. 可选： 删除journalentry表内容：
+4. 可选： 删除 journalentry 表内容：
 
 ```sql
 SELECT COUNT(entry_id) FROM journalentry;
@@ -136,11 +136,11 @@ DELETE FROM journalentry;
 
 ## Confluence 文件预览乱码
 
-假设Confluence安装目录为`/opt/atlassian/confluence`，应用数据目录为`/var/atlassian/application-data/confluence`
+假设 Confluence 安装目录为 `/opt/atlassian/confluence`，应用数据目录为 `/var/atlassian/application-data/confluence`
 
-1. 将 windows`C:\Windows\Fonts`目录下的字体文件复制到`/opt/atlassian/confluence/fonts`目录
+1. 将 windows`C:\Windows\Fonts` 目录下的字体文件复制到 `/opt/atlassian/confluence/fonts` 目录
 
-2. 修改`/opt/atlassian/confluence/bin/setenv.sh`文件
+2. 修改 `/opt/atlassian/confluence/bin/setenv.sh` 文件
 
    ```
    # vi /opt/atlassian/confluence/bin/setenv.sh
@@ -183,7 +183,7 @@ DELETE FROM journalentry;
 
 ## 页面添加返回顶部
 
-设置 -> 自定义HTML -> BODY尾部中添加如下代码。
+设置 -> 自定义 HTML -> BODY 尾部中添加如下代码。
 
 ```html
 <script type="text/javascript">
@@ -240,9 +240,9 @@ Restart Confluence.
 
 ## Confluence 调整草稿保存间隔以缓解业务高峰时性能问题
 
-在 Confluence业 务使用高峰时，可能会遇到写压力过大的问题， 数据库和 Confluence 服务器的 CPU 都居高不下
+在 Confluence 业 务使用高峰时，可能会遇到写压力过大的问题， 数据库和 Confluence 服务器的 CPU 都居高不下
 
-这种情况，可以调整草稿的保存间隔， 需要Confluence管理员 高级配置 中修改 草稿保存时间间隔
+这种情况，可以调整草稿的保存间隔， 需要 Confluence 管理员 高级配置 中修改 草稿保存时间间隔
 
 ## Confluence 页面上添加水印
 
@@ -332,7 +332,7 @@ synchrony 是 Confluence 用协同编辑的功能，默认堆内存为 2G，这�
 
 参考：https://confluence.atlassian.com/confkb/how-do-i-add-links-to-confluence-5-x-s-top-global-header-navigation-bar-358908020.html
 
-这里在导航栏上添加一个“空间目录”链接以直达空间目录列表，并将原来的“空间”下拉列表删除，方法如下，在HEAD尾部增加以下代码：
+这里在导航栏上添加一个“空间目录”链接以直达空间目录列表，并将原来的“空间”下拉列表删除，方法如下，在 HEAD 尾部增加以下代码：
 
 ```js
 <script>

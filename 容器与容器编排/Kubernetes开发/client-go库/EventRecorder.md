@@ -22,7 +22,7 @@ type UserReconciler struct {
 
 ## 如何能够引发事件
 
-事件是使用 EventRecorder（https://github.com/kubernetes/community/blob/master/contributors/devel/sig-architecture/api-conventions.md#events）从 Controller发布 的 type CorrelatorOptions struct， 可以通过调用 `GetRecorder(name string) Manager` 为 Controller 创建事件记录器
+事件是使用 EventRecorder（https://github.com/kubernetes/community/blob/master/contributors/devel/sig-architecture/api-conventions.md#events）从 Controller 发布 的 type CorrelatorOptions struct， 可以通过调用 `GetRecorder(name string) Manager` 为 Controller 创建事件记录器
 
 ```go
 if err = (&authcontroller.UserReconciler{
@@ -49,7 +49,7 @@ Event(object runtime.Object, eventtype, reason, message string)
 
 - object：是此事件所涉及的对象。
 - eventtype：是此事件类型，并且是 Normal 或 Warning。（https://github.com/kubernetes/api/blob/6c11c9e4685cc62e4ddc8d4aaa824c46150c9148/core/v1/types.go#L6019-L6024）
-- reason：是生成此事件的原因，它应该简短且UpperCameCase格式独特。该值可以自动出现在 wsitch 语句中。（https://github.com/kubernetes/api/blob/6c11c9e4685cc62e4ddc8d4aaa824c46150c9148/core/v1/types.go#L6048）
+- reason：是生成此事件的原因，它应该简短且 UpperCameCase 格式独特。该值可以自动出现在 wsitch 语句中。（https://github.com/kubernetes/api/blob/6c11c9e4685cc62e4ddc8d4aaa824c46150c9148/core/v1/types.go#L6048）
 - message: 旨在供作者查看（https://github.com/kubernetes/api/blob/6c11c9e4685cc62e4ddc8d4aaa824c46150c9148/core/v1/types.go#L6053）
 
 示例：

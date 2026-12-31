@@ -18,10 +18,10 @@
 | 拉取镜像       | docker pull    | crictl pull     | ctr -n k8s.io i pull   |
 | 推送镜像       | docker push    | 无              | ctr -n k8s.io i push   |
 | 删除镜像       | docker rmi     | crictl rmi      | ctr -n k8s.io i rm     |
-| 查看Pod列表    | 无             | crictl pods     | 无                     |
-| 查看Pod详情    | 无             | crictl inspectp | 无                     |
-| 启动Pod        | 无             | crictl runp     | 无                     |
-| 停止Pod        | 无             | crictl stopp    | 无                     |
+| 查看 Pod 列表    | 无             | crictl pods     | 无                     |
+| 查看 Pod 详情    | 无             | crictl inspectp | 无                     |
+| 启动 Pod        | 无             | crictl runp     | 无                     |
+| 停止 Pod        | 无             | crictl stopp    | 无                     |
 
 ## ctr 命令 - Containerd 管理命令
 
@@ -32,7 +32,7 @@
 containerd 引入了 namespace 概念，每个 image 和 container 都会在各自的 namespace 下可见，目前 k8s 会使用 `k8s.io` 以及 `default` 作为命名空间。
 
 - 当导入本地镜像时 ctr 不支持压缩。
-- 通过 `ctr containers create` 创建容器后，只是一个静态的容器，容器中的用户进程并没有启动，所以还需要通过 `ctr task start` 来启动容器进程。当然也可以用 `ctr run` 的命令直接创建并运行容器。在进入容器操作时与 docker 不同的是，必须在 `ctr task exec` 命令后指定`--exec-id` 参数，这个 id 可以随便写只要唯一就行。
+- 通过 `ctr containers create` 创建容器后，只是一个静态的容器，容器中的用户进程并没有启动，所以还需要通过 `ctr task start` 来启动容器进程。当然也可以用 `ctr run` 的命令直接创建并运行容器。在进入容器操作时与 docker 不同的是，必须在 `ctr task exec` 命令后指定 `--exec-id` 参数，这个 id 可以随便写只要唯一就行。
 - ctr 没有 stop 容器的功能，只能暂停（ctr task pause）或者杀死（ctr task kill）容器
 
 ```bash
@@ -160,7 +160,7 @@ disable-pull-on-run:   Disable pulling image on run requests (default: false)
 
 此功能用作使创建容器更容易、更快。crictl 可能希望不要提取创建容器所需的图像。例如，镜像可能已经被拉取或以其他方式加载到容器运行时中，或者用户可能在没有网络的情况下运行。因此，默认值 pull-image-on-create 为 false。
 
-默认情况下，运行命令首先提取容器映像，并且 disable-pull-on-run 为 false。某些用户 crictl 可能希望将其设置 disable-pull-on-run 为true，以在使用 run 命令时默认情况下不拉取镜像。
+默认情况下，运行命令首先提取容器映像，并且 disable-pull-on-run 为 false。某些用户 crictl 可能希望将其设置 disable-pull-on-run 为 true，以在使用 run 命令时默认情况下不拉取镜像。
 
 要覆盖这些默认的拉取配置设置，--no-pull 并 --with-pull 为 create 和 run 命令提供了选项。
 
@@ -180,24 +180,24 @@ crictl [全局选项]命令[命令选项] [参数...]
 - `inspect`：显示一个或多个容器的状态
 - `inspecti`：返回一个或多个镜像的状态
 - `imagefsinfo`：返回镜像文件系统信息
-- `inspectp`：显示一个或多个pods的状态
+- `inspectp`：显示一个或多个 pods 的状态
 - `logs`：获取容器的日志
-- `port-forward`：将本地端口转发到Pod
+- `port-forward`：将本地端口转发到 Pod
 - `ps`：列出容器
 - `pull`：从镜像库拉取镜像
-- `runp`：运行一个新的pod
+- `runp`：运行一个新的 pod
 - `rm`：删除一个或多个容器
 - `rmi`：删除一个或多个镜像
-- `rmp`：删除一个或多个pod
-- `pods`：列出pods
+- `rmp`：删除一个或多个 pod
+- `pods`：列出 pods
 - `start`：启动一个或多个已创建的容器
 - `info`：显示容器运行时的信息
 - `stop`：停止一个或多个运行中的容器
-- `stopp`：停止一个或多个正在运行的Pod
+- `stopp`：停止一个或多个正在运行的 Pod
 - `update`：更新一个或多个正在运行的容器
-- `config`：获取并设置crictl客户端配置选项
+- `config`：获取并设置 crictl 客户端配置选项
 - `stats`：列出容器资源使用情况统计信息
-- `completion`：输出bash shell完成代码
+- `completion`：输出 bash shell 完成代码
 - `help, h`：显示命令列表或一个命令的帮助
 
 **其他指令**：
@@ -266,8 +266,8 @@ crictl info -o go-template --template "{{index .status}}"  # 格式化输出
 ```
 
 - crictl pods 列出的是 pod 的信息，包括 pod 所在的命名空间以及状态。
-- crictl ps 列出的是应用容器的信息，而 docker ps 列出的是初始化容器（pause容器）和应用容器的信息，初始化容器在每个 pod 启动时都会创建，通常不会关注，从这一点上来说，crictl 使用起来更简洁明了一些
-- 用 crictl 创建容器对容器运行时排错很有帮助。在运行的 Kubernetes 集群中，沙盒会随机的被 kubelet 停止和删除, 下面通过实例进行演示crictl使用。
+- crictl ps 列出的是应用容器的信息，而 docker ps 列出的是初始化容器（pause 容器）和应用容器的信息，初始化容器在每个 pod 启动时都会创建，通常不会关注，从这一点上来说，crictl 使用起来更简洁明了一些
+- 用 crictl 创建容器对容器运行时排错很有帮助。在运行的 Kubernetes 集群中，沙盒会随机的被 kubelet 停止和删除, 下面通过实例进行演示 crictl 使用。
 
 ### 创建沙盒
 
@@ -330,7 +330,7 @@ $ crictl inspectp c112976cb6caa43a967293e2c62a2e0d9d8191d5109afef230f40341114754
 ...
 ```
 
-拉取 busybox 镜像然后在pod沙盒中使用 config 文件创建容器
+拉取 busybox 镜像然后在 pod 沙盒中使用 config 文件创建容器
 
 ```bash
 crictl pull busybox:1.33.1

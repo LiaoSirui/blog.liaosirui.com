@@ -1,6 +1,6 @@
 ## cert-manager
 
-Cert-manager 是一个Kubernetes addon 插件，用于从不同的证书颁发者自动化管理和签发 TLS 证书。Cert-manager 会保证证书的合法性，并试图在到期前轮转更新证书
+Cert-manager 是一个 Kubernetes addon 插件，用于从不同的证书颁发者自动化管理和签发 TLS 证书。Cert-manager 会保证证书的合法性，并试图在到期前轮转更新证书
 
 主要作用：给 k8s 集群中的应用生成证书，让应用可以通过 https 访问
 
@@ -155,7 +155,7 @@ cert-manager 在 k8s 中创建证书的整个过程可以通过以下流程图�
 1. 创建一个 `CertificateRequest` 对象，包含证书的相关信息，例如证书名称、域名等。该对象指定了使用的 `Issuer` 或 `ClusterIssuer`，以及证书签发完成后，需要存储的 `Secret` 的名称
 2. `Issuer` 或 `ClusterIssuer` 会根据证书请求的相关信息，创建一个 `Order` 对象，表示需要签发一个证书。该对象包含了签发证书所需的域名列表、证书签发机构的名称等信息
 3. 证书签发机构根据 `Order` 对象中的信息创建一个或多个 `Challenge` 对象，用于验证证书申请者对该域名的控制权。`Challenge` 对象包含一个 DNS 记录或 HTTP 服务，证明域名的所有权
-4. cert-manager 接收到 `Challenge` 对象的回应`ChallengeResponse`后，会将其更新为已解决状态。证书签发机构会检查所有的 `Challenge` 对象，如果全部通过验证，则会签发证书
+4. cert-manager 接收到 `Challenge` 对象的回应 `ChallengeResponse` 后，会将其更新为已解决状态。证书签发机构会检查所有的 `Challenge` 对象，如果全部通过验证，则会签发证书
 5. 签发证书完成后，证书签发机构会将证书信息写入 `Secret` 对象，同时将 `Order` 对象标记为已完成。证书信息现在可以被其他部署对象使用
 
 可以通过以下命令查看各个过程的信息：

@@ -19,7 +19,7 @@ pip install tortoise-orm[asyncmy]
 
 - SQLite
 
-通常采用以下形式`sqlite://DB_FILE`
+通常采用以下形式 `sqlite://DB_FILE`
 
 ```python
 "sqlite:///data/db.sqlite3"
@@ -106,7 +106,7 @@ Field（source_field = None , generated = False , pk = False , null = False , de
 - `default (Optional[Any]`)：该字段的默认值
 - `unique (bool)` ：该字段的值是否唯一
 - `index (bool)`：设置该字段是否为索引
-- `description (Optional[str])` ：字段描述，也将出现在`Tortoise.desc> ribe_model()`生成的 DDL 中并作为 DB 注释出现
+- `description (Optional[str])` ：字段描述，也将出现在 `Tortoise.desc> ribe_model()` 生成的 DDL 中并作为 DB 注释出现
 - `validators (Optional[List[Union[Validator, Callable]]])` ：此字段的验证器
 
 （2）关系字段
@@ -122,8 +122,8 @@ OneToOneField( model_name , related_name = None , on_delete = 'CASCADE' , db_con
 - `on_delete`：
 - `field.CASCADE`：表示如果相关模型被删除，该模型应该被级联删除
 - `field.RESTRICT`：表示只要有外键指向，相关模型删除就会受到限
-- `field.SET_NULL`：将字段重置为 NULL，以防相关模型被删除。仅当字段已设置时才能`null=True`设置
-- `field.SET_DEFAULT`：将字段重置为default值，以防相关模型被删除。只能设置是字段有一个default 集合
+- `field.SET_NULL`：将字段重置为 NULL，以防相关模型被删除。仅当字段已设置时才能 `null=True` 设置
+- `field.SET_DEFAULT`：将字段重置为 default 值，以防相关模型被删除。只能设置是字段有一个 default 集合
 - `to_field`：建立外键关系的相关模型上的属性名。如果未设置，则使用 pk
 - `db_constraint`： 控制是否应在数据库中为此外键创建约束。默认值为 True，将此设置为 False 可能对数据完整性非常不利
 
@@ -145,7 +145,7 @@ ManyToManyField(model_name, through=None, forward_key=None, backward_key='', rel
 - `first()`：创建仅限于一个对象的查询集并返回实例而不是列表
 - `annotate()`： 使用额外的函数/聚合对结果进行再过滤
 
-其中`filter`可以指定的对象：
+其中 `filter` 可以指定的对象：
 
 - `in`：检查字段的值是否在传递列表中
 - `not_in`: 检查字段的值是不在传递列表中
@@ -157,11 +157,11 @@ ManyToManyField(model_name, through=None, forward_key=None, backward_key='', rel
 - `isnull`：字段为空
 - `not_isnull`：字段不为空
 - `contains`：字段包含指定的子字符串
-- `icontains`：不区分大小写contains
+- `icontains`：不区分大小写 contains
 - `startswith`：如果字段以值开头
-- `istartswith`：不区分大小写startswith
+- `istartswith`：不区分大小写 startswith
 - `endswith`：如果字段以值结尾
-- `iendswith`：不区分大小写endswith
+- `iendswith`：不区分大小写 endswith
 - `iexact`：不区分大小写等于
 - `search`：全文搜索
 
@@ -172,5 +172,5 @@ Q( * args , join_type = 'AND' , ** kwargs )
 ```
 
 - `join_type`：连接类型，`OR\AND`
-- `args ( Q)` ：Q要包装的内部表达式
+- `args ( Q)` ：Q 要包装的内部表达式
 - `kwargs ( Any)` ：此 Q 对象应封装的过滤语句

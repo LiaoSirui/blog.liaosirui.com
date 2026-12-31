@@ -41,7 +41,7 @@ import "github.com/spf13/cobra"
       main.go
 ```
 
-`root.go `编写 go 项目可执行程序的根命令（以`hugo`为例）
+`root.go ` 编写 go 项目可执行程序的根命令（以 `hugo` 为例）
 
 ```bash
 var rootCmd = &cobra.Command{

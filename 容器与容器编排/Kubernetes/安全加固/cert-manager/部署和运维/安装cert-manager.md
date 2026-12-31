@@ -103,7 +103,7 @@ cmctl check api
 
 安装完成后，Cert-manager 将自动创建 CRD（Custom Resource Definitions）和相关的资源，如证书、密钥
 
-检查 cert-manager 的`webhook`是否正常
+检查 cert-manager 的 `webhook` 是否正常
 
 ```bash
 cat <<EOF > 02-test-resources.yaml

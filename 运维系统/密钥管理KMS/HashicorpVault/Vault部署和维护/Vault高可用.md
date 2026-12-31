@@ -38,7 +38,7 @@ Storage Type            raft
 HA Enabled              true
 ```
 
-当`Initialized`为`false`，`Sealed`为`true`时，表明 Vault 未进行初始化，且没有解封（Unseal）。您需要进行后续的初始化和解封操作
+当 `Initialized` 为 `false`，`Sealed` 为 `true` 时，表明 Vault 未进行初始化，且没有解封（Unseal）。您需要进行后续的初始化和解封操作
 
 执行以下命令，初始化 Vault。
 
@@ -46,9 +46,9 @@ HA Enabled              true
 kubectl exec -it vault-0 -n hashicorp-vault-system -- vault operator init -key-shares=5 -key-threshold=3 -format=json > cluster-keys.json
 ```
 
-初始化过程中，系统生成了 5 个`shares`，并指定解封次数`threshold`为 3。
+初始化过程中，系统生成了 5 个 `shares`，并指定解封次数 `threshold` 为 3。
 
-由于以上`unseal_threshold`设置为 3，所以此处需选取 3 个 Unseal key 进行解封，分别执行 1 次，共需执行 3 次。
+由于以上 `unseal_threshold` 设置为 3，所以此处需选取 3 个 Unseal key 进行解封，分别执行 1 次，共需执行 3 次。
 
 ```bash
 kubectl exec -it vault-0 -n hashicorp-vault-system -- vault operator unseal
@@ -72,7 +72,7 @@ Total Shares            5
 Threshold               3
 ```
 
-预期输出表明，`vault-0`已初始化完成。
+预期输出表明，`vault-0` 已初始化完成。
 
 如需查看 Raft 节点，可通过 root Token 登录节点进行查看
 
@@ -126,7 +126,7 @@ Node                                    Address                        State    
 0241a6e5-ba73-6dad-7d16-2ec8d7e7697f    vault-2.vault-internal:8201    follower    true
 ```
 
-预期输出表明，`vault-1` 和`vault-2`节点已添加成功。
+预期输出表明，`vault-1` 和 `vault-2` 节点已添加成功。
 
 ## 通过 Service 调用 Vault
 
@@ -142,6 +142,6 @@ vault-standby              ClusterIP   10.4.51.84     <none>        8200/TCP,820
 vault-ui                   ClusterIP   10.4.47.182    <none>        8200/TCP            13m
 ```
 
-- `vault`和`vault-internal`为整个 Vault 集群节点的负载均衡，其中，`vault-internal`为 Headless 的 SVC。
-- `vault-active`为 Raft 选出的 leader 节点。
-- `vault-standby`为 Raft 中的 follower 节点。
+- `vault` 和 `vault-internal` 为整个 Vault 集群节点的负载均衡，其中，`vault-internal` 为 Headless 的 SVC。
+- `vault-active` 为 Raft 选出的 leader 节点。
+- `vault-standby` 为 Raft 中的 follower 节点。

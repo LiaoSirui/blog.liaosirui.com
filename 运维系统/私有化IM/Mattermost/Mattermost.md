@@ -22,7 +22,7 @@ Docker 部署：<https://docs.mattermost.com/install/install-docker.html#>
 
 - 系统控制台 【SITE CONFIGURATION】>【Users and Teams】> 【Max Users Per Team】值来设置团队人数
 - 登录 Mattermost 控制台，打开：【ENVIRONMENT】>【Web Server】，修改 【Site URL】值
-- 配置 SMTP，登录 Mattermost控制台，打开【ENVIROMENT】>【SMTP】
+- 配置 SMTP，登录 Mattermost 控制台，打开【ENVIROMENT】>【SMTP】
 - 支持多语言（包含中文），可以登录控制台，通过【SITE CONFIGURATION】>【Localization】设置语言
 
 ## Mattermost 维护
@@ -102,17 +102,17 @@ apt install git postgresql-server-dev-13
 https://SITEURL/plugins/jira/api/v2/webhook?secret=YB96EBo3lBFfcqTnGItFeSVtTLj0Cy81
 ```
 
-第二步：在jira配置webhook
+第二步：在 jira 配置 webhook
 
 系统 >> 网络钩子
 
-输入名称、第一步获取到的URL，并把勾选上需要的事件
+输入名称、第一步获取到的 URL，并把勾选上需要的事件
 
 第三步：在 jira 上安装应用程序
 
 在 mattermost 的聊天框中，输入 `/jira install` ，可以看到下面的信息
 
-根据提示在 JIRA上进行配置，尤其注意 PUBLIC KEY 的部分
+根据提示在 JIRA 上进行配置，尤其注意 PUBLIC KEY 的部分
 
 ## 参考文档
 

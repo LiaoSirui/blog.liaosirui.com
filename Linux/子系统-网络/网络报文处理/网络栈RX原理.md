@@ -2,7 +2,7 @@
 
 一个数据包从被网卡接收到进入 socket 的整个过程如下：
 
-<img src="./.assets/网络栈RX原理/image-20250911142530172.png" alt="image-20250911142530172" style="zoom: 67%;" />
+<img src="./.assets/网络栈 RX 原理/image-20250911142530172.png" alt="image-20250911142530172" style="zoom: 67%;" />
 
 1. 内核：初始化网卡驱动；其中包括了注册 `poll()` 方法；
 2. 网卡：收到包；

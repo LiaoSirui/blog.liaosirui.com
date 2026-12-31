@@ -1,4 +1,4 @@
-修改`/etc/fstab`文件，将原本要挂载的`/dev/sdb`换成对应的`UUID`即可（因为 sda 和 sdb 可能会变，而 UUID 是不会变的）。
+修改 `/etc/fstab` 文件，将原本要挂载的 `/dev/sdb` 换成对应的 `UUID` 即可（因为 sda 和 sdb 可能会变，而 UUID 是不会变的）。
 
 通过命令 `blkid` 查看对应设备的 UUID
 
@@ -22,7 +22,7 @@
 
 ```
 
-修改后的`/etc/fstab`文件如下
+修改后的 `/etc/fstab` 文件如下
 
 ```plain
 #

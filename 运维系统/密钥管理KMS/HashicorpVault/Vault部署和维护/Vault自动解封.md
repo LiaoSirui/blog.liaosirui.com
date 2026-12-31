@@ -98,7 +98,7 @@ vault server -config=config-autounseal.hcl
 VAULT_ADDR=http://127.0.0.1:8100 vault operator init
 ```
 
-为 Vault 2 服务器运行 `Vault 状态`以验证初始化和封装状态。
+为 Vault 2 服务器运行 `Vault 状态` 以验证初始化和封装状态。
 
 ## 验证自动解封
 

@@ -16,7 +16,7 @@ Jaeger 用于监视和诊断基于微服务的分布式系统，包括：
 
 `esRollover`(elasticsearch-rollover) 是 Jaeger 提供的一个工具, 用于管理 Elasticsearch 中存储的 trace 数据索引, 通过 Rollover (滚动索引) 机制 来实现索引的生命周期管理。
 
-`esLookback`的作用是: 将超出查询保留期的旧索引从 "读别名" 中移除,从而缩小 Jaeger 查询时的索引范围。
+`esLookback` 的作用是: 将超出查询保留期的旧索引从 "读别名" 中移除,从而缩小 Jaeger 查询时的索引范围。
 
 完整的生命周期：
 

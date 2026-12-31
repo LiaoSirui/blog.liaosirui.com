@@ -18,7 +18,7 @@
 - 全局异步内存回收：当整机的空闲内存降到 Low Watermark 时，会唤醒 Kswapd 在后台异步地回收内存，回收到 High Watermark 为止。
 - 全局直接内存回收：如果整机的空闲内存降到 Min Watermark，则会触发全局直接内存回收。因为该过程是同步的，发生在进程内存分配的上下文，对业务的性能影响较大。
 
-<img src="./.assets/内存QoS/memory_reclaim.png" alt="picture.image" style="zoom: 33%;" />
+<img src="./.assets/内存 QoS/memory_reclaim.png" alt="picture.image" style="zoom: 33%;" />
 
 ## K8s 内存管理机制
 
@@ -113,9 +113,9 @@ memory.available := node.status.capacity[memory] - node.stats.memory.workingSet
 - 原因：内存达到了 `memory.high` 限制。cgroup 开始对容器内的进程进行强制直接回收（Direct Reclamation），并对进程的 CPU 执行时间进行节流（Throttling）。
 - 解决建议：这说明容器内存已经非常紧张，处于 OOM 的边缘。应立即视为准 OOM 事件进行扩容或代码排查。
 
-（3）场景 3：`max`增加但 `oom_kill`没有增加（短暂的内存尖峰）
+（3）场景 3：`max` 增加但 `oom_kill` 没有增加（短暂的内存尖峰）
 
-- 现象：`max`计数器加了，但没有触发 OOM。
+- 现象：`max` 计数器加了，但没有触发 OOM。
 - 原因：内存瞬间触及了最大限制，但内核通过紧急回收 Page Cache（文件缓存）成功释放了空间，从而逃过一劫。
 - max 每递增 1 = 触发了一次 memcg 直接回收，衡量回收频率。
 

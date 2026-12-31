@@ -1,5 +1,5 @@
 
-在 Jenkins 中使用 Jenkinsfile 可以通过 API 方式，Jenkinsfile 支持 Groovy语法，写起来非常方便，非常适合“流水线即代码”的实践思路的落地
+在 Jenkins 中使用 Jenkinsfile 可以通过 API 方式，Jenkinsfile 支持 Groovy 语法，写起来非常方便，非常适合“流水线即代码”的实践思路的落地
 
 同时也可以通过 Jenkins 的 BlueOcean 插件来查看流水线，可以更为清晰地进行可视化结果的展示
 
@@ -316,35 +316,35 @@ parameters 这个指令允许我们为一个声明式流水线指定项目参数
 
 ### booleanParam
 
-是基本的true/false参数。其子参数为name、defaultValue及description。
+是基本的 true/false 参数。其子参数为 name、defaultValue 及 description。
 
 ### choice
 
-此参数允许用户从一个选项列表中选择。其子参数为name、choices及description。这里的choices指的是你所输入的以换行符分隔的展示给用户的选项列表。列表中的第一个值会作为默认值。
+此参数允许用户从一个选项列表中选择。其子参数为 name、choices 及 description。这里的 choices 指的是你所输入的以换行符分隔的展示给用户的选项列表。列表中的第一个值会作为默认值。
 
 ### file
 
-此参数允许用户选择一个文件给流水线使用。其子参数包含fileLocation和description。
+此参数允许用户选择一个文件给流水线使用。其子参数包含 fileLocation 和 description。
 
 已选择的文件位置表明哪里可以用来存放我们选择并上传的文件。这个位置是相对于工作空间而言的相对路径。
 
 ### string
 
-此参数允许用户输入一个字符串。（它并不会像password参数那样被隐藏起来）。其子参数包括description、defaultValue及name。
+此参数允许用户输入一个字符串。（它并不会像 password 参数那样被隐藏起来）。其子参数包括 description、defaultValue 及 name。
 
 ### text
 
-此参数允许用户输入一个多行文本。其子参数包括name、defaultValue及description
+此参数允许用户输入一个多行文本。其子参数包括 name、defaultValue 及 description
 
 ### password
 
-此参数允许用户输入一个密码。对于密码，输入的文本被隐藏了起来。可用的子参数包括name、defaultValue及description。
+此参数允许用户输入一个密码。对于密码，输入的文本被隐藏了起来。可用的子参数包括 name、defaultValue 及 description。
 
 ### run
 
-此参数允许用户从某个任务中选择一个特定的运行。此参数可能会被用在一个测试环境之中。可用的子参数包括name、project、description及filter。
+此参数允许用户从某个任务中选择一个特定的运行。此参数可能会被用在一个测试环境之中。可用的子参数包括 name、project、description 及 filter。
 
-这个project子参数就是你想让用户从其中选择运行的项目。默认的运行会是最近的一次。无论选择哪个项目，在脚本中你都可以通过一些环境变量访问它们。这些环境变量包括：
+这个 project 子参数就是你想让用户从其中选择运行的项目。默认的运行会是最近的一次。无论选择哪个项目，在脚本中你都可以通过一些环境变量访问它们。这些环境变量包括：
 
 ```groovy
 ·　PARAMETER_NAME=<jenkins_url>/job/<job_name>/<run_number>/

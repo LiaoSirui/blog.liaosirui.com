@@ -17,12 +17,12 @@ rpm -e --nodeps `rpm -qa|grep rocky-gpg-keys`
 rpm -e --nodeps `rpm -qa|grep rocky-repos`
 ```
 
-安装 `rockylinux 10`发行版包
+安装 `rockylinux 10` 发行版包
 
 注:
 
 - 当前最新发行版： `RockyLinux 10.3`
-- 官方发行包[仓库地址](https://download.rockylinux.org/pub/rocky/10.3/BaseOS/x86_64/os/Packages/r/)以下的文件地址在此网页可找到, 注意包出包的小版本一致
+- 官方发行包 [仓库地址](https://download.rockylinux.org/pub/rocky/10.3/BaseOS/x86_64/os/Packages/r/) 以下的文件地址在此网页可找到, 注意包出包的小版本一致
 
 强制安装 Rocky Linux 10.3（`x86_64`）的 GPG 公钥包、发行版标识包和软件源配置包
 
@@ -37,7 +37,7 @@ rpm -ivh --nodeps --force https://download.rockylinux.org/pub/rocky/10.3/BaseOS/
 dnf clean all
 ```
 
-安装RockLinux系统包
+安装 RockLinux 系统包
 
 ```bash
 # 如果是阿里云

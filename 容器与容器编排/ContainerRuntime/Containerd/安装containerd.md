@@ -25,7 +25,7 @@ EOF
 
 目前，所有必要模块的加载均由 udev 自动完成。所以，如果不需要使用任何额外的模块，就没有必要在任何配置文件中添加启动时加载的模块。但是，有些情况下可能需要在系统启动时加载某个额外的模块，或者将某个模块列入黑名单以便使系统正常运行。
 
-内核模块可以在 `/etc/modules-load.d/` 下的文件中明确列出，以便systemd在引导过程中加载它们。每个配置文件都以 `/etc/modules-load.d/<program>.conf` 的样式命名。 配置文件仅包含要加载的内核模块名称列表，以换行符分隔。空行和第一个非空白字符为 # 或 ; 的行被忽略。
+内核模块可以在 `/etc/modules-load.d/` 下的文件中明确列出，以便 systemd 在引导过程中加载它们。每个配置文件都以 `/etc/modules-load.d/<program>.conf` 的样式命名。 配置文件仅包含要加载的内核模块名称列表，以换行符分隔。空行和第一个非空白字符为 # 或 ; 的行被忽略。
 
 ### 配置 sysctl
 
@@ -160,7 +160,7 @@ sed -ir "s#https://registry-1.docker.io#https://docker.mirrors.ustc.edu.cn#g"
 
 ### 存储路径
 
-查看默认的配置文件，其中root与state 分别表示 Containerd 有两个不同的存储路径，一个用来保存持久化数据，一个用来保存运行时状态。
+查看默认的配置文件，其中 root 与 state 分别表示 Containerd 有两个不同的存储路径，一个用来保存持久化数据，一个用来保存运行时状态。
 
 ```plain
 ...
@@ -308,7 +308,7 @@ WantedBy=multi-user.target
 ```
 
 - Delegate： 这个选项允许 Containerd 以及运行时自己管理自己创建的容器的 cgroups。如果不设置这个选项，systemd 就会将进程移到自己的 cgroups 中，从而导致 Containerd 无法正确获取容器的资源使用情况。
-- KillMode : 这个选项用来处理 Containerd 进程被杀死的方式。默认情况下，systemd 会在进程的 cgroup 中查找并杀死 Containerd 的所有子进程，这肯定不是我们想要的。KillMode字段可以设置的值如下。
+- KillMode : 这个选项用来处理 Containerd 进程被杀死的方式。默认情况下，systemd 会在进程的 cgroup 中查找并杀死 Containerd 的所有子进程，这肯定不是我们想要的。KillMode 字段可以设置的值如下。
   - control-group（默认值）：当前控制组里面的所有子进程，都会被杀掉
   - process：只杀主进程
   - mixed：主进程将收到 SIGTERM 信号，子进程收到 SIGKILL 信号

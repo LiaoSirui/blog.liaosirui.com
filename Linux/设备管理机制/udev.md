@@ -59,7 +59,7 @@ udevadm info -a -p $(udevadm info -q path -n /dev/nvme1)
 #### 常用 udev 键
 
 - ACTION： 一个时间活动的名字，比如 add，当设备增加的时候
-- KERNEL： 在内核里看到的设备名字，比如 `sd*` 表示任意SCSI磁盘设备
+- KERNEL： 在内核里看到的设备名字，比如 `sd*` 表示任意 SCSI 磁盘设备
 - DEVPATH ： 内核设备录进，比如 `/devices/*`
 - SUBSYSTEM： 子系统名字，比如 sound,net
 - BUS： 总线的名字，比如 IDE,USB
@@ -67,16 +67,16 @@ udevadm info -a -p $(udevadm info -q path -n /dev/nvme1)
 - ID： 独立于内核名字的设备名字
 - SYSFS{value}： sysfs 属性值，他可以表示任意
 - ENV{key}： 环境变量，可以表示任意
-- PROGRAM： 可执行的外部程序，如果程序返回0值，该键则认为为真 (true)
+- PROGRAM： 可执行的外部程序，如果程序返回 0 值，该键则认为为真 (true)
 - RESULT： 上一个 PROGRAM 调用返回的标准输出。
 - NAME： 根据这个规则创建的设备文件的文件名。注意：仅仅第一行的 NAME 描述是有效的，后面的均忽略。 如果你想使用使用两个以上的名字来访问一个设备的话，可以考虑 SYMLINK 键。
 - SYMLINK： 根据规则创建的字符连接名
 - OWNER： 设备文件的属组
 - GROUP： 设备文件所在的组。
-- MODE： 设备文件的权限，采用8进制
+- MODE： 设备文件的权限，采用 8 进制
 - RUN： 为设备而执行的程序列表
 - LABEL： 在配置文件里为内部控制而采用的名字标签(下下面的 GOTO 服务)
-- GOTO： 跳到匹配的规则（通过LABEL来标识），有点类似程序语言中的 GOTO
+- GOTO： 跳到匹配的规则（通过 LABEL 来标识），有点类似程序语言中的 GOTO
 - IMPORT{ type}： 导入一个文件或者一个程序执行后而生成的规则集到当前文件
 - WAIT_FOR_SYSFS： 等待一个特定的设备文件的创建。主要是用作时序和依赖问题。
 - PTIONS： 特定的选项： last_rule 对这类设备终端规则执行； ignore_device 忽略当前规则； ignore_remove 忽略接下来的并移走请求。all_partitions 为所有的磁盘分区创建设备文件。
@@ -105,7 +105,7 @@ systemctl enable systemd-udevd.service
 
 ### 用途
 
-服务器下的硬盘主有机械硬盘、固态硬盘以及 raid 阵列，通常内核分配盘符的顺序是 `/dev/sda`、`/dev/sdb`… …。在系统启动过程中，内核会按照扫描到硬盘的顺序分配盘符（先分配直通的，再分配阵列）。在同一个硬盘槽位，热插拔硬盘，系统会顺着已存在的盘符分配下去，如之前分配的是 `/dev/sdb`，系统最后一块硬盘是 `/dev/sdf,`那么 `/dev/sdb/` 热拔插后，系统会重新分配这块硬盘的盘符为 `/dev/sdg`，出现盘符错乱的情况。
+服务器下的硬盘主有机械硬盘、固态硬盘以及 raid 阵列，通常内核分配盘符的顺序是 `/dev/sda`、`/dev/sdb`… …。在系统启动过程中，内核会按照扫描到硬盘的顺序分配盘符（先分配直通的，再分配阵列）。在同一个硬盘槽位，热插拔硬盘，系统会顺着已存在的盘符分配下去，如之前分配的是 `/dev/sdb`，系统最后一块硬盘是 `/dev/sdf,` 那么 `/dev/sdb/` 热拔插后，系统会重新分配这块硬盘的盘符为 `/dev/sdg`，出现盘符错乱的情况。
 
 在此种情况下，可以用以下方法解决盘符错位的问题：
 

@@ -47,7 +47,7 @@ http_request_total{status="200", method="POST"}@1434417561287 => 4785
 
 ### 指标名称 Metric Name
 
-指标的名称（metric name）可以反映被监控样本的含义；比如，`http_request_total` - 表示当前系统接收到的HTTP请求总量。
+指标的名称（metric name）可以反映被监控样本的含义；比如，`http_request_total` - 表示当前系统接收到的 HTTP 请求总量。
 
 指标名称只能由 ASCII 字符、数字、下划线以及冒号组成并必须符合正则表达式 `[a-zA-Z_:][a-zA-Z0-9_:]*`
 

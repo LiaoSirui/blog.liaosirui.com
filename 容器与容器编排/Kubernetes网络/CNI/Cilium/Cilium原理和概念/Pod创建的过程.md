@@ -190,7 +190,7 @@ cilium-cni 其实会透过 REST API 向 cilium-agent `PUT /endpoint/{id}` 请求
 
 以下是一个简化后的架构图（实际是 container runtime 呼叫 cilium-cni）
 
-<img src="./.assets/Pod创建的过程/20178778ygeeDfR2JR.png" alt="20178778ygeeDfR2JR" style="zoom: 50%;" />
+<img src="./.assets/Pod 创建的过程/20178778ygeeDfR2JR.png" alt="20178778ygeeDfR2JR" style="zoom: 50%;" />
 
  关键步骤：cilium-cni 将组装好的 Endpoint model 交给 cilium-agent。因为 `SyncBuildEndpoint = true` ，代表 cilium-agent 会在接收到请求后立即执行一次完整的 regeneration 流程（这里是指 identity  解析、policy 计算、BPF 编译与 attach）。换句话说，这个 flag 的作用就是强制 cilium-cni →  cilium-agent 的 EndpointCreate API 采用同步模式：只有在 datapath 完全配置完成后，CNI  才会返回成功给 Container runtime。如果这是一个非同步请求，导致 agent 接到 API 请求后立即回应 `202 Accpeted` 会让 CNI plugin 很快就回 contaienr tuntime「成功」，结果实际上 BPF 程式还没 attach，Pod 就可能会出现「起来了，但没网络」的状况
 
@@ -213,7 +213,7 @@ return cniTypes.PrintResult(res, n.CNIVersion)
 
 
 
-<img src="./.assets/Pod创建的过程/20178778fWk4kwPWHm.png" alt="20178778fWk4kwPWHm" style="zoom: 50%;" />
+<img src="./.assets/Pod 创建的过程/20178778fWk4kwPWHm.png" alt="20178778fWk4kwPWHm" style="zoom: 50%;" />
 
 当 Endpoint 被建立并开始被管理后，它会经历一个完整的生命周期， 每个 Cilium Endpoint 都会处于以下其中一种状态 ：
 
@@ -423,7 +423,7 @@ if ep.K8sNamespaceAndPodNameIsSet() && m.clientset.IsEnabled() {
    - 如果这段期间 Kubernetes 有通知「这个 Pod 的 labels 改了」，Cilium(event handler) 会想更新，但却找不到这个 Endpoint → 只好放弃
 2.  Endpoint 终于被注册进名单之后
    - 为了避免这中间还没被注册到 Endpoint Manager 的时间差内有更新 Pod ( 特别是 Pod Labels )，Cilium 会再主动去「问一次」 K8s，把 Pod 最新的 labels 拿回来，更新到 endpoint
-     - 所以调用 `RunMetadataResolver(false, true, …) `就是主动去「问一次」K8s
+     - 所以调用 `RunMetadataResolver(false, true, …) ` 就是主动去「问一次」K8s
      - 因为这里设 blocking=true ，所以流程会阻塞，直到 Endpoint 确定拿到正确的 labels → 生成 identity → 做完第一次 regeneration，才会继续往下
 
 源码：<https://github.com/cilium/cilium/blob/v1.18.4/pkg/endpoint/endpoint.go#L1873-L1922>
@@ -483,7 +483,7 @@ func (e *Endpoint) RunMetadataResolver(restoredEndpoint, blocking bool, baseLabe
 为什么成功解析一次就停止？原因如下：
 
 - 回到最初调用 `RunMetadataResolver` 的目的，就是确保刚注册时 endpoint 不会带旧 labels，能正确拿最新的 labels，然后确保跑完第一次 regeneration
-- 避免两套机制重叠，后续持续变更交给 `watcher ****`就好
+- 避免两套机制重叠，后续持续变更交给 `watcher ****` 就好
 
  到这边为止，大概是这样：
 
@@ -976,7 +976,7 @@ clang -O2 -target bpf -c bpf_lxc.c -I/path/to/headers -o /var/run/cilium/state/1
 
 最终 Endpoint 会被切换成 `Ready` 状态，具体切换成 `Ready` 状态的代码其实写在 `regenerate()` function 里面
 
-<img src="./.assets/Pod创建的过程/20178778YNpSrOCMQ8.png" alt="20178778YNpSrOCMQ8" style="zoom: 67%;" />
+<img src="./.assets/Pod 创建的过程/20178778YNpSrOCMQ8.png" alt="20178778YNpSrOCMQ8" style="zoom: 67%;" />
 
 ```go
 stats.prepareBuild.End(true)

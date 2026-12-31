@@ -27,7 +27,7 @@ make install
 ## pg_top 使用
 
 通过 pg_top 可以监控主机的负载情况。包括 CPU、内存、SWAP 交换分区。以及 PG 进程信息。
-监控时，我们可以关注主机的负载情况，也可以看进程的一些信息（XTIME/QTIME/LOCKS等信息）
+监控时，我们可以关注主机的负载情况，也可以看进程的一些信息（XTIME/QTIME/LOCKS 等信息）
 这是一个动态的展示过程
 
 load avg: 0.00, 0.01, 0.05;
@@ -36,7 +36,7 @@ load avg: 0.00, 0.01, 0.05;
 
 10 processes: 6 other background task(s), 2 idle, 2 active
 
-进程数量：10 ，后台进程：6 ，idle进程：2 ，活动进程：2
+进程数量：10 ，后台进程：6 ，idle 进程：2 ，活动进程：2
 
 ### 系统 CPU 情况
 
@@ -50,7 +50,7 @@ Memory: 2933M used, 7047M free, 0K shared, 3664K buffers, 1572M cached
 
 Swap: 0K used, 2044M free, 0K cached, 0K in, 0K out
 
-### PG进程信息
+### PG 进程信息
 
 | 列名     | 信息            |
 | -------- | --------------- |

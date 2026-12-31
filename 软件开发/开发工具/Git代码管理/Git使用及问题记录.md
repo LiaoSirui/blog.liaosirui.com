@@ -95,11 +95,11 @@ revert 之后你的本地代码会回滚到指定的历史版本，这时再 `gi
 
 注意：git revert 是用一次新的 commit 来回滚之前的 commit
 
-<img src="./.assets/Git使用/image-20240923103709893.png" alt="image-20240923103709893" style="zoom: 67%;" />
+<img src="./.assets/Git 使用/image-20240923103709893.png" alt="image-20240923103709893" style="zoom: 67%;" />
 
 git reset 是直接删除指定的 commit，看似达到的效果是一样的，其实完全不同。
 
-<img src="./.assets/Git使用/image-20221217141347281.png" alt="img" style="zoom:67%;" />
+<img src="./.assets/Git 使用/image-20221217141347281.png" alt="img" style="zoom:67%;" />
 
 区别：
 

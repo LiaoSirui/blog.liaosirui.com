@@ -1,6 +1,6 @@
 官方 API 接口文档 <https://help.sonatype.com/en/rest-and-integration-api.html#rest-and-integration-api>
 
-验证使用`"Authorization": "Basic xxx"`请求头信息
+验证使用 `"Authorization": "Basic xxx"` 请求头信息
 
 `xxx` 使用 `username:password` 的 Base64 值
 

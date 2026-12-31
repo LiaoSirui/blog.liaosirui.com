@@ -30,7 +30,7 @@ pkill -9 -u dan
 usermod -d /home/susan -m susan
 ```
 
-## 更改用户UID
+## 更改用户 UID
 
 执行下面命令修改用户 UID，
 

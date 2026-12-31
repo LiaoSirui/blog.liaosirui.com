@@ -40,7 +40,7 @@ Kubernetes CSI 存储体系主要由两部分组成：
 这部分是 Kubernetes 团队维护的，插件开发者完全不必关心其实现细节。
 
 - `Driver registra`：一个 Sidecar 容器，向 Kubernetes 注册 CSI Driver，添加 Drivers 的一些信息
-- `External provisioner`：也是一个 Sidecar 容器，watch Kubernetes 的 PVC对象，调用对应 CSI 的 Volum e创建、删除等操作
+- `External provisioner`：也是一个 Sidecar 容器，watch Kubernetes 的 PVC 对象，调用对应 CSI 的 Volum e 创建、删除等操作
 - `External attacher`：一个 Sidecar 容器，watch Kubernetes 系统里的 `VolumeAttachment` 对象，调用对应 CSI 的 ControllerPublish 和 ControllerUnpublish 操作来完成对应的 Volume 的 Attach/Detach。而 Volume 的 Mount/Unmount 阶段并不属于外部组件，当真正需要执行 Mount 操作的时候，kubelet 会去直接调用下面的 CSI Node 服务来完成 Volume 的 Mount/UnMount 操作。
 
 ### CSI 存储插件

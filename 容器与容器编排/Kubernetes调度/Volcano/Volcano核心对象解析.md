@@ -4,7 +4,7 @@ Queue 里面有多个 PodGroup，PodGroup 包含多个 Pod，其中的 Pod 由 V
 
 一个 VolcanoJob 通常关联一个 PodGroup（自动或手动创建），该 Job 创建的 Pod 也会属于该 PodGroup，Volcano 以 PodGroup 为单位进行统一调度，并从关联的 Queue 中分配资源。
 
-<img src="./.assets/Volcano核心对象解析/volcano-core-crd.png" alt="volcano-core-crd.png" style="zoom: 50%;" />
+<img src="./.assets/Volcano 核心对象解析/volcano-core-crd.png" alt="volcano-core-crd.png" style="zoom: 50%;" />
 
 对象的作用与定位：
 
@@ -32,10 +32,10 @@ Queue 是 Volcano 的核心概念之一，用于支持多租户场景下的资�
 
 > 即：Queue 是容纳一组 PodGroup 的队列，也是该组 PodGroup 获取集群资源的划分依据。
 
-volcano 启动后，会默认创建名为 default 的 queue，weight 为 1。后续下发的 job，若未指定 queue，默认属于default queue。
+volcano 启动后，会默认创建名为 default 的 queue，weight 为 1。后续下发的 job，若未指定 queue，默认属于 default queue。
 
 - 对于非关键或临时性任务，可以放心使用 `default` queue；
-- 对于重要业务，务必创建专属 Queue 并设置合适的 `weight`、`priority` 和 `reclaimable`等配置。
+- 对于重要业务，务必创建专属 Queue 并设置合适的 `weight`、`priority` 和 `reclaimable` 等配置。
 
 示例 Queue 的 完整 yaml 如下：
 
@@ -73,12 +73,12 @@ spec:
   - 对于 proportion 插件，会根据 weight 自动计算 deserved
 - weight
   - 可选：表示该 queue 在集群资源划分中所占的相对比重，该 queue 应得资源总量为 `(weight/total_weight) * total_resource`。
-  - 该字段只有在 proportion 插件开启时可按需配置，若不设置 weight，则默认设置为1
+  - 该字段只有在 proportion 插件开启时可按需配置，若不设置 weight，则默认设置为 1
   - 其中， total_weight 表示所有的 queue 的 weight 总和，total_resource 表示集群的资源总量。weight 是一个软约束，取值范围为[1, 2^31-1]
   - 假设有两个 queue，weight 分别为 2 和 1，那么各自可以使用集群 2/3 和 1/3 的资源。
 - capability
   - 可选：表示该 queue 内所有 podgroup 使用资源量之和的上限，它是一个硬约束。
-  - 若不设置该字段，则队列的 capability 会设置为 realCapability（集群的资源总量减去其他队列的总 guarantee值）
+  - 若不设置该字段，则队列的 capability 会设置为 realCapability（集群的资源总量减去其他队列的总 guarantee 值）
   - 一般建议设置 capability 来指定资源上限，以保证集群稳定。
 - reclaimable
   - 可选：表示该 queue 在资源使用量超过该 queue 所应得的资源份额时，是否允许其他 queue 回收该 queue 使用超额的资源，默认值为 true。

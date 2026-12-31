@@ -139,7 +139,7 @@ LDAP 目录树的最顶部就是根，比如上边示例中的 base dn 为 `dc=a
 
 用户主要群组的 POSIX GID 号码。如果为用户设置了 POSIX GID，这里则会显示此号码。否则，则会显示与用户的 UID 相同的号码。
 
-> **注意**：无法按 *uidNumber* 或 *gidNumber* 搜索用户，除非管理员使用 [Admin SDK API (opens new window)](https://developers.google.com/admin-sdk/directory/reference/rest/v1/users/update)设置了用户的 posixAccounts 属性。
+> **注意**：无法按 *uidNumber* 或 *gidNumber* 搜索用户，除非管理员使用 [Admin SDK API (opens new window)](https://developers.google.com/admin-sdk/directory/reference/rest/v1/users/update) 设置了用户的 posixAccounts 属性。
 
 - `homeDirectory`
 

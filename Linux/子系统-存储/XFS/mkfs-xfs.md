@@ -22,8 +22,8 @@ mkfs.xfs -f ~/xfs.img
 
 相关参数
 
-- -b：后面接的是区块容量，范围是512B-64K。不过Linux最大为4K
-- -d：后面接的是data section(数据区)的相关参数值
+- -b：后面接的是区块容量，范围是 512B-64K。不过 Linux 最大为 4K
+- -d：后面接的是 data section(数据区)的相关参数值
 
 完整
 
@@ -100,7 +100,7 @@ block 是文件系统存储的最小单位，较大的 block 可以增加文件�
 mkfs.xfs -f -b size=1k ~/xfs.img
 ```
 
-这里大小单位可以是"k"表示kb，或者"s"表示扇区数，一个扇区默认为 512 字节，但可以通过 `-s` 选项改变
+这里大小单位可以是"k"表示 kb，或者"s"表示扇区数，一个扇区默认为 512 字节，但可以通过 `-s` 选项改变
 
 XFS 允许目录使用比文件系统 block 更大的 block，方法是使用 `-n size=block大小`
 
@@ -133,7 +133,7 @@ Label 或者说 Volume Name 可以用来说明文件系统的用途，可以通�
 mkfs.xfs -f -L TEST ~/xfs.img
 ```
 
-可以使用 `xfs_admin` 来查看当前的label
+可以使用 `xfs_admin` 来查看当前的 label
 
 ```bash
 xfs_admin -l ~/xfs.img

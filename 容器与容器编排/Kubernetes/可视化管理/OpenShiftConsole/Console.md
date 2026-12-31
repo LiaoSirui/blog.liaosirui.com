@@ -55,7 +55,7 @@ tar xvJf crc-linux-amd64.tar.xz
 vgcreate crc /dev/sdx
 ```
 
-`crc setup`命令会安装和检测集群启动的所有依赖，如果失败，可以`crc setup --log-level debug`来输出更详细的日志
+`crc setup` 命令会安装和检测集群启动的所有依赖，如果失败，可以 `crc setup --log-level debug` 来输出更详细的日志
 
 ```bash
 # 按需配置

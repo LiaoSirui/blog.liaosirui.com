@@ -19,7 +19,7 @@ Scheduler 监听到 APIServer 创建 pod 的事件后：
 
 kubelet 监听到 APIServer 创建 pod 的事件后，通知容器运行时 dockerd 拉取镜像，创建容器，启动容器
 
-pod中容器的启动过程：
+pod 中容器的启动过程：
 
 - InitC 容器
   - 多个 initC 顺序启动，前一个启动成功后才启动下一个

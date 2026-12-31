@@ -98,7 +98,7 @@ prom/node-exporter \
 --runtime.gomaxprocs=1
 ```
 
-node_exporter 默认通过系统rsyslog的日志级别写入messages日志，可以通过调节日志级别 --log.level=error 来减少磁盘的消耗
+node_exporter 默认通过系统 rsyslog 的日志级别写入 messages 日志，可以通过调节日志级别 --log.level=error 来减少磁盘的消耗
 
 ## Textfile 收集器
 

@@ -154,11 +154,11 @@ helm install mysql-innodbcluster mysql-operator/mysql-innodbcluster -n mysql-ope
 
 ## MySQL Shell
 
-MySQL Shell Utilities是MySQL 8.0官方推出的管理工具集合，包括Upgrade Checker Utility、JSON Import Utility、Table Export Utility、Parallel Table Import Utility、Instance Dump Utility、Schema Dump Utility、Table Dump Utility、Dump Loading Utility等，可以支持整个实例、单个数据库、单张表的逻辑备份与恢复
+MySQL Shell Utilities 是 MySQL 8.0 官方推出的管理工具集合，包括 Upgrade Checker Utility、JSON Import Utility、Table Export Utility、Parallel Table Import Utility、Instance Dump Utility、Schema Dump Utility、Table Dump Utility、Dump Loading Utility 等，可以支持整个实例、单个数据库、单张表的逻辑备份与恢复
 
-在MySQL 8.0版本中，推出了MySQL Shell Utilities，其中就包含最新的逻辑备份恢复工具，可以支持多线程导出导入，解决了mysqldump/mysqlpump速度慢的问题：https://cloud.tencent.com/developer/article/1808960
+在 MySQL 8.0 版本中，推出了 MySQL Shell Utilities，其中就包含最新的逻辑备份恢复工具，可以支持多线程导出导入，解决了 mysqldump/mysqlpump 速度慢的问题：https://cloud.tencent.com/developer/article/1808960
 
-`mysql-shell` 是一个新的客户端软件，与之前的 `mysql` 命令不同的是 `mysql-shell` 支持使用 `SQL` 、`js`、 `python` 这三种语言与 `MySQL-Server`交互。
+`mysql-shell` 是一个新的客户端软件，与之前的 `mysql` 命令不同的是 `mysql-shell` 支持使用 `SQL` 、`js`、 `python` 这三种语言与 `MySQL-Server` 交互。
 
 官方文档地址：https://dev.mysql.com/doc/mysql-shell/8.0/en/mysqlsh.html
 
@@ -180,9 +180,9 @@ echo 'export PATH=/usr/local/mysql-shell/bin:$PATH' >> ~/.zshrc
 
 ### 使用
 
-* 连接MySQL数据库
+* 连接 MySQL 数据库
 
-第一种是直接在命令行中输入mysqlsh命令和数据库地址等信息，然后根据提示输入密码即可
+第一种是直接在命令行中输入 mysqlsh 命令和数据库地址等信息，然后根据提示输入密码即可
 
 ```
 mysqlsh root@10.3.143.36:3306
@@ -208,7 +208,7 @@ No default schema selected; type \use <schema> to set one.
  MySQL  10.3.143.36:3306 ssl  JS >
 ```
 
-另一种方法是先输入mysqlsh启动程序，然后再通过 `\connect` 命令连接数据库。
+另一种方法是先输入 mysqlsh 启动程序，然后再通过 `\connect` 命令连接数据库。
 
 ```
  mysqlsh                                                                                                                                                              ✔  took 1m 5s   with root@devmaster1  at 10:51:47 
@@ -239,7 +239,7 @@ MySQL Shell version 8.0.30
 Not Connected.
 ```
 
-mysqlsh 通过一个叫 `session` 的对象连接到`MySQL-Server`，session 是全局的并且是跨语言的，如果当前的 mysqlsh 没有连接到任何 `MySQL-Server` 那么可以看到如下状态。
+mysqlsh 通过一个叫 `session` 的对象连接到 `MySQL-Server`，session 是全局的并且是跨语言的，如果当前的 mysqlsh 没有连接到任何 `MySQL-Server` 那么可以看到如下状态。
 
 ```
 MySQL  JS > session == null;                                                                

@@ -11,7 +11,7 @@ Polaris 支持下列三种运行模式：
 
 - 命令行工具：将策略作为代码纳入 CI/CD 流程，以测试本地 YAML 文件
 
-## Helm安装
+## Helm 安装
 
 ```bash
 helm repo add fairwinds-stable https://charts.fairwinds.com/stable
@@ -27,7 +27,7 @@ kubectl port-forward --namespace polaris svc/polaris-dashboard 8080:80
 
 <https://github.com/FairwindsOps/Goldilocks>
 
-通过将内存和 CPU 设置与实际使用情况进行比较来调整 Kubernetes Deploy资源的大小
+通过将内存和 CPU 设置与实际使用情况进行比较来调整 Kubernetes Deploy 资源的大小
 
 - Polaris
 

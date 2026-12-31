@@ -33,13 +33,13 @@ pdm init
 
 初始化完成后项目中会生成如下文件：
 
-- 解释器路径将被存储在 `.pdm-python` 文件中，可以使用 [`pdm use`](https://pdm-project.org/zh-cn/latest/reference/cli/#use)命令更改它，通过 `PDM_PYTHON`环境变量指定 Python 解释器路径。设置后，保存的 `.pdm-python` 路径将被忽略
+- 解释器路径将被存储在 `.pdm-python` 文件中，可以使用 [`pdm use`](https://pdm-project.org/zh-cn/latest/reference/cli/#use) 命令更改它，通过 `PDM_PYTHON` 环境变量指定 Python 解释器路径。设置后，保存的 `.pdm-python` 路径将被忽略
 
 - PDM 会向 `pyproject.toml` 文件添加 `name`、`version` 字段，以及一个 [build backend](https://pdm-project.org/zh-cn/latest/reference/build/) 表格用于构建后端
 
-  - 在 `pyproject.toml` 中，在 `[tool.pdm]` 表下有一个字段 `distribution`。如果将其设置为 `true` ，PDM 将把该项目视为一个库。当运行 `pdm install` 或 `pdm sync` 时，库项目将被安装到环境中，除非指定了`--no-self`
+  - 在 `pyproject.toml` 中，在 `[tool.pdm]` 表下有一个字段 `distribution`。如果将其设置为 `true` ，PDM 将把该项目视为一个库。当运行 `pdm install` 或 `pdm sync` 时，库项目将被安装到环境中，除非指定了 `--no-self`
 
-  - `requires-python` 的值是根据 [PEP 440](https://peps.python.org/pep-0440/#version-specifiers)定义的版本指定符
+  - `requires-python` 的值是根据 [PEP 440](https://peps.python.org/pep-0440/#version-specifiers) 定义的版本指定符
 
 - `pdm.lock` 和 `pdm.toml` 文件
 
@@ -167,7 +167,7 @@ pdm install
 
 - 使用 `pdm import -f {file}` 无需初始化，直接转换
 
-- 执行 `pdm init` 或者 `pdm install `的时候，会自动识别当前的依赖情况并转换
+- 执行 `pdm init` 或者 `pdm install ` 的时候，会自动识别当前的依赖情况并转换
 
 ### pdm 迁移到其他方案
 

@@ -14,7 +14,7 @@ Go 在各个版本之间不断改进优化，但这样做并不是一件容易�
 
 ### 示例服务
 
-建一个将 Markdown 转换为 HTML 的服务：用户将 Markdown 源文件上传到`/render`，它返回 HTML 转换，可以使用 `gitlab.com/golang-commonmark/markdown` 来轻松实现这一点
+建一个将 Markdown 转换为 HTML 的服务：用户将 Markdown 源文件上传到 `/render`，它返回 HTML 转换，可以使用 `gitlab.com/golang-commonmark/markdown` 来轻松实现这一点
 
 ```
 go mod init example.com/markdown
@@ -99,7 +99,7 @@ curl --data-binary @README.md http://localhost:8080/render
 
 现在已经有了一个可以运行的服务，收集一个配置文件并使用 PGO 进行重建，看看是否可以获得更好的性能。
 
-在 `main.go中`，导入了`net/http/pprof`，它会自动`/debug/pprof/profile`向服务器添加一个端点以获取 CPU 配置文件。
+在 `main.go中`，导入了 `net/http/pprof`，它会自动 `/debug/pprof/profile` 向服务器添加一个端点以获取 CPU 配置文件。
 
 一个简单的程序来在收集配置文件时生成负载。获取并启动负载生成器：
 
@@ -190,9 +190,9 @@ curl -o cpu.pprof "http://localhost:8080/debug/pprof/profile?seconds=30"
 
 ### 使用配置文件
 
-当 Go 工具链在主包目录中找到`default.pgo`时，它将自动启用 PGO。或者在 go build 的时候采用 -pgo 用于 PGO 的配置文件的路径
+当 Go 工具链在主包目录中找到 `default.pgo` 时，它将自动启用 PGO。或者在 go build 的时候采用 -pgo 用于 PGO 的配置文件的路径
 
-建议将`default.pgo`文件提交到你的源码库。将配置文件与源代码一起存储可确保用户只需获取源码库（通过版本控制系统或通过`go get`）即可自动访问配置文件，并且构建保持可重现
+建议将 `default.pgo` 文件提交到你的源码库。将配置文件与源代码一起存储可确保用户只需获取源码库（通过版本控制系统或通过 `go get`）即可自动访问配置文件，并且构建保持可重现
 
 ```bash
 go build -pgo cpu.pprof -o markdown.withpgo.exe
@@ -452,9 +452,9 @@ Showing top 10 nodes out of 673
 
 指定时 `pprof -diff_base`，pprof 中显示的值是两个配置文件之间的差异。例如，`gitlab.com/golang-commonmark/markdown.ParserBlock.Parse` 使用 PGO 时比不使用 PGO 时使用的 CPU 时间少 0.52 秒。另一方面，`runtime.mallocgc` 多使用了 CPU 时间。在差异分析中，通常希望查看绝对值（flat 和 cum 列），因为百分比没有意义。
 
-- `top -cum`显示累积变化的最大差异。也就是说，函数和该函数的所有传递被调用者的 CPU 差异。这通常会显示程序调用图中的最外层框架，例如`main`或另一个 goroutine 入口点。在这里可以看到大部分节省来自 `runtime.systemstack`
+- `top -cum` 显示累积变化的最大差异。也就是说，函数和该函数的所有传递被调用者的 CPU 差异。这通常会显示程序调用图中的最外层框架，例如 `main` 或另一个 goroutine 入口点。在这里可以看到大部分节省来自 `runtime.systemstack`
 
-- `top`显示最大的差异仅限于函数本身的变化。这通常会显示程序调用图中的内部框架，其中大部分实际工作都在其中发生。在这里可以看到，这些单个的调用节省主要来自 `runtime`
+- `top` 显示最大的差异仅限于函数本身的变化。这通常会显示程序调用图中的内部框架，其中大部分实际工作都在其中发生。在这里可以看到，这些单个的调用节省主要来自 `runtime`
 
 查看一下调用堆栈看看它们来自哪里：
 
@@ -556,7 +556,7 @@ Showing nodes accounting for -1.19s, 4.31% of 27.64s total
 ----------------------------------------------------------+-------------
 ```
 
-对`mdurl.Parse` 的调用来自`markdown.normalizeLink`和`markdown.normalizeLinkText`
+对 `mdurl.Parse` 的调用来自 `markdown.normalizeLink` 和 `markdown.normalizeLinkText`
 
 ```bash
 (pprof) list mdurl.Parse
@@ -652,7 +652,7 @@ ROUTINE ======================== gitlab.com/golang-commonmark/mdurl.Parse in /ro
          .          .    146:}
 ```
 
-非 PGO 构建中，`mdurl.Parse`被认为太大而没有资格进行内联。然而，因为 PGO 配置文件表明对此函数的调用很热，所以编译器确实内联了它们。可以从配置文件中的“(inline)”注释中看到这一点：
+非 PGO 构建中，`mdurl.Parse` 被认为太大而没有资格进行内联。然而，因为 PGO 配置文件表明对此函数的调用很热，所以编译器确实内联了它们。可以从配置文件中的“(inline)”注释中看到这一点：
 
 ```bash
 > go tool pprof -top cpu.nopgo.pprof | grep mdurl.Parse
@@ -676,11 +676,11 @@ var r io.Reader = f
 r.Read(b)
 ```
 
-这里我们调用了`io.Reader`接口方法`Read`。由于接口可以有多个实现，因此编译器会生成间接函数调用，这意味着它会在运行时从接口值中的类型查找要调用的正确方法。与直接调用相比，间接调用具有较小的额外运行时成本，但更重要的是它们排除了一些编译器优化。例如，编译器无法对间接调用执行转义分析，因为它不知道具体的方法实现。
+这里我们调用了 `io.Reader` 接口方法 `Read`。由于接口可以有多个实现，因此编译器会生成间接函数调用，这意味着它会在运行时从接口值中的类型查找要调用的正确方法。与直接调用相比，间接调用具有较小的额外运行时成本，但更重要的是它们排除了一些编译器优化。例如，编译器无法对间接调用执行转义分析，因为它不知道具体的方法实现。
 
-但在上面的例子中，确实知道具体的方法实现。它一定是`os.(*File).Read`，因为`*os.File`它是唯一可以分配给 r 的类型。在这种情况下，编译器将执行去虚拟化，用`io.Reader.Read`直接调用替换为间接调用`os.(*File).Read`，从而允许其他优化。
+但在上面的例子中，确实知道具体的方法实现。它一定是 `os.(*File).Read`，因为 `*os.File` 它是唯一可以分配给 r 的类型。在这种情况下，编译器将执行去虚拟化，用 `io.Reader.Read` 直接调用替换为间接调用 `os.(*File).Read`，从而允许其他优化。
 
-PGO 驱动的去虚拟化将此概念扩展到具体类型不是静态已知的情况，但分析可以显示，例如，大多数时间`io.Reader.Read`调用目标。`os.(*File).Read`在这种情况下，PGO 可以替换`r.Read(b)`为：
+PGO 驱动的去虚拟化将此概念扩展到具体类型不是静态已知的情况，但分析可以显示，例如，大多数时间 `io.Reader.Read` 调用目标。`os.(*File).Read` 在这种情况下，PGO 可以替换 `r.Read(b)` 为：
 
 ```go
 if f, ok := r.(*os.File); ok {
@@ -690,5 +690,5 @@ if f, ok := r.(*os.File); ok {
 }
 ```
 
-也就是说，为最有可能出现的具体类型添加运行时检查，如果是这样，则使用具体调用，否则回退到标准间接调用。这里的优点是公共路径（使用`*os.File`）可以内联并应用额外的优化，但仍然保留后备路径，因为配置文件并不能保证始终如此。
+也就是说，为最有可能出现的具体类型添加运行时检查，如果是这样，则使用具体调用，否则回退到标准间接调用。这里的优点是公共路径（使用 `*os.File`）可以内联并应用额外的优化，但仍然保留后备路径，因为配置文件并不能保证始终如此。
 

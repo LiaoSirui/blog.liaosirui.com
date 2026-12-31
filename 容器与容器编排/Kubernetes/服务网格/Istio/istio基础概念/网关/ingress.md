@@ -8,7 +8,7 @@ istio-ingressgateway 由 Pod 和 Service 组成。 istio-ingressgateway 本身�
 
 作为一个应用，它需要对外开放一些端口，只有当流量经过这些端口时， istio-ingressgateway 才会起作用。为了在 Kubernetes 中暴露端口， istio-ingressgateway 还有一个 Service 对象
 
-有了 istio-ingressgateway 之后，可以通过 Istio Gateway 监控一些域名或IP，然后暴露集群内部的服务 
+有了 istio-ingressgateway 之后，可以通过 Istio Gateway 监控一些域名或 IP，然后暴露集群内部的服务 
 
 - 对比 nginx
 

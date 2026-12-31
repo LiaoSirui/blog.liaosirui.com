@@ -7,9 +7,9 @@ kustomize 是一个通过 kustomization 文件定制 kubernetes 对象的工具�
 
 `ldap` 的应用，在不同的环境例如生产环境和测试环境，它的 yaml 配置绝大部分都是相同的，只有个别的字段不同，这时候就可以利用 Kustomize 来解决
 
-- `/base`目录保存的是基本的配置
-- `/overlays`里放置的不同环境的配置，例如 `/dev`、`/staging`，`/prod`这些就是不同环境的配置
-- `/base`等文件夹下都有一个 `kustomization .yml` 文件，用于配置
+- `/base` 目录保存的是基本的配置
+- `/overlays` 里放置的不同环境的配置，例如 `/dev`、`/staging`，`/prod` 这些就是不同环境的配置
+- `/base` 等文件夹下都有一个 `kustomization .yml` 文件，用于配置
 
 Bespoke configuration，在这个工作流方式中，所有的配置文件（ YAML 资源）都为用户所有，存储在用户的私有 repo
 
@@ -50,7 +50,7 @@ API 参考文档地址：<https://kubectl.docs.kubernetes.io/zh/api-reference/ku
 
 常用的字段
 
-- `resources` 表示 k8s 资源的位置，这个可以是一个文件，也可以指向一个文件夹，读取的时候会按照顺序读取，路径可以是相对路径也可以是绝对路径，如果是相对路径那么就是相对于 `kustomization.yml`的路径
+- `resources` 表示 k8s 资源的位置，这个可以是一个文件，也可以指向一个文件夹，读取的时候会按照顺序读取，路径可以是相对路径也可以是绝对路径，如果是相对路径那么就是相对于 `kustomization.yml` 的路径
 - `crds` 和 `resources` 类似，只是 `crds` 是自定义资源
 - `namespace` 为所有资源添加 namespace
 - `images` 修改镜像的名称、tag 或 image digest ，而无需使用 patches

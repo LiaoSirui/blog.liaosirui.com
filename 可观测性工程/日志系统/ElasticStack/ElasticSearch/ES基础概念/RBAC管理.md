@@ -1,4 +1,4 @@
-Elasticsearch提供六个带有系统默认角色的默认账号：
+Elasticsearch 提供六个带有系统默认角色的默认账号：
 
 - `elastic`：为 Elasticsearch 超级管理员，拥有所有权限。
 - `kibana`：用于 Kibana 服务和 Elasticsearch 集群的通信和信息交互。

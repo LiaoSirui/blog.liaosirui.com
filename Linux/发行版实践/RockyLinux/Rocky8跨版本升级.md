@@ -16,10 +16,10 @@ rpm -e --nodeps `rpm -qa|grep rocky-gpg-keys`
 rpm -e --nodeps `rpm -qa|grep rocky-repos`
 ```
 
-安装 `rockylinux9`发行版包
+安装 `rockylinux9` 发行版包
 
 - 当前最新发行版： `RockyLinux 9.9`
-- 官方发行包[仓库地址](https://download.rockylinux.org/pub/rocky/9.9/BaseOS/x86_64/os/Packages/r/)以下的文件地址在此网页可找到
+- 官方发行包 [仓库地址](https://download.rockylinux.org/pub/rocky/9.9/BaseOS/x86_64/os/Packages/r/) 以下的文件地址在此网页可找到
 
 强制安装 Rocky Linux 9.9（`x86_64`）的 GPG 公钥包、发行版标识包和软件源配置包
 
@@ -34,7 +34,7 @@ rpm -ivh --nodeps --force https://download.rockylinux.org/pub/rocky/9.9/BaseOS/x
 dnf clean all
 ```
 
-安装RockLinux系统包
+安装 RockLinux 系统包
 
 ```bash
 # 升级 Rocky Linux 9

@@ -18,7 +18,7 @@ Horizon 的连接服务器支持多节点部署，但并不提供单一的入口
 
 在 Horizon 下，仅能对 CS 的认证流量进行负载均衡，安全网关的流量不能进行负载。如果开启了 CS 安全网关功能，则认证流量和桌面流量必须经同一台 CS 处理。
 
-为 CS 配置负载均衡后，流量路径如下两张图所示：（NSX Advanced Load Balancer (ALB)，原名为 Avi Networks，是 VMware 提供的一款企业级的负载均衡解决方案，特别适用于多云环境中的L4-L7应用交付）
+为 CS 配置负载均衡后，流量路径如下两张图所示：（NSX Advanced Load Balancer (ALB)，原名为 Avi Networks，是 VMware 提供的一款企业级的负载均衡解决方案，特别适用于多云环境中的 L4-L7 应用交付）
 
 ![img](./.assets/高可用NSX_ALB/16152652_62d2683cb716c16022.png)
 

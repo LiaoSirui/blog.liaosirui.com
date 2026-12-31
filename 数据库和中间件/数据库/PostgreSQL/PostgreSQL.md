@@ -1,6 +1,6 @@
 ## PostgreSQL
 
-PostgreSQL是一个开源数据库，遵循SQL标准，支持NoSQL数据类型（JSON/XML/hstore）、递归查询、全文搜索、GIS地理信息处理等，能够应对各种复杂数据分析需求
+PostgreSQL 是一个开源数据库，遵循 SQL 标准，支持 NoSQL 数据类型（JSON/XML/hstore）、递归查询、全文搜索、GIS 地理信息处理等，能够应对各种复杂数据分析需求
 
 PostgreSQL 官方文档：Mhttps://www.postgresql.org/docs/>
 

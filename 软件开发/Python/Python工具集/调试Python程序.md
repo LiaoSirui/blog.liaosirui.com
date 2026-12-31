@@ -48,7 +48,7 @@ pdb.set_trace()
 
 ```
 
-可以使用`n`（next）命令逐行执行代码，使用`p`（print）命令查看变量的值，使用`c`（continue）命令继续执行代码直到下一个断点或程序结束
+可以使用 `n`（next）命令逐行执行代码，使用 `p`（print）命令查看变量的值，使用 `c`（continue）命令继续执行代码直到下一个断点或程序结束
 
 一行：
 
@@ -82,7 +82,7 @@ from IPython import embed; embed()
 pip3 install memory-profiler -i https://mirrors.aliyun.com/pypi/simple/
 ```
 
-在需要测试的脚本顶部添加装饰器：使用@profile注解在需要测试的代码块顶部添加装饰器。例如：
+在需要测试的脚本顶部添加装饰器：使用@profile 注解在需要测试的代码块顶部添加装饰器。例如：
 
 ```python
 @profile
@@ -90,7 +90,7 @@ def run():
     # 需要测试的代码块
 ```
 
-运行代码：使用命令行或终端运行代码，并在命令后添加-m memory_profiler选项，例如：
+运行代码：使用命令行或终端运行代码，并在命令后添加-m memory_profiler 选项，例如：
 
 ```bash
 python3 -m memory_profiler your_script.py

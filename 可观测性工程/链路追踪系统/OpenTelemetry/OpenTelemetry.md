@@ -49,7 +49,7 @@ OpenTelemetry 提供了创建跟踪数据的工具，为了获取这些数据，
 
 ### 传播器
 
-可以将 `W3C tracecontext`、`baggage` 和`b3` 等传播器（Propagators）添加到配置中
+可以将 `W3C tracecontext`、`baggage` 和 `b3` 等传播器（Propagators）添加到配置中
 
 不同的传播器定义特定的行为规范，以便跨进程边界传播带上上下文数据
 

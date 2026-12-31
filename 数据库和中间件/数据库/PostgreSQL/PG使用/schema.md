@@ -1,6 +1,6 @@
 PostgreSQL 的 schema 可看作是一個資料庫的命名空間(namespace)，各個命名空間包含所屬的資料表
 
-在 psql 使用 `\dn *`即可列出所有的 schema 及擁有者
+在 psql 使用 `\dn *` 即可列出所有的 schema 及擁有者
 
 ```bash
 postgres=> \dn *

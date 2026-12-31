@@ -26,7 +26,7 @@
 
 - `tasks/main.yml`：放置 role 执行任务时用到的文件。
 - `handlers/main.yml`：处理程序，可以在 role 内部或外部使用
-- `library/my_module.py`：模块，可以在 role 中使用(有关更多信息，请参见在rroles 中嵌入模块和插件)。
+- `library/my_module.py`：模块，可以在 role 中使用(有关更多信息，请参见在 rroles 中嵌入模块和插件)。
 - `defaults/main.yml`：role 的默认变量(有关更多信息，请参阅使用变量)。这些变量具有所有可用变量中最低的优先级，并且可以被任何其他变量(包括库存变量)轻松覆盖。
 - `vars/main.yml`：role 中的其他变量。（与 Ansible 模块中的 vars 作用一致，只不过这里的 vars 表示目录。）
 - `files/main.yml`：role 部署时用到的文件。

@@ -11,9 +11,9 @@ Keycloak 将前端页面分为四类：按类设置主题
 
 可以为不同的 Realm（域） 分别设置主题
 
-1. 进入keycloak管理控制台
+1. 进入 keycloak 管理控制台
 2. 选择要配置主题的 Realm
-3. 进入Realm Settings 页面
+3. 进入 Realm Settings 页面
 4. 选择 Themes 选项卡
 
 keycloak 默认提供了两套主题，base 和 keycloak

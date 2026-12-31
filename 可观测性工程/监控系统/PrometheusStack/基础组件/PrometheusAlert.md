@@ -69,7 +69,7 @@
 | commonAnnotations     | 一组原始告警中相同的注释。                                   |
 | commonLabels          | 一组原始告警中相同的标签。                                   |
 | groupLabels           | 分组标签，根据通知策略中的分组条件设置的标签进行分组。       |
-| status                | 告警组状态：firing：正触发resolved：已恢复                   |
+| status                | 告警组状态：firing：正触发 resolved：已恢复                   |
 | level（需要自己定义） | 告警等级：veryCritical：P0；critical：P1；error：P2；warning：P3；page：P4 |
 
 

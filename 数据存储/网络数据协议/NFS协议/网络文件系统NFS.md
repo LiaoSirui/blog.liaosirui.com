@@ -243,7 +243,7 @@ HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\ClientForNFS\CurrentVersion\Default
 - rsize：定义数据块的大小，用于客户端与文件系统之间读取数据。建议值：1048576。
 - wsize：定义数据块的大小，用于客户端与文件系统之间写入数据。建议值：1048576。
 - hard：在文件存储 NAS 暂时不可用的情况下，使用文件系统上某个文件的本地应用程序时会停止并等待至该文件系统恢复在线状态。建议启用该参数。
-- timeo：指定时长，单位为 0.1 秒，即NFS客户端在重试向文件系统发送请求之前等待响应的时间。建议值：600（60秒）。
+- timeo：指定时长，单位为 0.1 秒，即 NFS 客户端在重试向文件系统发送请求之前等待响应的时间。建议值：600（60 秒）。
 - retrans：NFS 客户端重试请求的次数。建议值：2。
 - noresvport：在网络重连时使用新的 TCP 端口，保障在网络发生故障恢复时不会中断连接。建议启用该参数。
 
@@ -277,12 +277,12 @@ mount -t nfs \
 
 1. 打开服务器管理器。
 2. 选择管理 > 添加角色和功能。
-3. 根据添加角色和功能向导提示安装NFS客户端：在功能页签，选择 NFS 客户端。
+3. 根据添加角色和功能向导提示安装 NFS 客户端：在功能页签，选择 NFS 客户端。
 4. 启动命令提示符，执行 mount 命令。如果返回以下信息，说明 NFS 客户端安装成功。
 
 ![img](./.assets/网络文件系统NFS/p13175.png)
 
-为保证 NFS 挂载后能正常进行读写，需要先添加两个注册表项：进入 `HKEY_LOCAL_MACHINE > SOFTWARE > Microsoft > ClientForNFS > CurrentVersion> Default`，在空白处右键新建 > DWORD(32位)值，创建以下两个注册表项
+为保证 NFS 挂载后能正常进行读写，需要先添加两个注册表项：进入 `HKEY_LOCAL_MACHINE > SOFTWARE > Microsoft > ClientForNFS > CurrentVersion> Default`，在空白处右键新建 > DWORD(32 位)值，创建以下两个注册表项
 
 - AnonymousGID，值为 0
 
@@ -300,11 +300,11 @@ mount -t nfs \
 mount -o nolock -o mtype=hard -o timeout=60 \\nas.server.ip_or_domain\somdir S:
 ```
 
-可以通过配置 Windows 的`c:\ProgramData\Microsoft\Windows\Start Menu\Programs\StartUp\auto_mount.bat`文件，实现重启时自动挂载 NFS 协议文件系统
+可以通过配置 Windows 的 `c:\ProgramData\Microsoft\Windows\Start Menu\Programs\StartUp\auto_mount.bat` 文件，实现重启时自动挂载 NFS 协议文件系统
 
 1. 打开控制面板，单击系统和安全，在管理工具区域，单击计划任务。
 2. 在任务计划程序页面，选择操作 > 创建任务。
-3. 单击常规页签，输入计划任务的名称，选中不管用户是否登录都要运行和使用最高权限运行。（如果使用的系统是Windows Server 2016，则必须选中只在用户登录时运行，否则自动挂载 NFS 协议的文件系统配置不生效。）
+3. 单击常规页签，输入计划任务的名称，选中不管用户是否登录都要运行和使用最高权限运行。（如果使用的系统是 Windows Server 2016，则必须选中只在用户登录时运行，否则自动挂载 NFS 协议的文件系统配置不生效。）
 4. 单击触发器页签，单击新建。在开始任务列表中选择登录时，在高级设置中选择已启用。单击确定。
 5. 单击操作页签，单击新建。在操作列表中选择启动程序，在程序或脚本中选择步骤 1 创建好的 nas_auto.bat 文件。单击确定。
 6. 单击条件页签，在网络区域，选中只有在以下网络连接可用时才启动。并在下拉框中选择任何连接。

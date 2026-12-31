@@ -61,7 +61,7 @@ openssl genrsa [-out filename] [-passout arg] [-des] [-des3] [-idea] [-f4] [-3] 
 
 - `-out filename`：将生成的私钥保存至指定的文件中
 - `-des|-des3|-idea`：不同的加密算法
-- `-numbits`：指定生成私钥的大小，默认是2048
+- `-numbits`：指定生成私钥的大小，默认是 2048
 
 ras 的用法如下：
 
@@ -88,7 +88,7 @@ openssl rsa [-inform PEM|NET|DER] [-outform PEM|NET|DER] [-in filename] [-passin
 
 `DN (Distinguished Name)` 标识名，指定实体身份的字段。
 
-`CSR (Certificate Signing Request)` 数字证书签名请求，其中包含了公钥和`DN`。
+`CSR (Certificate Signing Request)` 数字证书签名请求，其中包含了公钥和 `DN`。
 
 ![image-20240913084007516](./.assets/OpenSSL/image-20240913084007516.png)
 
@@ -147,7 +147,7 @@ PKCS 全称是 Public-Key Cryptography Standards ，是由 RSA 实验室与其�
 7. `pfx/p12` 用于存放个人证书/私钥，他通常包含保护密码，2 进制方式
 8. `p10` 是证书请求
 9. `p7r` 是 CA 对证书请求的回复，只用于导入
-10. `p7b`以树状展示证书链(certificate chain)，同时也支持单个证书，不含私钥
+10. `p7b` 以树状展示证书链(certificate chain)，同时也支持单个证书，不含私钥
 
 ## 完整生成过程
 

@@ -4,15 +4,15 @@ DHCP(DynamicHost ConfigurationProtocol)，动态主机配置协议，是一个�
 
 DHCP 的几个概念：
 
-- DHCPClient：DHCP客户端，通过DHCP协议请求IP地址的客户端。DHCP客户端是接口级的概念，如果一个主机有多个以太接口，则该主机上的每个接口都可以配置成一个DHCP客户端。交换机上每个Vlan接口也可以配置成一个DHCP客户端
+- DHCPClient：DHCP 客户端，通过 DHCP 协议请求 IP 地址的客户端。DHCP 客户端是接口级的概念，如果一个主机有多个以太接口，则该主机上的每个接口都可以配置成一个 DHCP 客户端。交换机上每个 Vlan 接口也可以配置成一个 DHCP 客户端
 
-- DHCPServer：DHCP服务端，负责为DHCP客户端提供IP地址，并且负责管理分配的IP地址
+- DHCPServer：DHCP 服务端，负责为 DHCP 客户端提供 IP 地址，并且负责管理分配的 IP 地址
 
-- DHCPRelay：DHCP中继器，DHCP客户端跨网段申请IP地址的时候，实现DHCP报文的转发功能
+- DHCPRelay：DHCP 中继器，DHCP 客户端跨网段申请 IP 地址的时候，实现 DHCP 报文的转发功能
 
-- DHCPSecurity：DHCP安全特性，实现合法用户IP地址表的管理功能
+- DHCPSecurity：DHCP 安全特性，实现合法用户 IP 地址表的管理功能
 
-- DHCPSnooping：DHCP监听，记录通过二层设备申请到IP地址的用户信息
+- DHCPSnooping：DHCP 监听，记录通过二层设备申请到 IP 地址的用户信息
 
 ## DHCP 工作原理
 
@@ -34,7 +34,7 @@ DHCP 交互过程共分为 4 步：
 
 - 第四步，DHCPServer 发送 ACK 数据包，确认信息
 
-### DHCP Discover数据包
+### DHCP Discover 数据包
 
 在 Discover 阶段，可以看出客户端发出的是广播复制。从下图也可以看出 DHCP 是基于 UDP 协议的，采用 67 (DHCP 服务器端) 和 68 (DHCP 客户端) 两个端口号，这个上文讲过了，在抓包文件中证实了。DHCP 报文格式基于 BOOTP 的报文格式，DHCP 具体的报文格式并不是本文重点，本文并不会详细讲解 DHCP 报文中每个字节的含义
 

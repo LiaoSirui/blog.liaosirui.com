@@ -7,7 +7,7 @@
 - Microsoft-DS traffic : 445/TCP 445/UDP
 
 - Kerberos : 88/TCP 88/UDP
-- LDAP ： 389/TCPAK 636/TCP(如果使用SSL)
+- LDAP ： 389/TCPAK 636/TCP(如果使用 SSL)
 
 - LDAP ping : 389/UDP
 
@@ -226,7 +226,7 @@ w32tm /config /manualpeerlist:[NTP_IP] /syncfromflags:manual /reliable:yes /upda
 
 在打开的服务器管理界面点击”添加角色和功能”；选择”基于角色或基于功能的安装”；选择 Web 服务和远程桌面 Web 服务；等待片刻，安装滚动条完成后，重启服务器来完成配置
 
-配置 IIS 服务：打开”管理工具”选择 IIS 管理器；配置IIS 启用密码修改功能，将 “PasswordChangeEnabled”的值改为”True”
+配置 IIS 服务：打开”管理工具”选择 IIS 管理器；配置 IIS 启用密码修改功能，将 “PasswordChangeEnabled”的值改为”True”
 
 ![image-20240814160247597](./.assets/MAD/image-20240814160247597.png)
 

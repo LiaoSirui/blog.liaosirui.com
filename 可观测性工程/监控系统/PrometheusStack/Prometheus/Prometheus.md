@@ -10,7 +10,7 @@ Prometheus 的基本架构如下图所示：
 
 - Prometheus 服务器
 
-Prometheus Server 是 Prometheus组件中的核心部分，负责实现对监控数据的获取，存储以及查询
+Prometheus Server 是 Prometheus 组件中的核心部分，负责实现对监控数据的获取，存储以及查询
 
 - NodeExporter 业务数据源
 
@@ -71,7 +71,7 @@ scrape_configs:
       - targets: ['localhost:8080']
 ```
 
-上面配置文件配置了两个任务。一个是名为 prometheus 的任务，其从`localhost:9090` 地址读取数据。另一个是名为 node 的任务，其从`localhost:8080`地址读取数据
+上面配置文件配置了两个任务。一个是名为 prometheus 的任务，其从 `localhost:9090` 地址读取数据。另一个是名为 node 的任务，其从 `localhost:8080` 地址读取数据
 
 ### 查询监控数据
 

@@ -59,9 +59,9 @@ undo sysname
 
 以太网端口视图：
 
-- `[HUAWEI-Ethernet0/0/1]`配置以太网端口
+- `[HUAWEI-Ethernet0/0/1]` 配置以太网端口
 - 系统视图下键入 `interface ethernet0/0/1`
-- `quit`返回用户视图
+- `quit` 返回用户视图
 
 NULL 接口视图：
 

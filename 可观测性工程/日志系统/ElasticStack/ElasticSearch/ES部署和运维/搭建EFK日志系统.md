@@ -16,7 +16,7 @@ Elasticsearch 通常与 `Kibana` 一起部署，Kibana 是 Elasticsearch 的一�
 
 - Fluentd
 
-`Fluentd`是一个流行的开源数据收集器，将在 Kubernetes 集群节点上安装 Fluentd，通过获取容器日志文件、过滤和转换日志数据，然后将数据传递到 Elasticsearch 集群，在该集群中对其进行索引和存储。
+`Fluentd` 是一个流行的开源数据收集器，将在 Kubernetes 集群节点上安装 Fluentd，通过获取容器日志文件、过滤和转换日志数据，然后将数据传递到 Elasticsearch 集群，在该集群中对其进行索引和存储。
 
 ### 整体结构
 
@@ -556,7 +556,7 @@ kibana-kibana                   NodePort    10.3.25.210    <none>        5601:30
 
 ```
 
-- match：标识一个目标标签，后面是一个匹配日志源的正则表达式，这里想要捕获所有的日志并将它们发送给 Elasticsearch，所以需要配置成`**`。
+- match：标识一个目标标签，后面是一个匹配日志源的正则表达式，这里想要捕获所有的日志并将它们发送给 Elasticsearch，所以需要配置成 `**`。
 - id：目标的一个唯一标识符。
 - type：支持的输出插件标识符，这里要输出到 Elasticsearch，所以配置成 elasticsearch，这是 Fluentd 的一个内置插件。
 - log_level：指定要捕获的日志级别，这里配置成 `info`，表示任何该级别或者该级别以上（INFO、WARNING、ERROR）的日志都将被路由到 Elsasticsearch。
@@ -909,7 +909,7 @@ Pod 创建并运行后，回到 Kibana Dashboard 页面，点击左侧最下面�
 
 ![index config](.assets/搭建EFK日志系统/1654507989330.jpg)
 
-在该页面中配置使用哪个字段按时间过滤日志数据，在下拉列表中，选择`@timestamp`字段，然后点击 `创建索引模式`，创建完成后，点击左侧导航菜单中的 `Discover`，然后就可以看到一些直方图和最近采集到的日志数据了：
+在该页面中配置使用哪个字段按时间过滤日志数据，在下拉列表中，选择 `@timestamp` 字段，然后点击 `创建索引模式`，创建完成后，点击左侧导航菜单中的 `Discover`，然后就可以看到一些直方图和最近采集到的日志数据了：
 
 ![log data](.assets/搭建EFK日志系统/20210424172654.png)
 

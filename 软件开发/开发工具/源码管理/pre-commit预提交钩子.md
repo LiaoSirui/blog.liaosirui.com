@@ -87,7 +87,7 @@ repos:
 
 ```
 
-最后一个 `commitizen` 比较特别，它是针对 commit message 本身进行校验，可以用 `pip install commitizen` 安装它，它将确保 commit message 符合[AngularJS commit message format](https://docs.google.com/document/d/1QrDFcIiPjSLDn3EL15IJygNPiHORgU1_OOAqWjiDU5Y/edit#) 规范。
+最后一个 `commitizen` 比较特别，它是针对 commit message 本身进行校验，可以用 `pip install commitizen` 安装它，它将确保 commit message 符合 [AngularJS commit message format](https://docs.google.com/document/d/1QrDFcIiPjSLDn3EL15IJygNPiHORgU1_OOAqWjiDU5Y/edit#) 规范。
 
 同时还需要执行：
 

@@ -34,7 +34,7 @@ RUN yum update && yum install -y vim \
     python-dev
 ```
 
-为了美观，复杂的RUN可以使用反斜杠换行。
+为了美观，复杂的 RUN 可以使用反斜杠换行。
 
 为了避免无用分层，多条命令尽量合并一行。
 
